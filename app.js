@@ -107,7 +107,7 @@
       categoryId: 'all',
       rarity: 'all',
       eraId: 'all',
-      sort: 'popularity',
+      sort: 'featured',
     },
     selectedEraId: null,
     activeInspectorCarId: null,
@@ -343,14 +343,59 @@
       </g>`;
   }
 
+  const CAR_STUDIO_PHOTOS = {
+    '55-chevy-bel-air-gasser-sth': './assets/cars/55-chevy-bel-air-gasser-sth.webp',
+    '55-chevy-bel-air-gasser-rlc': './assets/cars/55-chevy-bel-air-gasser-rlc.webp',
+    'nissan-skyline-gtr-r34-rlc': './assets/cars/nissan-skyline-gtr-r34-rlc.webp',
+    'nissan-skyline-gtr-r34-ff': './assets/cars/nissan-skyline-gtr-r34-ff.webp',
+    'twin-mill-1969': './assets/cars/twin-mill-1969.webp',
+    'porsche-911-gt3-rs-cc': './assets/cars/porsche-911-gt3-rs-cc.webp',
+    'custom-camaro-1968': './assets/cars/custom-camaro-1968.webp',
+    'rodger-dodger-1974': './assets/cars/rodger-dodger-1974.webp',
+    'lamborghini-countach-lp5000-qv': './assets/cars/lamborghini-countach-lp5000-qv.webp',
+    'ferrari-f40-1989': './assets/cars/ferrari-f40-1989.webp',
+    'deora-ii-2000': './assets/cars/deora-ii-2000.webp',
+    'koenigsegg-jesko-2020': './assets/cars/koenigsegg-jesko-2020.webp',
+    '67-camaro-1995-th': './assets/cars/67-camaro-1995-th.webp',
+    '67-camaro-5pack': './assets/cars/67-camaro-5pack.webp',
+    'bone-shaker-2024-th': './assets/cars/bone-shaker-2024-th.webp',
+    'dodge-viper-rt10-1996-th': './assets/cars/dodge-viper-rt10-1996-th.webp',
+    'datsun-510-wagon-sth': './assets/cars/datsun-510-wagon-sth.webp',
+    'honda-civic-eg-cc': './assets/cars/honda-civic-eg-cc.webp',
+  };
+
+  const HERO_SHOWCASE_IDS = [
+    '55-chevy-bel-air-gasser-sth',
+    'nissan-skyline-gtr-r34-rlc',
+    'twin-mill-1969',
+    'porsche-911-gt3-rs-cc',
+    'ferrari-f40-1989',
+    'bone-shaker-2024-th',
+    'datsun-510-wagon-sth',
+    'deora-ii-2000',
+    'koenigsegg-jesko-2020',
+  ];
+
+  function hasStudioPhoto(carId) {
+    return Boolean(CAR_STUDIO_PHOTOS[carId]);
+  }
+
   function renderCarSVG(car, opts = {}) {
+    const photo = CAR_STUDIO_PHOTOS[car.id];
+    const isDecorative = Boolean(opts.decorative);
+    if (photo) {
+      const loading = opts.eager ? 'eager' : 'lazy';
+      const alt = isDecorative ? '' : `3D studio render of ${car.name} (${car.year}) in ${car.color}`;
+      const aria = isDecorative ? 'aria-hidden="true"' : '';
+      return `<img class="car-studio-photo" src="${photo}" alt="${esc(alt)}" ${aria} loading="${loading}" decoding="async" width="720" height="405">`;
+    }
+
     const uid = ++svgUid;
     const base = car.hexColor || '#D91E36';
     const hi = adjustHex(base, 48);
     const lo = adjustHex(base, -40);
     const acc = car.accentColor || '#FBBF24';
     const sil = car.silhouetteType || 'muscle';
-    const isDecorative = Boolean(opts.decorative);
 
     const carId = (car.id || '').toLowerCase();
     let bodyMarkup = '';
@@ -592,19 +637,52 @@
 
     const a11yAttrs = isDecorative
       ? 'aria-hidden="true"'
-      : `role="img" aria-label="1:64 illustration of ${esc(car.name)} in ${esc(car.color)}"`;
+      : `role="img" aria-label="1:64 studio blueprint of ${esc(car.name)} in ${esc(car.color)}"`;
 
-    return `<svg viewBox="0 0 240 100" ${a11yAttrs} xmlns="http://www.w3.org/2000/svg">
+    const paintSwatch = esc(car.hexColor || '#FF6B2B');
+    return `<svg class="car-blueprint-svg" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" ${a11yAttrs} xmlns="http://www.w3.org/2000/svg">
       <defs>
+        <linearGradient id="bg-${uid}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1E2430"/>
+          <stop offset="55%" stop-color="#12161E"/>
+          <stop offset="100%" stop-color="#0B0E14"/>
+        </linearGradient>
+        <radialGradient id="plinth-${uid}" cx="50%" cy="74%" r="52%">
+          <stop offset="0%" stop-color="${paintSwatch}" stop-opacity="0.34"/>
+          <stop offset="65%" stop-color="${paintSwatch}" stop-opacity="0.06"/>
+          <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="gloss-${uid}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.09"/>
+          <stop offset="42%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+        </linearGradient>
         <linearGradient id="g-${uid}" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="${esc(hi)}"/>
-          <stop offset="48%" stop-color="${esc(base)}"/>
+          <stop offset="44%" stop-color="${esc(base)}"/>
           <stop offset="100%" stop-color="${esc(lo)}"/>
         </linearGradient>
+        <pattern id="grid-${uid}" width="16" height="16" patternUnits="userSpaceOnUse">
+          <path d="M 16 0 L 0 0 0 16" fill="none" stroke="rgba(148,163,184,0.11)" stroke-width="0.7"/>
+        </pattern>
       </defs>
-      <ellipse cx="120" cy="${shadowY}" rx="92" ry="6" fill="rgba(15,23,42,0.22)"/>
-      ${bodyMarkup}
-      ${wheels}
+      <rect width="320" height="180" fill="url(#bg-${uid})"/>
+      <rect width="320" height="180" fill="url(#grid-${uid})"/>
+      <rect width="320" height="180" fill="url(#plinth-${uid})"/>
+      <line x1="20" y1="138" x2="300" y2="138" stroke="rgba(226,232,240,0.22)" stroke-width="1"/>
+      <line x1="20" y1="142" x2="300" y2="142" stroke="${paintSwatch}" stroke-opacity="0.45" stroke-width="1.2"/>
+      <g opacity="0.55" font-family="monospace" font-size="8.5" fill="#CBD5E1">
+        <text x="16" y="20" letter-spacing="1.4">SPEC &middot; ${esc(String(car.year || ''))}</text>
+        <text x="304" y="20" text-anchor="end" letter-spacing="1">${esc((sil || 'GT').toUpperCase())}</text>
+      </g>
+      <circle cx="298" cy="156" r="5" fill="${paintSwatch}" stroke="#E2E8F0" stroke-width="0.8"/>
+      <circle cx="284" cy="156" r="5" fill="${esc(acc)}" stroke="#E2E8F0" stroke-width="0.8"/>
+      <g transform="translate(26, 42) scale(1.12)">
+        <ellipse cx="120" cy="${shadowY}" rx="96" ry="5.5" fill="rgba(0,0,0,0.52)"/>
+        ${bodyMarkup}
+        ${wheels}
+      </g>
+      <polygon points="0,0 175,0 75,180 0,180" fill="url(#gloss-${uid})"/>
     </svg>`;
   }
 
@@ -857,16 +935,28 @@
     $('#footer-data-source').textContent = state.dataSource;
   }
 
+  let heroShowcaseIdx = 0;
+
   function renderHeroFeaturedCard() {
     const container = $('#hero-featured-card');
     if (!container) return;
-    const featured =
-      state.data.cars.find((c) => c.rarity === 'Super Treasure Hunt' && c.id.includes('gasser')) ||
-      state.data.cars.find((c) => c.rarity === 'Super Treasure Hunt') ||
-      state.data.cars[0];
-    if (featured) {
-      container.innerHTML = buildBlisterCardHTML(featured, { hero: true });
-    }
+    const pool = HERO_SHOWCASE_IDS
+      .map((id) => state.data.cars.find((c) => c.id === id))
+      .filter(Boolean);
+    const list = pool.length ? pool : state.data.cars;
+    if (!list.length) return;
+    const idx = ((heroShowcaseIdx % list.length) + list.length) % list.length;
+    heroShowcaseIdx = idx;
+    const featured = list[idx];
+    container.innerHTML = `
+      <div class="hero-showcase-stack">
+        ${buildBlisterCardHTML(featured, { hero: true, eager: true })}
+        <div class="hero-showcase-controls" aria-label="Cycle featured 3D studio renders">
+          <button type="button" class="hero-nav-btn" data-hero-nav="-1" aria-label="Previous featured casting">&lsaquo;</button>
+          <span class="hero-nav-counter">${idx + 1} / ${list.length} &middot; 3D STUDIO</span>
+          <button type="button" class="hero-nav-btn" data-hero-nav="1" aria-label="Next featured casting">&rsaquo;</button>
+        </div>
+      </div>`;
   }
 
   function renderLinesGuide() {
@@ -953,6 +1043,8 @@
 
     list.sort((a, b) => {
       switch (sort) {
+        case 'featured':
+          return (Number(hasStudioPhoto(b.id)) - Number(hasStudioPhoto(a.id))) || (b.popularityScore - a.popularityScore);
         case 'value-desc': return getMidValue(b) - getMidValue(a);
         case 'value-asc': return getMidValue(a) - getMidValue(b);
         case 'rarity-desc': return b.rarityScore - a.rarityScore;
@@ -973,9 +1065,10 @@
     const isWish = state.garage.wishlist.includes(car.id);
     const val = getValueRange(car);
     const cat = getCategoryById(car.categoryId);
+    const studio = hasStudioPhoto(car.id);
 
     return `
-      <article class="blister-card ${isFoil ? 'is-foil' : ''}" data-rarity="${esc(car.rarity)}" data-car-id="${esc(car.id)}">
+      <article class="blister-card ${isFoil ? 'is-foil' : ''} ${studio ? 'has-studio-photo' : ''}" data-rarity="${esc(car.rarity)}" data-car-id="${esc(car.id)}">
         <div class="card-jhook-bar" aria-hidden="true">
           <span class="card-jhook-slot"></span>
         </div>
@@ -985,9 +1078,10 @@
             <span class="rarity-badge ${getRarityClass(car.rarity)}">${esc(getRarityShort(car.rarity))}</span>
           </div>
 
-          <button type="button" class="blister-window" data-inspect-car="${esc(car.id)}" aria-label="Inspect ${esc(car.name)}">
-            ${renderCarSVG(car)}
+          <button type="button" class="blister-window ${studio ? 'is-studio-photo' : 'is-blueprint'}" data-inspect-car="${esc(car.id)}" aria-label="Inspect ${esc(car.name)}">
+            ${renderCarSVG(car, { eager: opts.eager })}
             <span class="blister-window-badge">${esc(car.scale)} &middot; ${esc(getWheelShortBadge(car.wheelType))}</span>
+            <span class="blister-media-tag ${studio ? 'is-3d' : 'is-cad'}">${studio ? '3D STUDIO' : 'CAD SPEC'}</span>
           </button>
 
           <div>
@@ -1070,7 +1164,7 @@
     state.filters.categoryId = 'all';
     state.filters.rarity = 'all';
     state.filters.eraId = 'all';
-    state.filters.sort = 'popularity';
+    state.filters.sort = 'featured';
     renderCatalog();
   }
 
@@ -2998,6 +3092,12 @@
         const id = remBtn.dataset.garageRemove;
         if (remBtn.dataset.garageList === 'owned') toggleGarageOwned(id);
         else toggleGarageWishlist(id);
+        return;
+      }
+      const heroNavBtn = e.target.closest('[data-hero-nav]');
+      if (heroNavBtn) {
+        heroShowcaseIdx += Number(heroNavBtn.dataset.heroNav) || 1;
+        renderHeroFeaturedCard();
         return;
       }
       if (e.target.closest('[data-flip-inspector]')) {

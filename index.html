@@ -17,8 +17,8 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FF6B2B'/%3E%3Cpath d='M12 40 L20 22 L44 22 L52 40 Z' fill='%23111317'/%3E%3Ctext x='32' y='44' font-family='Arial Black,sans-serif' font-size='22' font-weight='900' font-style='italic' text-anchor='middle' fill='%23FFFFFF'%3EHW%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@500;700&family=PT+Sans:ital,wght@0,400;0,700;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=3">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@500;700&family=PT+Sans:ital,wght@0,400;0,700;1,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=4">
   <script>
     (function () {
       try {
@@ -301,7 +301,8 @@
               <label class="select-wrap" for="filter-sort">
                 <span class="sr-only">Sort catalog</span>
                 <select id="filter-sort" class="filter-select">
-                  <option value="popularity">Sort: Popularity</option>
+                  <option value="featured">Sort: Featured (Studio 3D)</option>
+                  <option value="popularity">Popularity</option>
                   <option value="value-desc">Value: High &rarr; Low</option>
                   <option value="value-asc">Value: Low &rarr; High</option>
                   <option value="rarity-desc">Rarity Score: Highest</option>
@@ -443,73 +444,7 @@
           </figure>
         </div>
 
-        <!-- Competitor Landscape Summary Table -->
-        <div class="market-table-card">
-          <div class="chart-header">
-            <div>
-              <h3>Ecosystem &amp; Competitor Comparison</h3>
-              <p>Where Hot Wheels Hub &amp; Collector Arcade fits alongside wikis, trackers, and valuation apps</p>
-            </div>
-            <span class="chart-tag">2027 Landscape</span>
-          </div>
-          <div class="table-scroll">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th scope="col">Platform</th>
-                  <th scope="col">Core Focus</th>
-                  <th scope="col">USD / INR Pricing</th>
-                  <th scope="col">Free Garage Tracker</th>
-                  <th scope="col">Interactive Charts</th>
-                  <th scope="col">Playable Arcade</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="table-row-highlight">
-                  <th scope="row">Hot Wheels Hub &amp; Arcade</th>
-                  <td>Encyclopedia + Lab + Arcade</td>
-                  <td><span class="status-yes">✓ Dual USD / INR</span></td>
-                  <td><span class="status-yes">✓ Local, Free</span></td>
-                  <td><span class="status-yes">✓ 4 Live Charts</span></td>
-                  <td><span class="status-yes">✓ Racer + Trivia</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Hot Wheels Wiki (Fandom)</th>
-                  <td>Historical reference wiki</td>
-                  <td><span class="status-no">— Not built in</span></td>
-                  <td><span class="status-no">— None</span></td>
-                  <td><span class="status-no">— None</span></td>
-                  <td><span class="status-no">— None</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Mattel Creations / Showcase</th>
-                  <td>Official drops &amp; scan app</td>
-                  <td><span class="status-partial">USD Retail Only</span></td>
-                  <td><span class="status-partial">Paid Unlimited</span></td>
-                  <td><span class="status-no">— None</span></td>
-                  <td><span class="status-no">— None</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">hobbyDB</th>
-                  <td>Cross-collectible DB &amp; market</td>
-                  <td><span class="status-partial">USD Focused</span></td>
-                  <td><span class="status-partial">Paywalled Tiers</span></td>
-                  <td><span class="status-partial">Premium Only</span></td>
-                  <td><span class="status-no">— None</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">CollectHW / DiecastDB</th>
-                  <td>Variation checklists</td>
-                  <td><span class="status-partial">Limited / eBay</span></td>
-                  <td><span class="status-yes">✓ Checklist</span></td>
-                  <td><span class="status-no">— Minimal</span></td>
-                  <td><span class="status-no">— None</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="market-disclaimer" id="market-disclaimer"></p>
-        </div>
+        <p class="market-disclaimer market-disclaimer-solo" id="market-disclaimer"></p>
       </div>
     </section>
 
@@ -849,8 +784,8 @@
   <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="false"></div>
 
   <!-- Data bundle (ensures seamless file:// execution + instant fallback) -->
-  <script src="./data-bundle.js?v=3"></script>
-  <script src="./app.js?v=3"></script>
-  <script src="./portfolio-motion.js?v=3"></script>
+  <script src="./data-bundle.js?v=4"></script>
+  <script src="./app.js?v=4"></script>
+  <script src="./portfolio-motion.js?v=4"></script>
 </body>
 </html>
