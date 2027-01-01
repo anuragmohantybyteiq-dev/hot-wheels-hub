@@ -7,8 +7,14 @@
   <meta name="description" content="Explore 12 Hot Wheels product lines and 42 iconic 1:64 castings from 1968 to today. Inspect blister cards, compare USD &amp; INR collector market bands, track your personal garage, and race in Track Rush.">
   <meta name="theme-color" content="#FF5500">
   <meta property="og:title" content="Hot Wheels Hub &amp; Collector Arcade">
-  <meta property="og:description" content="Die-cast encyclopedia, rarity &amp; market lab, personal garage tracker, and playable Track Rush arcade.">
+  <meta property="og:description" content="Die-cast encyclopedia, rarity &amp; market lab, personal garage tracker, car comparator, and playable Track Rush arcade.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://anuragmohantybyteiq-dev.github.io/hot-wheels-hub/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Hot Wheels Hub &amp; Collector Arcade">
+  <meta name="twitter:description" content="Explore 12 Hot Wheels lines &amp; 42 iconic castings, compare specs side-by-side, track your garage, and race in Track Rush.">
+  <link rel="canonical" href="https://anuragmohantybyteiq-dev.github.io/hot-wheels-hub/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FF5500'/%3E%3Cpath d='M12 40 L20 22 L44 22 L52 40 Z' fill='%23111317'/%3E%3Ctext x='32' y='44' font-family='Arial Black,sans-serif' font-size='22' font-weight='900' font-style='italic' text-anchor='middle' fill='%23FFFFFF'%3EHW%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -209,7 +215,15 @@
               Filter castings by line, rarity tier, or era. Flip any blister card to inspect designer lore, collector tips, and dual-currency value estimates — then send it straight to the starting gate.
             </p>
           </div>
-          <p class="catalog-result-count" id="catalog-result-count" aria-live="polite">Showing 42 of 42 castings</p>
+          <div class="section-header-aside">
+            <p class="catalog-result-count" id="catalog-result-count" aria-live="polite">Showing 42 of 42 castings</p>
+            <button type="button" class="btn btn-cobalt btn-sm" id="btn-open-compare">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"></path>
+              </svg>
+              Compare 2 Cars
+            </button>
+          </div>
         </div>
 
         <!-- Sticky Filter Bar -->
@@ -713,6 +727,36 @@
       </button>
       <div class="inspector-content" id="inspector-content">
         <!-- Front/Back Flippable Blister Card rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Side-by-Side Casting Comparator Modal -->
+  <div class="modal-backdrop" id="compare-backdrop" hidden>
+    <div class="compare-modal" id="compare-modal" role="dialog" aria-modal="true" aria-labelledby="compare-title" tabindex="-1">
+      <button type="button" class="modal-close-btn" id="btn-close-compare" aria-label="Close comparator modal">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+      <div class="compare-header">
+        <p class="eyebrow">Head-to-Head Dyno &amp; Valuation</p>
+        <h2 id="compare-title" class="inspector-title">Casting Versus Comparator</h2>
+        <p class="inspector-subtitle">Pit any two 1:64 castings head-to-head across track telemetry, rarity tier, and estimated market band.</p>
+      </div>
+      <div class="compare-pickers">
+        <label class="compare-picker" for="compare-select-a">
+          <span>Lane 1 (Blue)</span>
+          <select id="compare-select-a" class="filter-select"></select>
+        </label>
+        <button type="button" class="btn btn-secondary btn-sm compare-swap-btn" id="btn-compare-swap" aria-label="Swap compared cars">&#8644; Swap</button>
+        <label class="compare-picker" for="compare-select-b">
+          <span>Lane 2 (Orange)</span>
+          <select id="compare-select-b" class="filter-select"></select>
+        </label>
+      </div>
+      <div class="compare-body" id="compare-body">
+        <!-- Rendered dynamically -->
       </div>
     </div>
   </div>

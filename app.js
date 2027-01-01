@@ -70,7 +70,7 @@
     'Rare': '#D91E36',
     'Treasure Hunt': '#047857',
     'Super Treasure Hunt': '#FF5500',
-    'Chase': '#14181F',
+    'Chase': 'var(--chart-chase)',
     'RLC Exclusive': '#FBBF24',
   };
 
@@ -194,6 +194,11 @@
   function showToast(msg) {
     const stack = $('#toast-stack');
     if (!stack) return;
+    const existing = Array.from(stack.children);
+    if (existing.some((el) => el.textContent === msg)) return;
+    while (stack.children.length >= 2) {
+      stack.firstElementChild.remove();
+    }
     const toast = document.createElement('div');
     toast.className = 'toast';
     toast.textContent = msg;
@@ -203,7 +208,23 @@
       toast.style.opacity = '0';
       toast.style.transition = 'opacity 180ms ease';
       window.setTimeout(() => toast.remove(), 200);
-    }, 2900);
+    }, 2600);
+  }
+
+  function getWheelShortBadge(wheelType) {
+    const wt = String(wheelType || '').trim();
+    if (!wt) return '5-Spoke';
+    if (/real riders/i.test(wt)) return 'Real Riders';
+    if (/ultra hots/i.test(wt)) return 'Ultra Hots';
+    if (/monster/i.test(wt)) return 'Monster';
+    if (/redline/i.test(wt)) return 'Redline';
+    if (/blackwall/i.test(wt)) return 'Blackwall';
+    if (/oh5/i.test(wt)) return 'OH5';
+    if (/pr5/i.test(wt)) return 'PR5';
+    if (/10-spoke/i.test(wt)) return '10-Spoke';
+    if (/3-spoke/i.test(wt)) return '3-Spoke';
+    if (/5-spoke/i.test(wt)) return '5-Spoke';
+    return wt;
   }
 
   function formatMoney(amount, currency = state.currency) {
@@ -331,122 +352,242 @@
     const sil = car.silhouetteType || 'muscle';
     const isDecorative = Boolean(opts.decorative);
 
+    const carId = (car.id || '').toLowerCase();
     let bodyMarkup = '';
     let wheels = '';
     let shadowY = 86;
+    const edgeStroke = '#0F172A';
+    const bodyStroke = `stroke="${lo}" stroke-opacity="0.92" stroke-width="1.6"`;
 
-    switch (sil) {
-      case 'monster':
-        shadowY = 92;
-        bodyMarkup = `
-          <rect x="64" y="42" width="112" height="14" rx="3" fill="#334155"/>
-          <path d="M74 44 L88 22 L152 22 L166 44 Z" fill="url(#g-${uid})" stroke="${lo}" stroke-width="1.5"/>
-          <path d="M46 46 L52 34 L188 34 L198 48 L194 58 L46 58 Z" fill="url(#g-${uid})" stroke="${lo}" stroke-width="1.5"/>
-          <path d="M52 44 L190 44 L186 50 L54 50 Z" fill="${esc(acc)}" opacity="0.92"/>
-          <path d="M92 26 L124 26 L124 41 L82 41 Z" fill="#0F172A" opacity="0.72"/>
-          <path d="M128 26 L149 26 L157 41 L128 41 Z" fill="#0F172A" opacity="0.72"/>
-          <path d="M88 58 L98 70 M152 58 L142 70" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>`;
-        wheels = renderWheelSVG(76, 70, 21, 'Monster Oversized', acc) + renderWheelSVG(164, 70, 21, 'Monster Oversized', acc);
-        break;
+    if (carId.includes('drag-bus')) {
+      // Tall cab-over VW Drag Bus with wheelie bar
+      shadowY = 89;
+      bodyMarkup = `
+        <path d="M40 72 L40 24 Q40 16 50 16 L186 16 Q198 16 200 28 L206 72 Z" fill="url(#g-${uid})" ${bodyStroke}/>
+        <path d="M40 44 L203 44 L204 52 L40 52 Z" fill="${esc(acc)}" opacity="0.94"/>
+        <rect x="48" y="24" width="24" height="16" rx="2" fill="#0F172A" opacity="0.8"/>
+        <rect x="78" y="24" width="28" height="16" rx="2" fill="#0F172A" opacity="0.72"/>
+        <rect x="112" y="24" width="28" height="16" rx="2" fill="#0F172A" opacity="0.72"/>
+        <rect x="146" y="24" width="38" height="16" rx="2" fill="#0F172A" opacity="0.72"/>
+        <path d="M204 66 L224 68 L226 63" fill="none" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="226" cy="63" r="3" fill="#FF5500"/>
+        <rect x="38" y="54" width="7" height="7" rx="1" fill="#FEF08A"/>`;
+      wheels = renderWheelSVG(64, 73, 12, car.wheelType, acc) + renderWheelSVG(174, 71, 17, car.wheelType, acc);
+    } else if (carId.includes('civic-eg')) {
+      // Compact 3-door JDM hatchback
+      bodyMarkup = `
+        <path d="M26 70 L32 54 L68 48 L92 31 L162 31 Q174 31 184 48 L194 64 L190 72 L36 72 Z" fill="url(#g-${uid})" ${bodyStroke}/>
+        <path d="M32 59 L190 59 L190 64 L32 64 Z" fill="${esc(acc)}" opacity="0.92"/>
+        <path d="M80 48 L96 35 L130 35 L130 48 Z" fill="#0F172A" opacity="0.76"/>
+        <path d="M134 35 L158 35 L171 48 L134 48 Z" fill="#0F172A" opacity="0.76"/>
+        <path d="M158 31 L176 28 L178 33 L161 35 Z" fill="${esc(acc)}" stroke="${edgeStroke}" stroke-opacity="0.45" stroke-width="0.9"/>
+        <rect x="27" y="55" width="8" height="5" rx="1" fill="#FEF08A"/>
+        <rect x="184" y="53" width="7" height="6" rx="1" fill="#EF4444"/>`;
+      wheels = renderWheelSVG(66, 72, 13.5, car.wheelType, acc) + renderWheelSVG(160, 72, 13.5, car.wheelType, acc);
+    } else if (carId.includes('510-wagon')) {
+      // Boxy JDM station wagon roofline
+      bodyMarkup = `
+        <path d="M26 70 L28 50 L72 48 L88 28 L192 28 L206 48 L210 68 L200 72 L36 72 Z" fill="url(#g-${uid})" ${bodyStroke}/>
+        <path d="M30 58 L206 58 L206 64 L30 64 Z" fill="${esc(acc)}" opacity="0.94"/>
+        <rect x="88" y="33" width="32" height="14" rx="1" fill="#0F172A" opacity="0.76"/>
+        <rect x="125" y="33" width="32" height="14" rx="1" fill="#0F172A" opacity="0.76"/>
+        <rect x="162" y="33" width="30" height="14" rx="1" fill="#0F172A" opacity="0.72"/>
+        <rect x="26" y="54" width="7" height="5" rx="1" fill="#FEF08A"/>
+        <rect x="203" y="53" width="6" height="8" rx="1" fill="#EF4444"/>`;
+      wheels = renderWheelSVG(66, 72, 14, car.wheelType, acc) + renderWheelSVG(172, 72, 14, car.wheelType, acc);
+    } else if (carId.includes('gasser')) {
+      // Nose-high straight-axle '55 Chevy Bel Air Gasser with exposed chrome blower
+      shadowY = 90;
+      bodyMarkup = `
+        <path d="M26 60 L34 38 L80 34 L106 18 L156 22 L182 40 L212 46 L214 68 L198 72 L32 68 Z" fill="url(#g-${uid})" ${bodyStroke}/>
+        <path d="M34 50 L210 56 L210 62 L34 56 Z" fill="${esc(acc)}" opacity="0.95"/>
+        <path d="M90 36 L108 23 L148 25 L166 41 Z" fill="#0F172A" opacity="0.75"/>
+        <rect x="46" y="26" width="22" height="13" rx="2" fill="#CBD5E1" stroke="#334155" stroke-width="1.2"/>
+        <rect x="52" y="21" width="12" height="6" rx="1" fill="#EF4444"/>
+        <path d="M56 62 L56 75 M46 72 L68 72" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>`;
+      wheels = renderWheelSVG(60, 74, 13, car.wheelType, acc) + renderWheelSVG(178, 70, 18, car.wheelType, acc);
+    } else if (carId.includes('bone-shaker')) {
+      // Open-wheel chopped rat rod with exposed V8 & skull grille
+      bodyMarkup = `
+        <path d="M74 68 L80 42 L116 40 L122 20 L166 20 L176 42 L206 46 L208 68 Z" fill="url(#g-${uid})" ${bodyStroke}/>
+        <path d="M38 56 L82 48 L82 68 L38 68 Z" fill="#334155" stroke="#0F172A" stroke-width="1.2"/>
+        <rect x="48" y="34" width="24" height="14" rx="2" fill="#CBD5E1" stroke="#334155" stroke-width="1.2"/>
+        <path d="M48 62 L78 58" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/>
+        <path d="M126 24 L162 24 L168 40 L122 40 Z" fill="#0F172A" opacity="0.8"/>
+        <path d="M84 54 L204 54 L204 59 L84 59 Z" fill="${esc(acc)}" opacity="0.94"/>
+        <circle cx="34" cy="59" r="6" fill="#E2E8F0" stroke="#334155" stroke-width="1.2"/>`;
+      wheels = renderWheelSVG(48, 72, 14, car.wheelType, acc) + renderWheelSVG(178, 70, 17, car.wheelType, acc);
+    } else if (carId.includes('batmobile')) {
+      // 1989 Burton Batmobile — ultra-long turbine hood & scalloped bat fins
+      bodyMarkup = `
+        <path d="M14 70 L20 55 L112 48 L128 32 L158 34 L178 48 L220 34 L214 58 L222 68 L18 72 Z" fill="url(#g-${uid})" stroke="#475569" stroke-width="1.5"/>
+        <path d="M124 47 L134 36 L156 37 L168 48 Z" fill="#0EA5E9" opacity="0.35"/>
+        <circle cx="24" cy="59" r="6" fill="#FACC15" stroke="#1E293B" stroke-width="1.5"/>
+        <path d="M36 60 L204 60" stroke="${esc(acc)}" stroke-width="2" opacity="0.85"/>`;
+      wheels = renderWheelSVG(58, 72, 14, car.wheelType, acc) + renderWheelSVG(182, 72, 15, car.wheelType, acc);
+    } else if (carId.includes('delorean')) {
+      // Angular brushed-steel wedge with flux coils & rear vents
+      bodyMarkup = `
+        <path d="M22 69 L36 53 L88 45 L114 31 L156 31 L188 46 L216 48 L216 68 L200 72 L30 72 Z" fill="url(#g-${uid})" stroke="#334155" stroke-width="1.6"/>
+        <path d="M90 45 L116 34 L152 34 L168 45 Z" fill="#0F172A" opacity="0.78"/>
+        <path d="M28 57 L214 55" stroke="#38BDF8" stroke-width="2.5"/>
+        <rect x="174" y="34" width="28" height="11" rx="2" fill="#1E293B"/>
+        <path d="M180 34 L180 45 M190 34 L190 45" stroke="#38BDF8" stroke-width="2"/>
+        <rect x="26" y="59" width="12" height="4" fill="#FEF08A"/>`;
+      wheels = renderWheelSVG(64, 72, 13.5, car.wheelType, acc) + renderWheelSVG(176, 72, 14.5, car.wheelType, acc);
+    } else if (carId.includes('kitt')) {
+      // Sleek black Knight Rider wedge with glowing red scanner
+      bodyMarkup = `
+        <path d="M18 69 L30 56 L86 48 L116 34 L158 34 L188 48 L216 52 L218 68 L200 72 L30 72 Z" fill="url(#g-${uid})" stroke="#475569" stroke-width="1.5"/>
+        <path d="M94 47 L118 37 L154 37 L174 47 Z" fill="#1E293B" stroke="#475569" stroke-width="1"/>
+        <rect x="20" y="57" width="18" height="4" rx="2" fill="#EF4444"/>
+        <rect x="24" y="58" width="6" height="2" rx="1" fill="#FCA5A5"/>
+        <path d="M40 62 L210 62" stroke="#EF4444" stroke-width="1.6" opacity="0.7"/>`;
+      wheels = renderWheelSVG(66, 72, 13.5, car.wheelType, acc) + renderWheelSVG(174, 72, 14, car.wheelType, acc);
+    } else if (carId.includes('deora')) {
+      // Twin-surfboard Deora II concept truck
+      bodyMarkup = `
+        <path d="M22 69 L28 48 L66 36 L112 38 L138 48 L212 48 L218 64 L208 72 L32 72 Z" fill="url(#g-${uid})" ${bodyStroke}/>
+        <path d="M36 46 L68 38 L98 40 L98 48 Z" fill="#0F172A" opacity="0.78"/>
+        <path d="M114 48 L208 32 L214 38 L120 53 Z" fill="${esc(acc)}" stroke="${edgeStroke}" stroke-opacity="0.45" stroke-width="1"/>
+        <path d="M124 44 L200 28 L205 33 L130 48 Z" fill="#FDE047" stroke="${edgeStroke}" stroke-opacity="0.45" stroke-width="1"/>
+        <path d="M28 60 L212 60 L212 65 L28 65 Z" fill="${esc(acc)}" opacity="0.9"/>`;
+      wheels = renderWheelSVG(64, 72, 14, car.wheelType, acc) + renderWheelSVG(176, 72, 14.5, car.wheelType, acc);
+    } else if (carId.includes('charger-1970')) {
+      // Dom's '70 Charger with towering chrome blower
+      bodyMarkup = `
+        <path d="M22 70 L28 50 L82 46 L108 30 L156 30 L188 46 L216 50 L216 68 L202 72 L36 72 Z" fill="url(#g-${uid})" stroke="#475569" stroke-width="1.5"/>
+        <path d="M92 46 L110 34 L152 34 L174 46 Z" fill="#1E293B" stroke="#475569" stroke-width="0.9"/>
+        <rect x="44" y="33" width="24" height="14" rx="2" fill="#CBD5E1" stroke="#334155" stroke-width="1.3"/>
+        <rect x="49" y="29" width="14" height="5" rx="1" fill="#94A3B8"/>
+        <path d="M28 60 L212 60 L212 64 L28 64 Z" fill="${esc(acc)}" opacity="0.88"/>
+        <rect x="208" y="54" width="8" height="5" rx="1" fill="#EF4444"/>`;
+      wheels = renderWheelSVG(66, 72, 14, car.wheelType, acc) + renderWheelSVG(176, 72, 16, car.wheelType, acc);
+    } else if (carId.includes('911-gt3')) {
+      // Sloping Porsche 911 GT3 RS fastback + swan-neck wing
+      bodyMarkup = `
+        <path d="M24 70 Q28 54 68 48 Q106 28 144 31 Q174 36 198 50 L214 55 L216 68 L200 72 L36 72 Z" fill="url(#g-${uid})" stroke="#475569" stroke-width="1.5"/>
+        <path d="M84 47 Q110 33 142 35 Q162 38 174 48 Z" fill="#1E293B" stroke="#475569" stroke-width="0.9"/>
+        <path d="M32 60 L210 60 L212 64 L30 64 Z" fill="${esc(acc)}" opacity="0.92"/>
+        <path d="M196 34 L220 31 L218 37 L196 39 Z" fill="${esc(acc)}" stroke="${edgeStroke}" stroke-opacity="0.55" stroke-width="1"/>
+        <rect x="202" y="38" width="3" height="14" fill="#475569"/>
+        <circle cx="34" cy="54" r="4.5" fill="#FEF08A"/>`;
+      wheels = renderWheelSVG(68, 72, 14.5, car.wheelType, acc) + renderWheelSVG(176, 72, 15.5, car.wheelType, acc);
+    } else {
+      switch (sil) {
+        case 'monster':
+          shadowY = 92;
+          bodyMarkup = `
+            <rect x="64" y="42" width="112" height="14" rx="3" fill="#334155"/>
+            <path d="M74 44 L88 22 L152 22 L166 44 Z" fill="url(#g-${uid})" stroke="${lo}" stroke-width="1.5"/>
+            <path d="M46 46 L52 34 L188 34 L198 48 L194 58 L46 58 Z" fill="url(#g-${uid})" stroke="${lo}" stroke-width="1.5"/>
+            <path d="M52 44 L190 44 L186 50 L54 50 Z" fill="${esc(acc)}" opacity="0.92"/>
+            <path d="M92 26 L124 26 L124 41 L82 41 Z" fill="#0F172A" opacity="0.72"/>
+            <path d="M128 26 L149 26 L157 41 L128 41 Z" fill="#0F172A" opacity="0.72"/>
+            <path d="M88 58 L98 70 M152 58 L142 70" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>`;
+          wheels = renderWheelSVG(76, 70, 21, 'Monster Oversized', acc) + renderWheelSVG(164, 70, 21, 'Monster Oversized', acc);
+          break;
 
-      case 'supercar':
-        bodyMarkup = `
-          <path d="M26 70 L32 58 L78 48 L112 32 L158 34 L186 48 L214 55 L218 68 L204 72 L36 72 Z" fill="url(#g-${uid})" stroke="${lo}" stroke-width="1.5"/>
-          <path d="M36 60 L208 60 L212 65 L34 65 Z" fill="${esc(acc)}" opacity="0.9"/>
-          <path d="M90 49 L116 36 L150 37 L168 49 Z" fill="#0F172A" opacity="0.76"/>
-          <path d="M95 47 L116 38 L128 38 L108 47 Z" fill="#FFFFFF" opacity="0.28"/>
-          <path d="M196 42 L214 40 L216 48 L202 48 Z" fill="${esc(acc)}"/>
-          <rect x="206" y="47" width="3" height="9" fill="#1E293B"/>`;
-        wheels = renderWheelSVG(68, 72, 14, car.wheelType, acc) + renderWheelSVG(174, 72, 15, car.wheelType, acc);
-        break;
+        case 'supercar':
+          bodyMarkup = `
+            <path d="M22 70 L30 57 L78 48 L112 31 L156 33 L188 47 L216 54 L218 68 L204 72 L34 72 Z" fill="url(#g-${uid})" ${bodyStroke}/>
+            <path d="M34 60 L210 60 L212 65 L32 65 Z" fill="${esc(acc)}" opacity="0.9"/>
+            <path d="M90 49 L116 35 L148 36 L168 49 Z" fill="#0F172A" opacity="0.78"/>
+            <path d="M95 47 L116 37 L128 37 L108 47 Z" fill="#FFFFFF" opacity="0.28"/>
+            <path d="M194 40 L216 38 L218 46 L200 46 Z" fill="${esc(acc)}" stroke="${edgeStroke}" stroke-opacity="0.5" stroke-width="1"/>
+            <rect x="206" y="46" width="3" height="10" fill="#1E293B"/>`;
+          wheels = renderWheelSVG(68, 72, 14, car.wheelType, acc) + renderWheelSVG(174, 72, 15, car.wheelType, acc);
+          break;
 
-      case 'jdm':
-        bodyMarkup = `
-          <path d="M28 70 L34 52 L72 48 L96 32 L156 32 L182 48 L212 52 L214 68 L202 72 L38 72 Z" fill="url(#g-${uid})" stroke="${lo}" stroke-width="1.5"/>
-          <path d="M34 59 L210 59 L210 64 L34 64 Z" fill="${esc(acc)}" opacity="0.92"/>
-          <path d="M84 48 L102 36 L150 36 L172 48 Z" fill="#0F172A" opacity="0.75"/>
-          <path d="M134 36 L137 48" stroke="#1E293B" stroke-width="2"/>
-          <path d="M204 38 L218 36 L216 46 L204 46 Z" fill="${esc(acc)}"/>
-          <rect x="28" y="54" width="8" height="5" rx="1" fill="#FEF08A"/>
-          <rect x="207" y="54" width="7" height="5" rx="1" fill="#EF4444"/>`;
-        wheels = renderWheelSVG(68, 72, 14, car.wheelType, acc) + renderWheelSVG(174, 72, 14, car.wheelType, acc);
-        break;
+        case 'jdm':
+          bodyMarkup = `
+            <path d="M26 70 L32 52 L72 48 L96 32 L156 32 L182 48 L212 52 L214 68 L202 72 L36 72 Z" fill="url(#g-${uid})" ${bodyStroke}/>
+            <path d="M32 59 L210 59 L210 64 L32 64 Z" fill="${esc(acc)}" opacity="0.92"/>
+            <path d="M84 48 L102 36 L150 36 L172 48 Z" fill="#0F172A" opacity="0.76"/>
+            <path d="M134 36 L137 48" stroke="#1E293B" stroke-width="2"/>
+            <path d="M202 37 L218 35 L216 44 L202 44 Z" fill="${esc(acc)}" stroke="${edgeStroke}" stroke-opacity="0.55" stroke-width="1"/>
+            <rect x="205" y="44" width="3" height="8" fill="#1E293B"/>
+            <rect x="27" y="54" width="8" height="5" rx="1" fill="#FEF08A"/>
+            <rect x="207" y="54" width="7" height="5" rx="1" fill="#EF4444"/>`;
+          wheels = renderWheelSVG(68, 72, 14, car.wheelType, acc) + renderWheelSVG(174, 72, 14, car.wheelType, acc);
+          break;
 
-      case 'truck':
-        bodyMarkup = `
-          <path d="M26 70 L30 50 L68 48 L80 28 L128 28 L130 48 L210 48 L212 70 Z" fill="url(#g-${uid})" stroke="${lo}" stroke-width="1.5"/>
-          <path d="M32 58 L208 58 L208 63 L32 63 Z" fill="${esc(acc)}" opacity="0.92"/>
-          <path d="M76 47 L85 32 L123 32 L124 47 Z" fill="#0F172A" opacity="0.76"/>
-          <rect x="132" y="45" width="76" height="4" fill="#1E293B"/>
-          <rect x="26" y="53" width="7" height="6" rx="1" fill="#FEF08A"/>`;
-        wheels = renderWheelSVG(66, 72, 15, car.wheelType, acc) + renderWheelSVG(176, 72, 15, car.wheelType, acc);
-        break;
+        case 'truck':
+          bodyMarkup = `
+            <path d="M26 70 L30 50 L68 48 L80 28 L128 28 L130 48 L210 48 L212 70 Z" fill="url(#g-${uid})" ${bodyStroke}/>
+            <path d="M32 58 L208 58 L208 63 L32 63 Z" fill="${esc(acc)}" opacity="0.92"/>
+            <path d="M76 47 L85 32 L123 32 L124 47 Z" fill="#0F172A" opacity="0.76"/>
+            <rect x="132" y="45" width="76" height="4" fill="#1E293B"/>
+            <rect x="26" y="53" width="7" height="6" rx="1" fill="#FEF08A"/>`;
+          wheels = renderWheelSVG(66, 72, 15, car.wheelType, acc) + renderWheelSVG(176, 72, 15, car.wheelType, acc);
+          break;
 
-      case 'transport':
-        bodyMarkup = `
-          <rect x="20" y="57" width="204" height="12" rx="2" fill="#334155"/>
-          <path d="M20 57 L24 30 L64 30 L74 44 L74 57 Z" fill="url(#g-${uid})" stroke="${lo}" stroke-width="1.4"/>
-          <path d="M30 34 L58 34 L66 44 L30 44 Z" fill="#0F172A" opacity="0.78"/>
-          <rect x="86" y="44" width="128" height="13" rx="2" fill="${esc(acc)}"/>
-          <path d="M98 44 L112 31 L162 31 L182 40 L204 42 L206 50 L98 50 Z" fill="url(#g-${uid})" stroke="${lo}" stroke-width="1.2"/>
-          <path d="M118 33 L156 33 L166 40 L114 40 Z" fill="#0F172A" opacity="0.75"/>
-          <circle cx="116" cy="52" r="7" fill="#111317"/>
-          <circle cx="186" cy="52" r="7" fill="#111317"/>`;
-        wheels = renderWheelSVG(46, 72, 12, car.wheelType, acc) + renderWheelSVG(112, 72, 11, car.wheelType, acc) + renderWheelSVG(188, 72, 11, car.wheelType, acc);
-        break;
+        case 'transport':
+          bodyMarkup = `
+            <rect x="20" y="57" width="204" height="12" rx="2" fill="#334155"/>
+            <path d="M20 57 L24 30 L64 30 L74 44 L74 57 Z" fill="url(#g-${uid})" stroke="${lo}" stroke-width="1.4"/>
+            <path d="M30 34 L58 34 L66 44 L30 44 Z" fill="#0F172A" opacity="0.78"/>
+            <rect x="86" y="44" width="128" height="13" rx="2" fill="${esc(acc)}" stroke="${edgeStroke}" stroke-opacity="0.35" stroke-width="0.9"/>
+            <path d="M98 44 L112 31 L162 31 L182 40 L204 42 L206 50 L98 50 Z" fill="url(#g-${uid})" stroke="${lo}" stroke-width="1.2"/>
+            <path d="M118 33 L156 33 L166 40 L114 40 Z" fill="#0F172A" opacity="0.75"/>
+            <circle cx="116" cy="52" r="7" fill="#111317"/>
+            <circle cx="186" cy="52" r="7" fill="#111317"/>`;
+          wheels = renderWheelSVG(46, 72, 12, car.wheelType, acc) + renderWheelSVG(112, 72, 11, car.wheelType, acc) + renderWheelSVG(188, 72, 11, car.wheelType, acc);
+          break;
 
-      case 'futuristic':
-        bodyMarkup = `
-          <path d="M22 68 L36 52 L92 40 L146 38 L194 48 L220 60 L212 72 L30 72 Z" fill="url(#g-${uid})" stroke="${lo}" stroke-width="1.5"/>
-          <path d="M40 58 L206 55 L208 61 L36 64 Z" fill="${esc(acc)}" opacity="0.92"/>
-          <path d="M76 47 L110 38 L142 38 L160 47 Z" fill="#0F172A" opacity="0.72"/>
-          <rect x="52" y="34" width="24" height="12" rx="3" fill="#CBD5E1" stroke="#475569" stroke-width="1.2"/>
-          <rect x="136" y="33" width="24" height="12" rx="3" fill="#CBD5E1" stroke="#475569" stroke-width="1.2"/>`;
-        wheels = renderWheelSVG(64, 72, 14, car.wheelType, acc) + renderWheelSVG(176, 72, 16, car.wheelType, acc);
-        break;
+        case 'futuristic':
+          bodyMarkup = `
+            <path d="M22 68 L36 52 L92 40 L146 38 L194 48 L220 60 L212 72 L30 72 Z" fill="url(#g-${uid})" ${bodyStroke}/>
+            <path d="M40 58 L206 55 L208 61 L36 64 Z" fill="${esc(acc)}" opacity="0.92"/>
+            <path d="M76 47 L110 38 L142 38 L160 47 Z" fill="#0F172A" opacity="0.72"/>
+            <rect x="52" y="34" width="24" height="12" rx="3" fill="#CBD5E1" stroke="#475569" stroke-width="1.2"/>
+            <rect x="136" y="33" width="24" height="12" rx="3" fill="#CBD5E1" stroke="#475569" stroke-width="1.2"/>`;
+          wheels = renderWheelSVG(64, 72, 14, car.wheelType, acc) + renderWheelSVG(176, 72, 16, car.wheelType, acc);
+          break;
 
-      case 'track':
-        bodyMarkup = `
-          <path d="M20 70 L32 54 L86 46 L116 32 L156 36 L192 46 L216 54 L218 68 L200 72 L32 72 Z" fill="url(#g-${uid})" stroke="${lo}" stroke-width="1.5"/>
-          <path d="M36 56 L202 52 L208 58 L30 63 Z" fill="${esc(acc)}" opacity="0.95"/>
-          <path d="M98 46 L118 36 L146 39 L158 46 Z" fill="#0F172A" opacity="0.76"/>
-          <path d="M204 34 L222 30 L218 46 L202 46 Z" fill="${esc(acc)}"/>
-          <path d="M18 66 L36 66 L36 72 L18 72 Z" fill="#FF5500"/>`;
-        wheels = renderWheelSVG(64, 72, 13, car.wheelType, acc) + renderWheelSVG(176, 72, 16, car.wheelType, acc);
-        break;
+        case 'track':
+          bodyMarkup = `
+            <path d="M20 70 L32 54 L86 46 L116 32 L156 36 L192 46 L216 54 L218 68 L200 72 L32 72 Z" fill="url(#g-${uid})" ${bodyStroke}/>
+            <path d="M36 56 L202 52 L208 58 L30 63 Z" fill="${esc(acc)}" opacity="0.95"/>
+            <path d="M98 46 L118 36 L146 39 L158 46 Z" fill="#0F172A" opacity="0.76"/>
+            <path d="M204 34 L222 30 L218 46 L202 46 Z" fill="${esc(acc)}" stroke="${edgeStroke}" stroke-opacity="0.5" stroke-width="1"/>
+            <path d="M18 66 L36 66 L36 72 L18 72 Z" fill="#FF5500"/>`;
+          wheels = renderWheelSVG(64, 72, 13, car.wheelType, acc) + renderWheelSVG(176, 72, 16, car.wheelType, acc);
+          break;
 
-      case 'popculture':
-        bodyMarkup = `
-          <path d="M22 68 L30 56 L66 50 L98 34 L148 34 L178 46 L216 50 L218 68 L206 72 L34 72 Z" fill="url(#g-${uid})" stroke="${lo}" stroke-width="1.5"/>
-          <path d="M30 59 L212 59 L212 63 L30 63 Z" fill="${esc(acc)}" opacity="0.9"/>
-          <path d="M90 48 L106 37 L144 37 L166 47 Z" fill="#0F172A" opacity="0.78"/>
-          <path d="M196 36 L220 32 L214 50 L198 48 Z" fill="${esc(acc)}" opacity="0.92"/>
-          <rect x="24" y="55" width="9" height="5" rx="1" fill="#FBBF24"/>`;
-        wheels = renderWheelSVG(66, 72, 14, car.wheelType, acc) + renderWheelSVG(176, 72, 15, car.wheelType, acc);
-        break;
+        case 'popculture':
+          bodyMarkup = `
+            <path d="M22 68 L30 56 L66 50 L98 34 L148 34 L178 46 L216 50 L218 68 L206 72 L34 72 Z" fill="url(#g-${uid})" ${bodyStroke}/>
+            <path d="M30 59 L212 59 L212 63 L30 63 Z" fill="${esc(acc)}" opacity="0.9"/>
+            <path d="M90 48 L106 37 L144 37 L166 47 Z" fill="#0F172A" opacity="0.78"/>
+            <path d="M196 36 L220 32 L214 50 L198 48 Z" fill="${esc(acc)}" stroke="${edgeStroke}" stroke-opacity="0.5" stroke-width="1"/>
+            <rect x="24" y="55" width="9" height="5" rx="1" fill="#FBBF24"/>`;
+          wheels = renderWheelSVG(66, 72, 14, car.wheelType, acc) + renderWheelSVG(176, 72, 15, car.wheelType, acc);
+          break;
 
-      case 'classic':
-        bodyMarkup = `
-          <path d="M28 69 L36 52 L74 47 L98 30 L150 30 L176 47 L210 53 L212 69 L200 72 L38 72 Z" fill="url(#g-${uid})" stroke="${lo}" stroke-width="1.5"/>
-          <path d="M36 58 L206 58 L206 62 L36 62 Z" fill="${esc(acc)}" opacity="0.9"/>
-          <path d="M84 47 L102 34 L146 34 L168 47 Z" fill="#0F172A" opacity="0.72"/>
-          <path d="M126 34 L128 47" stroke="#CBD5E1" stroke-width="2"/>
-          <rect x="24" y="61" width="12" height="6" rx="2" fill="#CBD5E1"/>
-          <rect x="204" y="61" width="12" height="6" rx="2" fill="#CBD5E1"/>`;
-        wheels = renderWheelSVG(68, 72, 14, car.wheelType, acc) + renderWheelSVG(174, 72, 14, car.wheelType, acc);
-        break;
+        case 'classic':
+          bodyMarkup = `
+            <path d="M28 69 L36 52 L74 47 L98 30 L150 30 L176 47 L210 53 L212 69 L200 72 L38 72 Z" fill="url(#g-${uid})" ${bodyStroke}/>
+            <path d="M36 58 L206 58 L206 62 L36 62 Z" fill="${esc(acc)}" opacity="0.9"/>
+            <path d="M84 47 L102 34 L146 34 L168 47 Z" fill="#0F172A" opacity="0.72"/>
+            <path d="M126 34 L128 47" stroke="#CBD5E1" stroke-width="2"/>
+            <rect x="24" y="61" width="12" height="6" rx="2" fill="#CBD5E1" stroke="#475569" stroke-width="0.9"/>
+            <rect x="204" y="61" width="12" height="6" rx="2" fill="#CBD5E1" stroke="#475569" stroke-width="0.9"/>`;
+          wheels = renderWheelSVG(68, 72, 14, car.wheelType, acc) + renderWheelSVG(174, 72, 14, car.wheelType, acc);
+          break;
 
-      case 'muscle':
-      default:
-        bodyMarkup = `
-          <path d="M26 70 L30 52 L76 48 L100 32 L152 32 L182 48 L212 52 L214 68 L200 72 L38 72 Z" fill="url(#g-${uid})" stroke="${lo}" stroke-width="1.5"/>
-          <path d="M32 58 L208 58 L208 64 L32 64 Z" fill="${esc(acc)}" opacity="0.92"/>
-          <path d="M86 48 L104 36 L146 36 L172 48 Z" fill="#0F172A" opacity="0.75"/>
-          <path d="M44 48 L58 39 L74 39 L74 48 Z" fill="#CBD5E1" stroke="#475569" stroke-width="1"/>
-          <rect x="26" y="55" width="7" height="5" rx="1" fill="#FEF08A"/>
-          <rect x="207" y="55" width="7" height="5" rx="1" fill="#EF4444"/>`;
-        wheels = renderWheelSVG(66, 72, 14, car.wheelType, acc) + renderWheelSVG(176, 72, 16, car.wheelType, acc);
-        break;
+        case 'muscle':
+        default:
+          bodyMarkup = `
+            <path d="M26 70 L30 52 L76 48 L100 32 L152 32 L182 48 L212 52 L214 68 L200 72 L38 72 Z" fill="url(#g-${uid})" ${bodyStroke}/>
+            <path d="M32 58 L208 58 L208 64 L32 64 Z" fill="${esc(acc)}" opacity="0.92"/>
+            <path d="M86 48 L104 36 L146 36 L172 48 Z" fill="#0F172A" opacity="0.75"/>
+            <path d="M44 48 L58 39 L74 39 L74 48 Z" fill="#CBD5E1" stroke="#475569" stroke-width="1"/>
+            <rect x="26" y="55" width="7" height="5" rx="1" fill="#FEF08A"/>
+            <rect x="207" y="55" width="7" height="5" rx="1" fill="#EF4444"/>`;
+          wheels = renderWheelSVG(66, 72, 14, car.wheelType, acc) + renderWheelSVG(176, 72, 16, car.wheelType, acc);
+          break;
+      }
     }
 
     const a11yAttrs = isDecorative
@@ -846,7 +987,7 @@
 
           <button type="button" class="blister-window" data-inspect-car="${esc(car.id)}" aria-label="Inspect ${esc(car.name)}">
             ${renderCarSVG(car)}
-            <span class="blister-window-badge">${esc(car.scale)} &middot; ${esc(car.wheelType.split(' ')[0])}</span>
+            <span class="blister-window-badge">${esc(car.scale)} &middot; ${esc(getWheelShortBadge(car.wheelType))}</span>
           </button>
 
           <div>
@@ -994,7 +1135,8 @@
   function renderMarketCharts() {
     const ms = state.data.marketStats;
     $('#chart-car-total').textContent = String(state.data.cars.length);
-    $('#market-disclaimer').textContent = ms.disclaimer || '';
+    $('#market-disclaimer').textContent =
+      'Methodology: Rarity shares and average value ranges by product line are calculated directly from the 42 curated catalog entries. Annual casting output, collector share percentages, and demographic segments are illustrative hobby estimates for visual reference — not official Mattel disclosures.';
 
     // 1. Rarity Distribution Donut Chart
     const rarityBox = $('#chart-rarity');
@@ -1034,11 +1176,31 @@
         </div>
       </div>`;
 
-    // 2. Estimated Value Range by Line
+    // 2. Estimated Value Range by Line (clean full short labels + scale axis)
     const valBox = $('#chart-values');
     const rate = state.currency === 'INR' ? (state.data.meta.currencyBasis?.usdToInrRate || 85) : 1;
     const rows = (ms.valueTiersByLine || []).slice().sort((a, b) => b.avgEstMidUSD - a.avgEstMidUSD);
     const maxVal = Math.max(...rows.map((r) => r.avgEstMaxUSD * rate), 1);
+
+    const shortLineName = (r) => {
+      const map = {
+        'RLC': 'Red Line Club',
+        'STH': 'Super TH',
+        'TH': 'Treasure Hunt',
+        'CC': 'Car Culture',
+        'BLV': 'Boulevard',
+        'TT': 'Team Transport',
+        'F&F': 'Fast & Furious',
+        'POP': 'Pop Culture',
+        'MT': 'Monster Trucks',
+        'TRK': 'Track Stars',
+        'SET': 'Sets & 5-Packs',
+        'ML': 'Mainline',
+      };
+      return map[r.badge] || r.name.replace(/\s*\(.*?\)/g, '');
+    };
+
+    const ticks = [0, 0.25, 0.5, 0.75, 1].map((p) => formatMoney(maxVal * p));
 
     valBox.innerHTML = `<div class="range-bars-list">
       ${rows.map((r) => {
@@ -1048,24 +1210,33 @@
         const widthPct = Math.max(((maxV - minV) / maxVal) * 100, 3);
         return `
           <div class="range-row" title="${esc(r.name)}: avg ${formatMoney(minV)}–${formatMoney(maxV)}">
-            <span class="range-label">${esc(r.badge)} &middot; ${esc(r.name.split('/')[0].split(' ')[0])}</span>
+            <span class="range-label">${esc(shortLineName(r))}</span>
             <div class="range-track">
               <div class="range-fill" style="left:${leftPct.toFixed(1)}%; width:${widthPct.toFixed(1)}%"></div>
             </div>
             <span class="range-val">${formatMoney(minV)}–${formatMoney(maxV)}</span>
           </div>`;
       }).join('')}
+      <div class="range-axis" aria-hidden="true">
+        <span></span>
+        <div class="range-axis-ticks">
+          <span>${ticks[0]}</span>
+          <span>${ticks[2]}</span>
+          <span>${ticks[4]}</span>
+        </div>
+        <span></span>
+      </div>
     </div>`;
 
-    // 3. Era Output Trend SVG Bar + Collector Share Line
+    // 3. Era Output Trend SVG Bar + Collector Share Line (with clear % labels)
     const eraBox = $('#chart-eras');
     const trend = ms.eraOutputTrend || [];
     const maxCast = Math.max(...trend.map((t) => t.approxAnnualCastings), 260);
-    const w = 440;
-    const h = 210;
-    const padL = 34;
-    const padR = 16;
-    const padT = 20;
+    const w = 460;
+    const h = 224;
+    const padL = 32;
+    const padR = 36;
+    const padT = 24;
     const padB = 34;
     const innerW = w - padL - padR;
     const innerH = h - padT - padB;
@@ -1078,34 +1249,47 @@
       const y = padT + innerH - bh;
       return `
         <g>
-          <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="var(--brand-cobalt)" opacity="0.88">
+          <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="var(--brand-cobalt)" opacity="0.86">
             <title>${esc(t.name)} (${esc(t.label)}): ~${t.approxAnnualCastings} castings/yr, ${t.estCollectorSharePct}% collector share</title>
           </rect>
-          <text x="${(x + bw / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="var(--text-primary)">${t.approxAnnualCastings}</text>
+          <text x="${(x + bw / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" font-family="var(--font-mono)" font-size="9" font-weight="700" fill="var(--text-primary)">${t.approxAnnualCastings}</text>
           <text x="${(x + bw / 2).toFixed(1)}" y="${h - 14}" text-anchor="middle" font-family="var(--font-mono)" font-size="9" fill="var(--text-secondary)">${esc(t.label)}</text>
         </g>`;
     }).join('');
 
     const linePts = trend.map((t, i) => {
       const x = padL + i * step + step / 2;
-      const y = padT + innerH - (t.estCollectorSharePct / 60) * innerH;
+      const y = padT + innerH - (t.estCollectorSharePct / 65) * innerH;
       return `${x.toFixed(1)},${y.toFixed(1)}`;
     }).join(' ');
 
     eraBox.innerHTML = `
-      <svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Era annual casting output bar chart with collector share trend line">
+      <svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Era annual casting output bar chart with collector share percentage trend line">
         <line x1="${padL}" y1="${padT + innerH}" x2="${w - padR}" y2="${padT + innerH}" stroke="var(--border-strong)" stroke-width="1"/>
+        ${[0, 30, 60].map((pct) => {
+          const gy = padT + innerH - (pct / 65) * innerH;
+          return `
+            <line x1="${padL}" y1="${gy.toFixed(1)}" x2="${w - padR}" y2="${gy.toFixed(1)}" stroke="var(--border-subtle)" stroke-dasharray="3 3" stroke-width="0.9"/>
+            <text x="${w - padR + 5}" y="${(gy + 3).toFixed(1)}" font-family="var(--font-mono)" font-size="8.5" fill="var(--accent-orange-fg)">${pct}%</text>`;
+        }).join('')}
         ${bars}
         <polyline points="${linePts}" fill="none" stroke="var(--brand-orange)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
         ${trend.map((t, i) => {
           const x = padL + i * step + step / 2;
-          const y = padT + innerH - (t.estCollectorSharePct / 60) * innerH;
-          return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="var(--brand-orange)" stroke="var(--bg-surface)" stroke-width="1.5"/>`;
+          const y = padT + innerH - (t.estCollectorSharePct / 65) * innerH;
+          const labelY = Math.max(12, y - 9);
+          return `
+            <g>
+              <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="var(--brand-orange)" stroke="var(--bg-surface)" stroke-width="1.5">
+                <title>${esc(t.label)}: ${t.estCollectorSharePct}% est. collector share</title>
+              </circle>
+              <text x="${x.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" font-family="var(--font-mono)" font-size="8.5" font-weight="700" fill="var(--accent-orange-fg)">${t.estCollectorSharePct}%</text>
+            </g>`;
         }).join('')}
       </svg>
-      <div style="display:flex; gap:14px; font-size:0.74rem; color:var(--text-secondary); margin-top:6px;">
-        <span><strong style="color:var(--accent-cobalt-fg);">&#9632;</strong> Approx. castings/year</span>
-        <span><strong style="color:var(--accent-orange-fg);">&#9679;</strong> Est. collector share %</span>
+      <div style="display:flex; flex-wrap:wrap; gap:14px; font-size:0.74rem; color:var(--text-secondary); margin-top:6px;">
+        <span><strong style="color:var(--accent-cobalt-fg);">&#9632;</strong> Approx. castings/year (left bars)</span>
+        <span><strong style="color:var(--accent-orange-fg);">&#9679;</strong> Est. collector share % (right axis)</span>
       </div>`;
 
     // 4. Collector Demographics
@@ -1240,6 +1424,7 @@
               <div class="inspector-actions">
                 <button type="button" class="btn btn-primary" data-race-car="${esc(car.id)}">Race This Car &rarr;</button>
                 <button type="button" class="btn btn-cobalt" data-flip-inspector="true">↻ Flip Card</button>
+                <button type="button" class="btn btn-secondary" data-compare-car="${esc(car.id)}">&#8644; Compare</button>
                 <button type="button" class="btn btn-secondary" data-toggle-owned="${esc(car.id)}">${isOwned ? '✓ In Garage' : '+ Add to Garage'}</button>
                 <button type="button" class="btn btn-secondary" data-toggle-wish="${esc(car.id)}">${isWish ? '★ Wishlisted' : '☆ Wishlist'}</button>
               </div>
@@ -1285,18 +1470,154 @@
               <div class="inspector-actions">
                 <button type="button" class="btn btn-cobalt" data-flip-inspector="true">↻ Back to Front</button>
                 <button type="button" class="btn btn-primary" data-race-car="${esc(car.id)}">Race This Car &rarr;</button>
+                <button type="button" class="btn btn-secondary" data-compare-car="${esc(car.id)}">&#8644; Compare</button>
                 <button type="button" class="btn btn-secondary" data-toggle-owned="${esc(car.id)}">${isOwned ? '✓ In Garage' : '+ Add to Garage'}</button>
               </div>
             </div>
           </div>
         </div>
       </div>`;
+
+    syncFlipAccessibility();
+  }
+
+  function syncFlipAccessibility() {
+    const front = $('#inspector-content .flip-front');
+    const back = $('#inspector-content .flip-back');
+    if (!front || !back) return;
+    if (state.inspectorFlipped) {
+      front.setAttribute('aria-hidden', 'true');
+      front.setAttribute('inert', '');
+      back.removeAttribute('aria-hidden');
+      back.removeAttribute('inert');
+    } else {
+      back.setAttribute('aria-hidden', 'true');
+      back.setAttribute('inert', '');
+      front.removeAttribute('aria-hidden');
+      front.removeAttribute('inert');
+    }
   }
 
   function flipInspectorCard() {
     state.inspectorFlipped = !state.inspectorFlipped;
     const card = $('#inspector-flip-card');
     if (card) card.classList.toggle('is-flipped', state.inspectorFlipped);
+    syncFlipAccessibility();
+  }
+
+  /* -------------------------------------------------------------------------
+     Side-by-Side Versus Casting Comparator Modal
+     ------------------------------------------------------------------------- */
+  let compareCarA = null;
+  let compareCarB = null;
+
+  function populateCompareSelects() {
+    const selA = $('#compare-select-a');
+    const selB = $('#compare-select-b');
+    if (!selA || !selB || !state.data) return;
+    const sorted = state.data.cars.slice().sort((a, b) => a.name.localeCompare(b.name));
+    const opts = sorted.map((c) => `<option value="${esc(c.id)}">${esc(c.name)} (${c.year} · ${esc(getRarityShort(c.rarity))})</option>`).join('');
+    selA.innerHTML = opts;
+    selB.innerHTML = opts;
+    if (!compareCarA || !getCarById(compareCarA)) compareCarA = 'nissan-skyline-gtr-r34-rlc';
+    if (!compareCarB || !getCarById(compareCarB)) compareCarB = '55-chevy-bel-air-gasser-sth';
+    if (!getCarById(compareCarA)) compareCarA = sorted[0]?.id;
+    if (!getCarById(compareCarB)) compareCarB = sorted[1]?.id || sorted[0]?.id;
+    selA.value = compareCarA;
+    selB.value = compareCarB;
+  }
+
+  function openCompareModal(preloadId) {
+    closeInspector();
+    closeGarageDrawer();
+    populateCompareSelects();
+    if (preloadId && getCarById(preloadId)) {
+      compareCarA = preloadId;
+      if (compareCarB === preloadId) {
+        const alt = state.data.cars.find((c) => c.id !== preloadId);
+        if (alt) compareCarB = alt.id;
+      }
+      $('#compare-select-a').value = compareCarA;
+      $('#compare-select-b').value = compareCarB;
+    }
+    state.lastFocusedEl = document.activeElement;
+    renderCompareModal();
+    $('#compare-backdrop').hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('#compare-modal').focus();
+  }
+
+  function closeCompareModal() {
+    const backdrop = $('#compare-backdrop');
+    if (!backdrop || backdrop.hidden) return;
+    backdrop.hidden = true;
+    document.body.style.overflow = '';
+    if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === 'function') {
+      state.lastFocusedEl.focus();
+    }
+  }
+
+  function renderCompareModal() {
+    const body = $('#compare-body');
+    const a = getCarById(compareCarA);
+    const b = getCarById(compareCarB);
+    if (!body || !a || !b) return;
+
+    const metrics = [
+      { label: 'Speed', va: a.stats.speed, vb: b.stats.speed },
+      { label: 'Accel', va: a.stats.acceleration, vb: b.stats.acceleration },
+      { label: 'Handling', va: a.stats.handling, vb: b.stats.handling },
+      { label: 'Boost', va: a.stats.boost, vb: b.stats.boost },
+      { label: 'Weight', va: a.stats.weight, vb: b.stats.weight },
+      { label: 'Rarity', va: a.rarityScore, vb: b.rarityScore },
+    ];
+
+    const perfA = a.stats.speed + a.stats.acceleration + a.stats.handling + a.stats.boost;
+    const perfB = b.stats.speed + b.stats.acceleration + b.stats.handling + b.stats.boost;
+    const winner = perfA === perfB ? null : (perfA > perfB ? a : b);
+
+    const valA = getValueRange(a);
+    const valB = getValueRange(b);
+    const midA = (valA.min + valA.max) / 2;
+    const midB = (valB.min + valB.max) / 2;
+    const valLeader = midA === midB ? 'Tie on est. midpoint' : (midA > midB ? `${a.name} leads by ${formatMoney(midA - midB)}` : `${b.name} leads by ${formatMoney(midB - midA)}`);
+
+    body.innerHTML = `
+      <div class="compare-cards-row">
+        <div class="compare-car-card is-lane-a">
+          <div class="compare-car-stage">${renderCarSVG(a)}</div>
+          <span class="rarity-badge ${getRarityClass(a.rarity)}">${esc(getRarityShort(a.rarity))}</span>
+          <h3>${esc(a.name)}</h3>
+          <p class="compare-car-meta">${a.year} &middot; ${esc(a.wheelType)}<br>${formatMoney(valA.min)}–${formatMoney(valA.max)} est.</p>
+        </div>
+        <div class="compare-car-card is-lane-b">
+          <div class="compare-car-stage">${renderCarSVG(b)}</div>
+          <span class="rarity-badge ${getRarityClass(b.rarity)}">${esc(getRarityShort(b.rarity))}</span>
+          <h3>${esc(b.name)}</h3>
+          <p class="compare-car-meta">${b.year} &middot; ${esc(b.wheelType)}<br>${formatMoney(valB.min)}–${formatMoney(valB.max)} est.</p>
+        </div>
+      </div>
+
+      <div class="compare-verdict">
+        <span>Track Rating: <strong>${winner ? `${esc(winner.name)} (${Math.max(perfA, perfB)} vs ${Math.min(perfA, perfB)})` : `Dead Heat (${perfA} pts each)`}</strong></span>
+        <span>Market Value: <strong>${esc(valLeader)}</strong></span>
+      </div>
+
+      <div class="versus-bars">
+        ${metrics.map((m) => `
+          <div class="versus-row">
+            <span class="versus-val is-a ${m.va > m.vb ? 'is-winner' : ''}">${m.va}</span>
+            <div class="versus-track is-left"><div class="versus-fill-a" style="width:${m.va}%"></div></div>
+            <span class="versus-label">${m.label}</span>
+            <div class="versus-track is-right"><div class="versus-fill-b" style="width:${m.vb}%"></div></div>
+            <span class="versus-val is-b ${m.vb > m.va ? 'is-winner' : ''}">${m.vb}</span>
+          </div>`).join('')}
+      </div>
+
+      <div class="compare-footer-actions">
+        <button type="button" class="btn btn-cobalt btn-sm" data-race-car="${esc(a.id)}">Race ${esc(a.name.split(' ').slice(0, 2).join(' '))} &rarr;</button>
+        <button type="button" class="btn btn-primary btn-sm" data-race-car="${esc(b.id)}">Race ${esc(b.name.split(' ').slice(0, 2).join(' '))} &rarr;</button>
+      </div>`;
   }
 
   /* -------------------------------------------------------------------------
@@ -2445,6 +2766,9 @@
     $$('.currency-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         applyCurrency(btn.dataset.currency, true);
+        if ($('#compare-backdrop') && !$('#compare-backdrop').hidden) {
+          renderCompareModal();
+        }
         persistPrefs();
       });
     });
@@ -2552,6 +2876,29 @@
       if (e.target === $('#inspector-backdrop')) closeInspector();
     });
 
+    // Versus Comparator modal controls
+    $('#btn-open-compare').addEventListener('click', () => openCompareModal());
+    $('#btn-close-compare').addEventListener('click', closeCompareModal);
+    $('#compare-backdrop').addEventListener('click', (e) => {
+      if (e.target === $('#compare-backdrop')) closeCompareModal();
+    });
+    $('#compare-select-a').addEventListener('change', (e) => {
+      compareCarA = e.target.value;
+      renderCompareModal();
+    });
+    $('#compare-select-b').addEventListener('change', (e) => {
+      compareCarB = e.target.value;
+      renderCompareModal();
+    });
+    $('#btn-compare-swap').addEventListener('click', () => {
+      const tmp = compareCarA;
+      compareCarA = compareCarB;
+      compareCarB = tmp;
+      $('#compare-select-a').value = compareCarA;
+      $('#compare-select-b').value = compareCarB;
+      renderCompareModal();
+    });
+
     // Arcade mode tabs & Track Rush controls
     $('#tab-track-rush').addEventListener('click', () => switchArcadeMode('track-rush'));
     $('#tab-quiz').addEventListener('click', () => switchArcadeMode('quiz'));
@@ -2657,9 +3004,15 @@
         flipInspectorCard();
         return;
       }
+      const compareBtn = e.target.closest('[data-compare-car]');
+      if (compareBtn) {
+        openCompareModal(compareBtn.dataset.compareCar);
+        return;
+      }
       const raceBtn = e.target.closest('[data-race-car]');
       if (raceBtn) {
         closeInspector();
+        closeCompareModal();
         TrackRush.selectCar(raceBtn.dataset.raceCar, true);
         return;
       }
@@ -2684,6 +3037,10 @@
     // Global keyboard handler
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        if ($('#compare-backdrop') && !$('#compare-backdrop').hidden) {
+          closeCompareModal();
+          return;
+        }
         if (!$('#inspector-backdrop').hidden) {
           closeInspector();
           return;
