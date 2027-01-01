@@ -3163,6 +3163,12 @@
     $('#btn-resume-race').addEventListener('click', () => TrackRush.pauseToggle());
     $('#btn-restart-paused').addEventListener('click', () => TrackRush.start());
     $('#btn-game-pause').addEventListener('click', () => TrackRush.pauseToggle());
+    $('#btn-game-maximize').addEventListener('click', () => TrackRush.toggleMaximize());
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement && TrackRush.isMaximized()) {
+        TrackRush.applyMaximizeUI(false);
+      }
+    });
     $('#btn-game-mute').addEventListener('click', () => {
       state.muted = !state.muted;
       applyMuteUI();
@@ -3172,10 +3178,12 @@
     $('#btn-sidebar-inspect').addEventListener('click', () => openInspector(state.selectedRaceCarId));
     $('#race-car-select').addEventListener('change', (e) => TrackRush.selectCar(e.target.value));
 
-    // Mobile touch steering & swipe
+    // Action & mobile touch controls
     $('#btn-touch-left').addEventListener('click', () => TrackRush.steer(-1));
     $('#btn-touch-right').addEventListener('click', () => TrackRush.steer(1));
     $('#btn-touch-boost').addEventListener('click', () => TrackRush.activateBoost());
+    $('#btn-touch-jump').addEventListener('click', () => TrackRush.jump());
+    $('#btn-touch-shoot').addEventListener('click', () => TrackRush.shoot());
 
     const canvas = $('#track-rush-canvas');
     canvas.addEventListener('touchstart', (e) => {

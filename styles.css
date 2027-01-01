@@ -3963,6 +3963,14 @@ main,
 body.game-is-maximized {
   overflow: hidden;
 }
+body.game-is-maximized .site-header,
+body.game-is-maximized .site-footer,
+body.game-is-maximized #signal-field {
+  display: none !important;
+}
+body.game-is-maximized main {
+  z-index: 950 !important;
+}
 
 .game-stage-wrap.is-maximized {
   position: fixed;
