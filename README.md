@@ -1,0 +1,69 @@
+# Hot Wheels Hub & Collector Arcade
+
+An interactive, zero-dependency, collector-grade **1:64 die-cast encyclopedia, market insights lab, personal garage tracker, and playable arcade** built with semantic HTML5, modern CSS3, vanilla ES2022+ JavaScript, custom inline SVG vehicle artwork, and HTML5 Canvas.
+
+> **Independent Fan Project Notice:** Hot Wheels Hub & Collector Arcade is an unofficial, non-commercial educational and entertainment showcase. It is **not affiliated with, endorsed by, or sponsored by Mattel, Inc.** Hot Wheels® and related marks belong to Mattel, Inc. Secondary-market prices shown across the app are illustrative modeled estimates.
+
+---
+
+## Features
+
+1. **Showroom Light & Pit Asphalt Dark Themes** — Tactile die-cast heritage palette (racing orange, heritage cobalt, Spectraflame crimson, brushed chrome) with live **USD ↔ INR** dual-currency switching and WCAG 2.1 AA contrast.
+2. **Types & Lines Guide (12 Product Lines)** — Compare Mainline, Treasure Hunt, Super Treasure Hunt, Car Culture, Boulevard, Team Transport, Red Line Club (RLC), Monster Trucks, Fast & Furious, Pop Culture, Track Stars, and Collector Sets / 5-Packs with rarity stars, retail bands, materials, wheel specs, and click-to-filter integration (plus status notes on *Silver Series*, discontinued *Hot Wheels id*, and wound-down *Virtual/NFT Garage*).
+3. **Interactive Showroom Encyclopedia (42 Castings)** — Real-time search, category pills, rarity & era filters, 7 sort modes, tactile J-hook blister cards with bespoke inline SVG vehicle illustrations across all **10 `silhouetteType` profiles**, earned foil shimmer exclusively on TH/STH/Chase/RLC cards, and quick Garage/Wishlist toggles.
+4. **3D Blister-Card Inspector Modal** — Flip between **Front** (artwork, stat bars, specs, Finish/Wheels/Body) and **Back** (dual-currency value bands, casting lore, collector pro tip, tags) with keyboard `F` flip, `Escape` close, and direct **"Race This Car"** launch into Track Rush.
+5. **Interactive Era Timeline (1968–Modern Era)** — Explore 6 historical eras from the Redline Sweet 16 through 2020s collector culture, innovations, retail context, and clickable castings from each era.
+6. **Market & Rarity Lab** — Real published Mattel FY2025/2026 KPI highlights (`$1,749.7M` Hot Wheels billings, `56.5%` international share, India `12.0%` CAGR), 4 live SVG/CSS charts (Rarity Distribution donut, Value Band by Line in USD/INR, Era Output & Collector Share trend, Collector Demographics), and an Ecosystem & Competitor Comparison table.
+7. **Collector Glossary** — Searchable 16-term field guide covering Base Codes, Case Codes (A–Q), Spectraflame, Real Riders, ZAMAC, Chase `0/5`, Short Cards, Tampos, Error Cars, and Circle Flame symbols.
+8. **My Garage & Checklist Drawer (`localStorage`)** — Track Owned vs. Wishlist items, completion % progress bar, estimated portfolio value (USD / INR), 9 unlockable collector badges, **Export JSON**, **Import JSON**, and **Reset**.
+9. **Playable Collector Arcade (2 Modes)**
+   - **Track Rush (HTML5 Canvas Stunt Racer):** Pick any of the 42 castings (its Speed, Acceleration, Handling, Boost, Weight, and colors drive gameplay!). 4-lane orange stunt track, boost pads, golden Flame Coins, airborne ramp jumps, rival traffic, barriers, oil slicks, nitro boost (`Space`), 3 lives, Web Audio API synthesized sound effects (with Mute), keyboard + mobile touch/swipe controls, persistent high scores/distance, and badge unlocks.
+   - **Collector Showdown (Trivia Quiz):** 15 verified questions with difficulty filters (`All`, `Easy`, `Medium`, `Hard`), 15-second countdown timer, streak multiplier (up to `4×`), instant explanations, and rank progression (*Peg-Hunt Rookie → Mainline Cruiser → STH Legend → RLC Vault Master*).
+
+---
+
+## Project Structure
+
+```text
+/home/antigravity/hot-wheels-hub/
+├── index.html                      # Semantic HTML5 shell & accessibility landmarks
+├── styles.css                      # Showroom & Pit Board design system (light/dark, responsive)
+├── app.js                          # Complete vanilla JS app, SVG renderer, charts & arcade engines
+├── data-bundle.js                  # Synchronous window.HOTWHEELS_DATA mirror for file:// support
+├── data/
+│   └── hotwheels-catalog.json      # Source-of-truth dataset (12 lines, 6 eras, 42 cars, 15 quiz Qs)
+├── BUSINESS_REQUIREMENTS.md        # Optimized executive BRD & functional requirements
+├── README.md                       # This guide
+└── docs/
+    ├── market-research.md          # Global & India market sizing, taxonomy, competitors, compliance
+    ├── content-guide.md            # Brand voice, editorial copy, timeline, glossary, arcade quips
+    ├── data-analysis.md            # Schema docs, catalog statistics, valuation & telemetry plan
+    ├── ui-ux-design-spec.md        # Design tokens, IA, wireframes, motion, accessibility spec
+    └── engineering-architecture.md # Technical stack, state, localStorage schema, canvas engine design
+```
+
+---
+
+## How to Run
+
+### Option 1: Direct Open (No Server Required)
+Open `index.html` directly in any modern browser. The app gracefully falls back to `data-bundle.js` (`window.HOTWHEELS_DATA`) when `fetch` is restricted on `file://`.
+
+### Option 2: Local HTTP Server (Recommended)
+```bash
+cd /home/antigravity/hot-wheels-hub
+python3 -m http.server 8000
+```
+Then visit `http://localhost:8000` in your browser. Over HTTP, the app loads live from `./data/hotwheels-catalog.json` (with `data-bundle.js` as a backup fallback).
+
+---
+
+## Validation Commands
+
+```bash
+# Validate catalog JSON
+python3 -m json.tool data/hotwheels-catalog.json > /dev/null
+
+# Syntax-check JavaScript modules
+node --check app.js && node --check data-bundle.js
+```
