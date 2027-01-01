@@ -1943,6 +1943,14 @@
       },
       boost: () => tone(190, 0.24, 'sawtooth', 0.06, 520),
       jump: () => tone(280, 0.22, 'sine', 0.08, 690),
+      shoot: () => {
+        tone(920, 0.09, 'sawtooth', 0.06, 260);
+        window.setTimeout(() => tone(620, 0.06, 'triangle', 0.04, 180), 25);
+      },
+      boom: () => {
+        tone(150, 0.22, 'sawtooth', 0.1, 38);
+        window.setTimeout(() => tone(95, 0.18, 'square', 0.06, 30), 35);
+      },
       crash: () => tone(130, 0.28, 'sawtooth', 0.12, 42),
       correct: () => {
         tone(523, 0.08, 'triangle', 0.07);
@@ -1991,6 +1999,13 @@
       boostTimer: 0,
       jumpTimer: 0,
       jumpDuration: 0.72,
+      jumpCooldown: 0,
+      ammo: 5,
+      maxAmmo: 8,
+      ammoRechargeTimer: 0,
+      fireCooldown: 0,
+      projectiles: [],
+      maximized: false,
       invulnTimer: 0,
       wobbleTimer: 0,
       shakeTimer: 0,
@@ -2092,6 +2107,11 @@
       g.boosting = false;
       g.boostTimer = 0;
       g.jumpTimer = 0;
+      g.jumpCooldown = 0;
+      g.ammo = 5;
+      g.ammoRechargeTimer = 0;
+      g.fireCooldown = 0;
+      g.projectiles = [];
       g.invulnTimer = 0;
       g.wobbleTimer = 0;
       g.shakeTimer = 0;
@@ -2100,6 +2120,7 @@
       g.particles = [];
       g.floatingTexts = [];
       setOverlay('hidden');
+      updateHUD();
       canvas?.focus({ preventScroll: true });
       Sound.boost();
       lastTime = performance.now();
@@ -2139,6 +2160,69 @@
         g.nitro = Math.max(0, g.nitro - 25);
         Sound.boost();
         spawnBurst(g.x, g.y + 34, '#FF5500', 12);
+      }
+    }
+
+    function jump() {
+      if (g.status !== 'playing') return;
+      if (g.jumpTimer > 0 || g.jumpCooldown > 0) return;
+      g.jumpTimer = g.jumpDuration;
+      g.jumpCooldown = 0.28;
+      Sound.jump();
+      spawnBurst(g.x, g.y + 22, '#34D399', 10);
+      spawnFloat(g.x, g.y - 26, 'JUMP!', '#34D399');
+    }
+
+    function shoot() {
+      if (g.status !== 'playing') return;
+      if (g.fireCooldown > 0 || g.ammo <= 0) {
+        if (g.ammo <= 0) spawnFloat(g.x, g.y - 28, 'RELOAD!', '#94A3B8');
+        return;
+      }
+      g.ammo -= 1;
+      g.fireCooldown = 0.16;
+      g.projectiles.push({
+        x: g.x - 10,
+        y: g.y - 34,
+        vy: -760,
+        color: '#FBBF24',
+      });
+      g.projectiles.push({
+        x: g.x + 10,
+        y: g.y - 34,
+        vy: -760,
+        color: '#FF6B2B',
+      });
+      Sound.shoot();
+      spawnBurst(g.x, g.y - 34, '#FBBF24', 5);
+      updateHUD();
+    }
+
+    function applyMaximizeUI(active) {
+      g.maximized = active;
+      const stage = $('#game-stage-wrap');
+      const btn = $('#btn-game-maximize');
+      if (stage) stage.classList.toggle('is-maximized', active);
+      document.body.classList.toggle('game-is-maximized', active);
+      if (btn) {
+        btn.setAttribute('aria-pressed', String(active));
+        btn.setAttribute('aria-label', active ? 'Exit maximized game window' : 'Maximize game window');
+        btn.setAttribute('title', active ? 'Exit Fullscreen (M)' : 'Maximize (M)');
+      }
+    }
+
+    function toggleMaximize() {
+      const stage = $('#game-stage-wrap');
+      if (!stage) return;
+      const next = !g.maximized;
+      applyMaximizeUI(next);
+
+      if (next && typeof stage.requestFullscreen === 'function' && !document.fullscreenElement) {
+        stage.requestFullscreen().catch(() => {
+          // CSS theater maximize remains active seamlessly if fullscreen API is restricted
+        });
+      } else if (!next && document.fullscreenElement && typeof document.exitFullscreen === 'function') {
+        document.exitFullscreen().catch(() => {});
       }
     }
 
@@ -2235,6 +2319,17 @@
         if (g.boostTimer <= 0) g.boosting = false;
       }
       if (g.jumpTimer > 0) g.jumpTimer = Math.max(0, g.jumpTimer - dt);
+      if (g.jumpCooldown > 0 && g.jumpTimer <= 0) g.jumpCooldown = Math.max(0, g.jumpCooldown - dt);
+      if (g.fireCooldown > 0) g.fireCooldown = Math.max(0, g.fireCooldown - dt);
+      if (g.ammo < g.maxAmmo) {
+        g.ammoRechargeTimer += dt;
+        if (g.ammoRechargeTimer >= 2.6) {
+          g.ammoRechargeTimer = 0;
+          g.ammo += 1;
+        }
+      } else {
+        g.ammoRechargeTimer = 0;
+      }
       if (g.invulnTimer > 0) g.invulnTimer = Math.max(0, g.invulnTimer - dt);
       if (g.wobbleTimer > 0) g.wobbleTimer = Math.max(0, g.wobbleTimer - dt);
       if (g.shakeTimer > 0) g.shakeTimer = Math.max(0, g.shakeTimer - dt);
@@ -2242,6 +2337,34 @@
       // Lateral spring lane snap
       const dx = g.targetX - g.x;
       g.x += dx * Math.min(1, g.handling * dt);
+
+      // Update blaster projectiles & destroy hazards
+      for (let pIdx = g.projectiles.length - 1; pIdx >= 0; pIdx--) {
+        const proj = g.projectiles[pIdx];
+        proj.y += proj.vy * dt;
+        if (proj.y < -40) {
+          g.projectiles.splice(pIdx, 1);
+          continue;
+        }
+        let hit = false;
+        for (let eIdx = g.entities.length - 1; eIdx >= 0; eIdx--) {
+          const e = g.entities[eIdx];
+          if (e.type !== 'barrier' && e.type !== 'rival') continue;
+          if (Math.abs(proj.x - e.x) < e.w * 0.56 + 6 && Math.abs(proj.y - e.y) < e.h * 0.52 + 12) {
+            const pts = e.type === 'rival' ? 120 : 60;
+            g.score += pts;
+            g.nitro = Math.min(100, g.nitro + 8);
+            g.shakeTimer = reducedMotion() ? 0 : 0.14;
+            Sound.boom();
+            spawnBurst(e.x, e.y, e.type === 'rival' ? '#FF5500' : '#FBBF24', 12);
+            spawnFloat(e.x, e.y - 12, e.type === 'rival' ? `KO +${pts}!` : `BLAST +${pts}!`, '#FBBF24');
+            g.entities.splice(eIdx, 1);
+            hit = true;
+            break;
+          }
+        }
+        if (hit) g.projectiles.splice(pIdx, 1);
+      }
 
       // Spawn waves
       g.spawnTimer -= dt;
@@ -2273,9 +2396,10 @@
           g.coins += 1;
           g.score += 100;
           g.nitro = Math.min(100, g.nitro + 12);
+          if (g.ammo < g.maxAmmo) g.ammo += 1;
           Sound.coin();
           spawnBurst(e.x, e.y, '#FBBF24', 8);
-          spawnFloat(e.x, e.y - 10, '+100', '#FBBF24');
+          spawnFloat(e.x, e.y - 10, '+100 · +1', '#FBBF24');
           g.entities.splice(i, 1);
         } else if (e.type === 'boostPad') {
           g.boosting = true;
@@ -2387,6 +2511,14 @@
       $('#hud-score').textContent = Math.round(g.score).toLocaleString();
       $('#hud-dist').textContent = `${Math.round(g.distance)}m`;
       $('#hud-coins').textContent = String(g.coins);
+      const ammoEl = $('#hud-ammo');
+      if (ammoEl) ammoEl.textContent = String(g.ammo);
+      const shootBadge = $('#btn-shoot-ammo');
+      if (shootBadge) shootBadge.textContent = String(g.ammo);
+      const shootBtn = $('#btn-touch-shoot');
+      if (shootBtn) shootBtn.classList.toggle('is-empty', g.ammo <= 0);
+      const jumpBtn = $('#btn-touch-jump');
+      if (jumpBtn) jumpBtn.classList.toggle('is-airborne', g.jumpTimer > 0);
       $('#hud-best').textContent = state.arcadeStats.bestScore.toLocaleString();
       $('#hud-lives').textContent = '❤ '.repeat(Math.max(0, g.lives)).trim() || '0';
       $('#hud-lives').setAttribute('aria-label', `${g.lives} lives remaining`);
@@ -2602,6 +2734,20 @@
         }
       }
 
+      // Blaster projectiles
+      for (const proj of g.projectiles) {
+        ctx.save();
+        ctx.fillStyle = proj.color;
+        ctx.shadowColor = proj.color;
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.roundRect(proj.x - 3, proj.y - 12, 6, 22, 3);
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(proj.x - 1.2, proj.y - 10, 2.4, 10);
+        ctx.restore();
+      }
+
       // Particles
       for (const p of g.particles) {
         ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
@@ -2656,7 +2802,7 @@
       if (g.status === 'playing') pauseToggle();
     }
 
-    return { init, start, pauseToggle, steer, activateBoost, selectCar, isPlaying, pauseIfPlaying, touchStart(x) { g.touchStartX = x; }, touchEnd(x) { if (g.touchStartX === null) return; const dx = x - g.touchStartX; g.touchStartX = null; if (Math.abs(dx) > 28) steer(dx > 0 ? 1 : -1); } };
+    return { init, start, pauseToggle, steer, activateBoost, jump, shoot, toggleMaximize, applyMaximizeUI, isMaximized: () => g.maximized, selectCar, isPlaying, pauseIfPlaying, touchStart(x) { g.touchStartX = x; }, touchEnd(x) { if (g.touchStartX === null) return; const dx = x - g.touchStartX; g.touchStartX = null; if (Math.abs(dx) > 28) steer(dx > 0 ? 1 : -1); } };
   })();
 
   /* -------------------------------------------------------------------------
@@ -3169,6 +3315,10 @@
           TrackRush.pauseToggle();
           return;
         }
+        if (TrackRush.isMaximized()) {
+          TrackRush.toggleMaximize();
+          return;
+        }
       }
 
       if (!$('#inspector-backdrop').hidden && e.key.toLowerCase() === 'f') {
@@ -3178,6 +3328,11 @@
 
       // Track Rush controls only when actively playing or focused on canvas
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+      if (e.key.toLowerCase() === 'm' && state.arcadeMode === 'track-rush' && $('#inspector-backdrop').hidden && (!$('#compare-backdrop') || $('#compare-backdrop').hidden)) {
+        e.preventDefault();
+        TrackRush.toggleMaximize();
+        return;
+      }
       if (TrackRush.isPlaying()) {
         if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') {
           e.preventDefault();
@@ -3185,6 +3340,12 @@
         } else if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') {
           e.preventDefault();
           TrackRush.steer(1);
+        } else if (e.key === 'ArrowUp' || e.key.toLowerCase() === 'w') {
+          e.preventDefault();
+          TrackRush.jump();
+        } else if (e.key.toLowerCase() === 'f' || e.key.toLowerCase() === 'x' || e.key === 'Shift') {
+          e.preventDefault();
+          TrackRush.shoot();
         } else if (e.key === ' ') {
           e.preventDefault();
           TrackRush.activateBoost();
