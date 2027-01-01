@@ -2180,7 +2180,7 @@
         return;
       }
       g.ammo -= 1;
-      g.fireCooldown = 0.16;
+      g.fireCooldown = 0.08;
       g.projectiles.push({
         x: g.x - 10,
         y: g.y - 34,
@@ -2197,6 +2197,8 @@
       spawnBurst(g.x, g.y - 34, '#FBBF24', 5);
       updateHUD();
     }
+
+    let nativeFsActive = false;
 
     function applyMaximizeUI(active) {
       g.maximized = active;
@@ -2218,11 +2220,21 @@
       applyMaximizeUI(next);
 
       if (next && typeof stage.requestFullscreen === 'function' && !document.fullscreenElement) {
-        stage.requestFullscreen().catch(() => {
-          // CSS theater maximize remains active seamlessly if fullscreen API is restricted
-        });
+        stage.requestFullscreen()
+          .then(() => { nativeFsActive = true; })
+          .catch(() => { nativeFsActive = false; });
       } else if (!next && document.fullscreenElement && typeof document.exitFullscreen === 'function') {
+        nativeFsActive = false;
         document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function onNativeFullscreenChange() {
+      if (document.fullscreenElement) {
+        nativeFsActive = true;
+      } else if (nativeFsActive) {
+        nativeFsActive = false;
+        if (g.maximized) applyMaximizeUI(false);
       }
     }
 
@@ -2323,7 +2335,7 @@
       if (g.fireCooldown > 0) g.fireCooldown = Math.max(0, g.fireCooldown - dt);
       if (g.ammo < g.maxAmmo) {
         g.ammoRechargeTimer += dt;
-        if (g.ammoRechargeTimer >= 2.6) {
+        if (g.ammoRechargeTimer >= 3.5) {
           g.ammoRechargeTimer = 0;
           g.ammo += 1;
         }
@@ -2802,7 +2814,7 @@
       if (g.status === 'playing') pauseToggle();
     }
 
-    return { init, start, pauseToggle, steer, activateBoost, jump, shoot, toggleMaximize, applyMaximizeUI, isMaximized: () => g.maximized, selectCar, isPlaying, pauseIfPlaying, touchStart(x) { g.touchStartX = x; }, touchEnd(x) { if (g.touchStartX === null) return; const dx = x - g.touchStartX; g.touchStartX = null; if (Math.abs(dx) > 28) steer(dx > 0 ? 1 : -1); } };
+    return { init, start, pauseToggle, steer, activateBoost, jump, shoot, toggleMaximize, applyMaximizeUI, onNativeFullscreenChange, isMaximized: () => g.maximized, selectCar, isPlaying, pauseIfPlaying, touchStart(x) { g.touchStartX = x; }, touchEnd(x) { if (g.touchStartX === null) return; const dx = x - g.touchStartX; g.touchStartX = null; if (Math.abs(dx) > 28) steer(dx > 0 ? 1 : -1); } };
   })();
 
   /* -------------------------------------------------------------------------
@@ -3164,11 +3176,7 @@
     $('#btn-restart-paused').addEventListener('click', () => TrackRush.start());
     $('#btn-game-pause').addEventListener('click', () => TrackRush.pauseToggle());
     $('#btn-game-maximize').addEventListener('click', () => TrackRush.toggleMaximize());
-    document.addEventListener('fullscreenchange', () => {
-      if (!document.fullscreenElement && TrackRush.isMaximized()) {
-        TrackRush.applyMaximizeUI(false);
-      }
-    });
+    document.addEventListener('fullscreenchange', () => TrackRush.onNativeFullscreenChange());
     $('#btn-game-mute').addEventListener('click', () => {
       state.muted = !state.muted;
       applyMuteUI();
