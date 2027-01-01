@@ -10,7 +10,7 @@ An interactive, zero-dependency, collector-grade **1:64 die-cast encyclopedia, m
 
 ## Features
 
-1. **Showroom Light & Pit Asphalt Dark Themes** — Tactile die-cast heritage palette (racing orange, heritage cobalt, Spectraflame crimson, brushed chrome) with live **USD ↔ INR** dual-currency switching and WCAG 2.1 AA contrast.
+1. **Portfolio-Inspired Design & Motion System (`portfolio-motion.js`)** — Draws directly from [`anurag-portfolio`](https://github.com/anuragmohantybyteiq-dev/anurag-portfolio): **4-accent live switcher** (*Vermilion*, *Cobalt*, *Emerald*, *Amber*), **Showroom Light & Pit Asphalt Dark** modes, subtle SVG paper grain, **`SignalField`** ambient canvas (dot grid, outer-wing shards, stepped chromatic bursts on clicks & theme shifts), **`BlurText`** hero reveal, **`ShinyText`** metallic eyebrow sweep, **`CountUp`** metrics, **`Magnet`** spring CTAs, diagonal **`.shimmer`** sweeps, **`SpotlightCard`** pointer glow, frosted sticky header with animated **`.nl`** underline nav spy, and staggered scroll reveals (all respecting `prefers-reduced-motion`).
 2. **Types & Lines Guide (12 Product Lines)** — Compare Mainline, Treasure Hunt, Super Treasure Hunt, Car Culture, Boulevard, Team Transport, Red Line Club (RLC), Monster Trucks, Fast & Furious, Pop Culture, Track Stars, and Collector Sets / 5-Packs with rarity stars, retail bands, materials, wheel specs, and click-to-filter integration (plus status notes on *Silver Series*, discontinued *Hot Wheels id*, and wound-down *Virtual/NFT Garage*).
 3. **Interactive Showroom Encyclopedia (42 Castings)** — Real-time search, wrapped category pills, rarity & era filters, 7 sort modes, tactile J-hook blister cards with custom inline SVG vehicle silhouettes (including signature tooling for Civic EG hatch, Datsun 510 Wagon, VW Drag Bus, '55 Gasser, Bone Shaker, 911 GT3 RS, Batmobile, DeLorean, K.I.T.T., Deora II, and Charger), earned foil shimmer exclusively on TH/STH/Chase/RLC cards, and quick Garage/Wishlist toggles.
 4. **3D Blister-Card Inspector Modal** — Flip between **Front** (artwork, stat bars, specs, Finish/Wheels/Body) and **Back** (dual-currency value bands, casting lore, collector pro tip, tags) with keyboard `F` flip, `Escape` close, pinned `×` close button, **"Compare"**, and direct **"Race This Car"** launch into Track Rush.
@@ -30,8 +30,9 @@ An interactive, zero-dependency, collector-grade **1:64 die-cast encyclopedia, m
 ```text
 /home/antigravity/hot-wheels-hub/
 ├── index.html                      # Semantic HTML5 shell & accessibility landmarks
-├── styles.css                      # Showroom & Pit Board design system (light/dark, responsive)
+├── styles.css                      # Showroom & Pit Board + portfolio-inspired 4-accent design system
 ├── app.js                          # Complete vanilla JS app, SVG renderer, charts & arcade engines
+├── portfolio-motion.js             # SignalField canvas, accent switcher, BlurText, ShinyText, Magnet, Spotlight
 ├── data-bundle.js                  # Synchronous window.HOTWHEELS_DATA mirror for file:// support
 ├── data/
 │   └── hotwheels-catalog.json      # Source-of-truth dataset (12 lines, 6 eras, 42 cars, 15 quiz Qs)

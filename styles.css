@@ -1271,6 +1271,7 @@ kbd {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 2;
   pointer-events: none;
   background: linear-gradient(
     115deg,
@@ -3189,5 +3190,510 @@ kbd {
   }
   .blister-card.is-foil::after {
     animation: none !important;
+  }
+}
+
+/* ============================================================================
+   Portfolio-Inspired Design & Motion Layer (from anurag-portfolio)
+   - 4-Accent Live Theme Tokens (Vermilion / Cobalt / Emerald / Amber)
+   - Editorial Paper Grain, Custom Accent Scrollbar, SignalField Layer
+   - BlurText, ShinyText, Drifting Orbs, Shimmer CTAs, SpotlightCard Glow
+   - Frosted Sticky Header, Animated Underline Nav (.nl), Scroll Reveals
+   ============================================================================ */
+
+/* 4-Accent Token System (Light & Dark) */
+:root,
+:root[data-accent="vermilion"] {
+  --font-display: 'PT Sans', 'Barlow Condensed', system-ui, -apple-system, sans-serif;
+  --font-body: 'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --theme-accent: #FF6B2B;
+  --theme-accent-light: #FF8F5C;
+  --theme-accent-soft: rgba(255, 107, 43, 0.10);
+  --theme-accent-border: rgba(255, 107, 43, 0.34);
+  --rb-shiny-base: #C2410C;
+  --rb-shiny-shine: #7C2D12;
+  --brand-orange: var(--theme-accent);
+  --brand-orange-hover: var(--theme-accent-light);
+  --accent-orange-fg: #C2410C;
+  --focus-ring: var(--theme-accent);
+}
+[data-theme="dark"],
+[data-theme="dark"][data-accent="vermilion"] {
+  --rb-shiny-base: #FF6B2B;
+  --rb-shiny-shine: #FFD6C2;
+  --accent-orange-fg: #FF8F5C;
+}
+
+:root[data-accent="cobalt"] {
+  --theme-accent: #2563EB;
+  --theme-accent-light: #60A5FA;
+  --theme-accent-soft: rgba(37, 99, 235, 0.10);
+  --theme-accent-border: rgba(37, 99, 235, 0.34);
+  --rb-shiny-base: #1D4ED8;
+  --rb-shiny-shine: #1E3A8A;
+  --accent-orange-fg: #1D4ED8;
+  --on-orange: #FFFFFF;
+}
+[data-theme="dark"][data-accent="cobalt"] {
+  --theme-accent: #3B82F6;
+  --theme-accent-light: #93C5FD;
+  --rb-shiny-base: #60A5FA;
+  --rb-shiny-shine: #DBEAFE;
+  --accent-orange-fg: #60A5FA;
+  --on-orange: #0F172A;
+}
+
+:root[data-accent="emerald"] {
+  --theme-accent: #059669;
+  --theme-accent-light: #34D399;
+  --theme-accent-soft: rgba(5, 150, 105, 0.10);
+  --theme-accent-border: rgba(5, 150, 105, 0.34);
+  --rb-shiny-base: #047857;
+  --rb-shiny-shine: #064E3B;
+  --accent-orange-fg: #047857;
+  --on-orange: #FFFFFF;
+}
+[data-theme="dark"][data-accent="emerald"] {
+  --theme-accent: #10B981;
+  --theme-accent-light: #6EE7B7;
+  --rb-shiny-base: #34D399;
+  --rb-shiny-shine: #D1FAE5;
+  --accent-orange-fg: #34D399;
+  --on-orange: #0F172A;
+}
+
+:root[data-accent="amber"] {
+  --theme-accent: #D97706;
+  --theme-accent-light: #FBBF24;
+  --theme-accent-soft: rgba(217, 119, 6, 0.12);
+  --theme-accent-border: rgba(217, 119, 6, 0.36);
+  --rb-shiny-base: #B45309;
+  --rb-shiny-shine: #78350F;
+  --accent-orange-fg: #B45309;
+  --on-orange: #111317;
+}
+[data-theme="dark"][data-accent="amber"] {
+  --theme-accent: #F59E0B;
+  --theme-accent-light: #FCD34D;
+  --rb-shiny-base: #FBBF24;
+  --rb-shiny-shine: #FEF3C7;
+  --accent-orange-fg: #FBBF24;
+  --on-orange: #111317;
+}
+
+/* Subtle Editorial Paper Grain Overlay */
+body {
+  position: relative;
+  overflow-x: clip;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.30;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+}
+
+/* Fixed SignalField Background Canvas */
+.signal-field {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Custom Thin Accent Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--theme-accent);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--theme-accent-light);
+}
+::selection {
+  background: color-mix(in srgb, var(--theme-accent) 24%, transparent);
+  color: inherit;
+}
+
+/* Frosted Glass Sticky Header + Animated Underline Nav (.nl) */
+.site-header {
+  background: color-mix(in srgb, var(--bg-canvas) 62%, transparent);
+  border-bottom-color: transparent;
+  transition: background-color 280ms ease, border-color 280ms ease, box-shadow 280ms ease;
+}
+.site-header.is-scrolled {
+  background: color-mix(in srgb, var(--bg-surface) 90%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: var(--border-subtle);
+  box-shadow: 0 4px 20px -10px rgba(0, 0, 0, 0.14);
+}
+.site-header .track-stripe {
+  background: linear-gradient(90deg, var(--theme-accent), var(--theme-accent-light), var(--brand-cobalt), var(--theme-accent));
+  opacity: 0.9;
+}
+.brand-emblem {
+  background: linear-gradient(135deg, var(--theme-accent) 0%, #D91E36 100%);
+}
+.brand-dot {
+  color: var(--theme-accent);
+}
+
+.nl {
+  position: relative;
+}
+.nl::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 2px;
+  border-radius: 99px;
+  background: var(--theme-accent);
+  transition: width 220ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.nl:hover::after,
+.nl.on::after {
+  width: 100%;
+}
+.nl.on {
+  color: var(--text-primary);
+}
+
+/* Circular 4-Accent Switcher Popover */
+.accent-switcher-wrap {
+  position: relative;
+  display: inline-flex;
+}
+.accent-toggle-btn {
+  border-radius: var(--radius-pill) !important;
+}
+.accent-swatch-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  display: block;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+  transition: background-color 220ms ease, transform 200ms ease;
+}
+.accent-toggle-btn:hover .accent-swatch-dot {
+  transform: scale(1.12);
+}
+.accent-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 170px;
+  padding: 8px;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: color-mix(in srgb, var(--bg-surface) 95%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.24);
+  z-index: 200;
+  animation: modalIn 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.accent-popover[hidden] {
+  display: none;
+}
+.accent-popover-title {
+  margin: 0 0 4px;
+  padding: 2px 8px 4px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+.accent-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.accent-option:hover,
+.accent-option.is-selected {
+  background: var(--bg-surface-alt);
+  color: var(--text-primary);
+}
+.accent-opt-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.accent-opt-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+}
+.accent-on-tag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--accent-orange-fg);
+}
+
+/* Keep mobile 360px header 100% overflow-free with the new accent button */
+@media (max-width: 480px) {
+  .header-actions {
+    gap: 4px;
+  }
+  .accent-toggle-btn,
+  #btn-theme-toggle,
+  #btn-mobile-menu {
+    width: 31px !important;
+    height: 31px !important;
+  }
+  .currency-btn {
+    min-width: 28px !important;
+    padding-inline: 5px !important;
+    font-size: 0.65rem !important;
+  }
+  .garage-trigger {
+    padding-inline: 6px !important;
+    height: 31px !important;
+  }
+  .garage-trigger-label {
+    display: none !important;
+  }
+}
+
+/* Translucent section tints so SignalField peeks elegantly along wings */
+.hero-section {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--bg-canvas) 45%, transparent);
+}
+.section {
+  background: color-mix(in srgb, var(--bg-canvas) 78%, transparent);
+}
+.section-alt {
+  background: color-mix(in srgb, var(--bg-surface-alt) 72%, transparent);
+}
+
+/* Ambient Drifting Glow Orbs (Hero) */
+.hero-orb {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(68px);
+  z-index: 0;
+}
+.hero-orb-accent {
+  top: 12%;
+  right: -4%;
+  width: min(380px, 60vw);
+  height: min(380px, 60vw);
+  background: color-mix(in srgb, var(--theme-accent) 18%, transparent);
+}
+.hero-orb-neutral {
+  bottom: 10%;
+  left: -5%;
+  width: min(300px, 50vw);
+  height: min(300px, 50vw);
+  background: color-mix(in srgb, var(--brand-cobalt) 12%, transparent);
+}
+@keyframes driftSlow {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-18px, 14px, 0) scale(1.06); }
+}
+.animate-drift-slow {
+  animation: driftSlow 14s ease-in-out infinite;
+}
+.animate-drift-reverse {
+  animation: driftSlow 18s ease-in-out infinite reverse;
+}
+
+/* Hero Typography & Portfolio Reveals */
+.hero-line {
+  display: block;
+}
+.hero-line-accent {
+  color: var(--rb-shiny-base);
+}
+.blur-word {
+  display: inline-block;
+  opacity: 0.35;
+  filter: blur(5px);
+  transform: translateY(12px);
+  animation: blurRevealIn 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes blurRevealIn {
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+  }
+}
+
+.shiny-text {
+  display: inline-block;
+  background-color: var(--rb-shiny-base);
+  background-image: linear-gradient(
+    120deg,
+    var(--rb-shiny-base) 0%,
+    var(--rb-shiny-base) 40%,
+    var(--rb-shiny-shine) 50%,
+    var(--rb-shiny-base) 60%,
+    var(--rb-shiny-base) 100%
+  );
+  background-size: 300% 100%;
+  background-repeat: no-repeat;
+  background-position: 100% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Diagonal CTA Shimmer Sweep (.shimmer) & Pill Polish */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: translateX(-125%) skewX(-20deg);
+  transition: transform 520ms cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+.shimmer:hover::after {
+  transform: translateX(125%) skewX(-20deg);
+}
+.magnet-btn {
+  will-change: transform;
+}
+
+/* SpotlightCard Pointer-Tracked Glow & Tactile Elevation */
+.blister-card,
+.line-card,
+.chart-card,
+.market-kpi-card,
+.glossary-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease,
+    box-shadow 260ms ease;
+}
+.blister-card::before,
+.line-card::before,
+.chart-card::before,
+.market-kpi-card::before,
+.glossary-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  background: radial-gradient(
+    260px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in srgb, var(--theme-accent) 13%, transparent),
+    transparent 68%
+  );
+}
+.blister-card.is-spot-active::before,
+.line-card.is-spot-active::before,
+.chart-card.is-spot-active::before,
+.market-kpi-card.is-spot-active::before,
+.glossary-card.is-spot-active::before {
+  opacity: 1;
+}
+.blister-card.is-spot-active,
+.line-card.is-spot-active,
+.glossary-card.is-spot-active {
+  border-color: var(--theme-accent-border);
+}
+.blister-card > *,
+.line-card > *,
+.chart-card > *,
+.market-kpi-card > *,
+.glossary-card > * {
+  position: relative;
+  z-index: 1;
+}
+/* Ensure flip-scene cards don't double-glow over front/back faces */
+.flip-face::before {
+  display: none;
+}
+
+/* Scroll-Triggered Staggered Reveals (.reveal) */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 580ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 580ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+.reveal.d1 { transition-delay: 80ms; }
+.reveal.d2 { transition-delay: 160ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .blur-word {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .shiny-text {
+    background: none !important;
+    -webkit-text-fill-color: var(--rb-shiny-base) !important;
+    color: var(--rb-shiny-base) !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .animate-drift-slow,
+  .animate-drift-reverse,
+  .shimmer::after,
+  .nl::after,
+  .magnet-btn {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+  .blister-card::before,
+  .line-card::before,
+  .chart-card::before,
+  .market-kpi-card::before,
+  .glossary-card::before {
+    display: none !important;
   }
 }
