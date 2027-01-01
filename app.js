@@ -675,8 +675,8 @@
         <text x="16" y="20" letter-spacing="1.4">SPEC &middot; ${esc(String(car.year || ''))}</text>
         <text x="304" y="20" text-anchor="end" letter-spacing="1">${esc((sil || 'GT').toUpperCase())}</text>
       </g>
-      <circle cx="298" cy="156" r="5" fill="${paintSwatch}" stroke="#E2E8F0" stroke-width="0.8"/>
-      <circle cx="284" cy="156" r="5" fill="${esc(acc)}" stroke="#E2E8F0" stroke-width="0.8"/>
+      <circle cx="20" cy="160" r="4.5" fill="${paintSwatch}" stroke="#E2E8F0" stroke-width="0.9"/>
+      <circle cx="34" cy="160" r="4.5" fill="${esc(acc)}" stroke="#E2E8F0" stroke-width="0.9"/>
       <g transform="translate(26, 42) scale(1.12)">
         <ellipse cx="120" cy="${shadowY}" rx="96" ry="5.5" fill="rgba(0,0,0,0.52)"/>
         ${bodyMarkup}
