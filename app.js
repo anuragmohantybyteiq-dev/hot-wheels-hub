@@ -1042,7 +1042,10 @@
     const lotNum = String(idx + 1).padStart(2, '0');
     const totalNum = String(list.length).padStart(2, '0');
 
-    // Sync dynamic car-paint atmosphere on hero root & header breadcrumb
+    // Sync dynamic car-paint atmosphere site-wide & header breadcrumb
+    document.documentElement.style.setProperty('--hero-aura', aura.color);
+    document.documentElement.style.setProperty('--hero-aura-rgb', aura.rgb);
+    document.documentElement.style.setProperty('--hero-aura-fg', aura.fg);
     const heroSection = $('#top');
     if (heroSection) {
       heroSection.style.setProperty('--hero-aura', aura.color);
@@ -1459,8 +1462,11 @@
     if (!activeEra) return;
     const eraCars = state.data.cars.filter((c) => c.eraId === activeEra.id);
 
+    const startYear = (activeEra.period.match(/\d{4}/) || ['1968'])[0];
+
     detail.innerHTML = `
-      <div>
+      <div class="timeline-detail-copy">
+        <span class="era-ghost-year" aria-hidden="true">${esc(startYear)}</span>
         <p class="timeline-detail-period">${esc(activeEra.period)}</p>
         <h3 class="timeline-detail-title">${esc(activeEra.name)}</h3>
         <p class="timeline-detail-summary">${esc(activeEra.summary)}</p>
@@ -1618,10 +1624,11 @@
       const countY = countInside ? padT + innerH - 7 : y - 5;
       return `
         <g>
-          <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="0" fill="var(--text-primary)" opacity="0.18">
+          <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="0" fill="url(#eraBarGrad)">
             <title>${esc(t.name)} (${esc(t.label)}): ~${t.approxAnnualCastings} castings/yr, ${t.estCollectorSharePct}% collector share</title>
           </rect>
-          <text x="${(x + bw / 2).toFixed(1)}" y="${countY.toFixed(1)}" text-anchor="middle" font-family="var(--font-price)" font-size="8.5" font-weight="700" fill="var(--text-primary)" opacity="0.82">${t.approxAnnualCastings}</text>
+          <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="2" fill="var(--accent)"/>
+          <text x="${(x + bw / 2).toFixed(1)}" y="${countY.toFixed(1)}" text-anchor="middle" font-family="var(--font-price)" font-size="8.5" font-weight="700" fill="var(--text-primary)" opacity="0.9">${t.approxAnnualCastings}</text>
           <text x="${(x + bw / 2).toFixed(1)}" y="${h - 14}" text-anchor="middle" font-family="var(--font-price)" font-size="8.5" fill="var(--text-secondary)">${esc(t.label)}</text>
         </g>`;
     }).join('');
@@ -1634,6 +1641,12 @@
 
     eraBox.innerHTML = `
       <svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Era annual casting output bar chart with collector share percentage trend line">
+        <defs>
+          <linearGradient id="eraBarGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.14"/>
+          </linearGradient>
+        </defs>
         <line x1="${padL}" y1="${padT + innerH}" x2="${w - padR}" y2="${padT + innerH}" stroke="var(--border-strong)" stroke-width="1"/>
         ${[0, 30, 60].map((pct) => {
           const gy = padT + innerH - (pct / 65) * innerH;
@@ -1642,7 +1655,7 @@
             <text x="${w - padR + 6}" y="${(gy + 3).toFixed(1)}" font-family="var(--font-price)" font-size="8.5" fill="var(--accent-fg)">${pct}%</text>`;
         }).join('')}
         ${bars}
-        <polyline points="${linePts}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt"/>
+        <polyline points="${linePts}" fill="none" stroke="var(--text-primary)" stroke-width="1.8" stroke-linejoin="miter" stroke-linecap="butt" opacity="0.88"/>
         ${trend.map((t, i) => {
           const x = padL + i * step + step / 2;
           const y = padT + innerH - (t.estCollectorSharePct / 65) * innerH;
@@ -1652,13 +1665,13 @@
               <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="var(--accent)" stroke="var(--bg-surface-alt)" stroke-width="1.5">
                 <title>${esc(t.label)}: ${t.estCollectorSharePct}% est. collector share</title>
               </circle>
-              <text x="${x.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" font-family="var(--font-price)" font-size="8.5" font-weight="700" fill="var(--accent-fg)" style="paint-order:stroke; stroke:var(--bg-surface-alt); stroke-width:3.5px; stroke-linejoin:round;">${t.estCollectorSharePct}%</text>
+              <text x="${x.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" font-family="var(--font-price)" font-size="8.5" font-weight="700" fill="var(--text-primary)" style="paint-order:stroke; stroke:var(--bg-surface-alt); stroke-width:3.5px; stroke-linejoin:round;">${t.estCollectorSharePct}%</text>
             </g>`;
         }).join('')}
       </svg>
       <div style="display:flex; flex-wrap:wrap; align-items:center; gap:16px; font-size:0.74rem; color:var(--text-secondary); margin-top:8px;">
-        <span style="display:inline-flex; align-items:center; gap:6px;"><span style="display:inline-block; width:8px; height:8px; background:var(--text-primary); opacity:0.28;" aria-hidden="true"></span> Approx. castings/year (bars)</span>
-        <span style="display:inline-flex; align-items:center; gap:6px;"><span style="display:inline-block; width:7px; height:7px; border-radius:999px; background:var(--accent);" aria-hidden="true"></span> Est. collector share % (right axis)</span>
+        <span style="display:inline-flex; align-items:center; gap:6px;"><span style="display:inline-block; width:8px; height:8px; background:var(--accent); opacity:0.8;" aria-hidden="true"></span> Approx. castings/year (bars)</span>
+        <span style="display:inline-flex; align-items:center; gap:6px;"><span style="display:inline-block; width:10px; height:2px; background:var(--text-primary);" aria-hidden="true"></span> Est. collector share % (right axis)</span>
       </div>`;
 
     // 4. Collector Demographics (monochrome ink + single signal accent progression)
@@ -2021,18 +2034,17 @@
     const total = state.data.cars.length;
 
     $('#garage-summary-box').innerHTML = `
-      <div class="garage-metrics-row">
-        <div>
-          <span class="gm-label">Owned</span>
-          <span class="gm-val">${pm.ownedCount} / ${total}</span>
-        </div>
-        <div>
-          <span class="gm-label">Completion</span>
-          <span class="gm-val">${pm.completionPct}%</span>
-        </div>
-        <div>
-          <span class="gm-label">Est. Value</span>
-          <span class="gm-val">${formatMoney(pm.midVal)}</span>
+      <div class="garage-summary-flex">
+        ${buildRadialRingSVG('Complete', pm.completionPct, '%', 72)}
+        <div class="garage-metrics-stack">
+          <div>
+            <span class="gm-label">Owned</span>
+            <span class="gm-val">${pm.ownedCount} / ${total}</span>
+          </div>
+          <div>
+            <span class="gm-label">Est. Value</span>
+            <span class="gm-val">${formatMoney(pm.midVal)}</span>
+          </div>
         </div>
       </div>
       <div class="progress-track" role="progressbar" aria-valuenow="${pm.completionPct}" aria-valuemin="0" aria-valuemax="100" aria-label="Collection completion">
@@ -2327,7 +2339,13 @@
       const sel = $('#race-car-select');
       if (sel) sel.value = car.id;
       $('#race-car-preview').innerHTML = renderCarSVG(car);
-      $('#race-car-stats').innerHTML = buildStatBarsHTML(car.stats);
+      $('#race-car-stats').innerHTML = `
+        <div class="sidebar-rings-row">
+          ${buildRadialRingSVG('Speed', car.stats.speed, '%', 64)}
+          ${buildRadialRingSVG('Boost', car.stats.boost, '%', 64)}
+          ${buildRadialRingSVG('Rarity', car.rarityScore, '', 64)}
+        </div>
+        ${buildStatBarsHTML(car.stats)}`;
       $('#sidebar-best-dist').textContent = `${state.arcadeStats.bestDistance}m`;
       $('#hud-best').textContent = state.arcadeStats.bestScore.toLocaleString();
       $('#overlay-start-car').textContent =

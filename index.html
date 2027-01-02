@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700&family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=14">
+  <link rel="stylesheet" href="./styles.css?v=16">
   <script>
     (function () {
       try {
@@ -192,7 +192,7 @@
     </section>
 
     <!-- 01 / Catalog -->
-    <section class="section" id="explore" aria-labelledby="explore-title">
+    <section class="section" id="explore" data-watermark="CATALOG" aria-labelledby="explore-title">
       <div class="container">
         <div class="section-header">
           <div>
@@ -272,7 +272,7 @@
     </section>
 
     <!-- 02 / Product Lines Ledger -->
-    <section class="section section-alt" id="lines" aria-labelledby="lines-title">
+    <section class="section section-alt" id="lines" data-watermark="SERIES" aria-labelledby="lines-title">
       <div class="container">
         <div class="section-header">
           <div>
@@ -304,7 +304,7 @@
     </section>
 
     <!-- 03 / Chronology -->
-    <section class="section" id="timeline" aria-labelledby="timeline-title">
+    <section class="section" id="timeline" data-watermark="HISTORY" aria-labelledby="timeline-title">
       <div class="container">
         <div class="section-header">
           <div>
@@ -323,7 +323,7 @@
     </section>
 
     <!-- 04 / Market & Rarity Index -->
-    <section class="section section-alt" id="market" aria-labelledby="market-title">
+    <section class="section section-alt" id="market" data-watermark="MARKET" aria-labelledby="market-title">
       <div class="container">
         <div class="section-header">
           <div>
@@ -337,25 +337,43 @@
         </div>
 
         <div class="kpi-strip" aria-label="Key market benchmarks">
-          <div class="kpi-card">
+          <div class="kpi-card kpi-card-primary">
             <span class="kpi-label">Gross Billings (FY25)</span>
             <span class="kpi-value">$1,749.7M</span>
             <span class="kpi-delta">+11% YoY &middot; Mattel #1 brand</span>
           </div>
-          <div class="kpi-card">
-            <span class="kpi-label">International Share</span>
-            <span class="kpi-value">56.5%</span>
-            <span class="kpi-delta">$989.1M outside the US</span>
+          <div class="kpi-card kpi-card-ring">
+            <svg class="kpi-ring-svg" viewBox="0 0 64 64" width="58" height="58" aria-hidden="true">
+              <circle class="radial-track" cx="32" cy="32" r="27" fill="none" stroke-width="3"></circle>
+              <circle class="radial-fill" cx="32" cy="32" r="27" fill="none" stroke-width="3" stroke-dasharray="169.65" stroke-dashoffset="73.80" transform="rotate(-90 32 32)"></circle>
+              <text class="radial-num" x="32" y="36" text-anchor="middle" style="font-size:11px;">56.5%</text>
+            </svg>
+            <div>
+              <span class="kpi-label">International Share</span>
+              <span class="kpi-delta">$989.1M outside the US</span>
+            </div>
           </div>
-          <div class="kpi-card">
-            <span class="kpi-label">India Market CAGR</span>
-            <span class="kpi-value">12.0%</span>
-            <span class="kpi-delta">2026&ndash;2035 &middot; ~3&times; global pace</span>
+          <div class="kpi-card kpi-card-ring">
+            <svg class="kpi-ring-svg" viewBox="0 0 64 64" width="58" height="58" aria-hidden="true">
+              <circle class="radial-track" cx="32" cy="32" r="27" fill="none" stroke-width="3"></circle>
+              <circle class="radial-fill" cx="32" cy="32" r="27" fill="none" stroke-width="3" stroke-dasharray="169.65" stroke-dashoffset="118.75" transform="rotate(-90 32 32)"></circle>
+              <text class="radial-num" x="32" y="36" text-anchor="middle" style="font-size:11px;">12%</text>
+            </svg>
+            <div>
+              <span class="kpi-label">India Market CAGR</span>
+              <span class="kpi-delta">2026&ndash;2035 &middot; ~3&times; global pace</span>
+            </div>
           </div>
-          <div class="kpi-card">
-            <span class="kpi-label">Adult Collector Share</span>
-            <span class="kpi-value">~33%</span>
-            <span class="kpi-delta">Est. +28% growth in 2025</span>
+          <div class="kpi-card kpi-card-ring">
+            <svg class="kpi-ring-svg" viewBox="0 0 64 64" width="58" height="58" aria-hidden="true">
+              <circle class="radial-track" cx="32" cy="32" r="27" fill="none" stroke-width="3"></circle>
+              <circle class="radial-fill" cx="32" cy="32" r="27" fill="none" stroke-width="3" stroke-dasharray="169.65" stroke-dashoffset="113.66" transform="rotate(-90 32 32)"></circle>
+              <text class="radial-num" x="32" y="36" text-anchor="middle" style="font-size:11px;">~33%</text>
+            </svg>
+            <div>
+              <span class="kpi-label">Adult Collector Share</span>
+              <span class="kpi-delta">Est. +28% growth in 2025</span>
+            </div>
           </div>
         </div>
 
@@ -410,7 +428,7 @@
     </section>
 
     <!-- 05 / Glossary -->
-    <section class="section" id="glossary" aria-labelledby="glossary-title">
+    <section class="section" id="glossary" data-watermark="LEXICON" aria-labelledby="glossary-title">
       <div class="container">
         <div class="section-header">
           <div>
@@ -430,7 +448,7 @@
     </section>
 
     <!-- 06 / Collector Arcade -->
-    <section class="section section-alt section-arcade" id="arcade" aria-labelledby="arcade-title">
+    <section class="section section-alt section-arcade" id="arcade" data-watermark="ARCADE" aria-labelledby="arcade-title">
       <div class="container">
         <div class="section-header">
           <div>
@@ -620,7 +638,7 @@
   </main>
 
   <!-- Colophon Footer -->
-  <footer class="site-footer">
+  <footer class="site-footer" data-watermark="HUB.64">
     <div class="container footer-inner">
       <div class="footer-brand">
         <span class="brand-square" aria-hidden="true"></span>
@@ -728,7 +746,7 @@
   <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="false"></div>
 
   <script src="./data-bundle.js?v=13"></script>
-  <script src="./app.js?v=13"></script>
+  <script src="./app.js?v=14"></script>
   <script src="./portfolio-motion.js?v=13"></script>
 </body>
 </html>
