@@ -38,40 +38,40 @@
   ];
 
   const BADGE_DEFS = [
-    { id: 'first-car', icon: '🏁', name: 'Garage Opener', desc: 'Add your first casting to My Garage.' },
-    { id: 'collector-5', icon: '📦', name: 'Peg Hunter', desc: 'Own 5 or more castings in your garage.' },
-    { id: 'rare-finder', icon: '🔥', name: 'Flame Seeker', desc: 'Add a TH, STH, Chase, or RLC casting.' },
-    { id: 'collector-15', icon: '🏆', name: 'Display Case Pro', desc: 'Own 15 or more castings in your garage.' },
-    { id: 'first-launch', icon: '🚀', name: 'First Launch', desc: 'Finish a Track Rush run.' },
-    { id: 'coin-hunter', icon: '🪙', name: 'Token Sweeper', desc: 'Grab 10+ Flame Coins in a single run.' },
-    { id: 'track-legend', icon: '⚡', name: 'Track Legend', desc: 'Score 3,000+ points or reach 1,500m.' },
-    { id: 'quiz-ace', icon: '🧠', name: 'STH Legend Quizzer', desc: 'Score 70%+ in Collector Showdown.' },
-    { id: 'rlc-master', icon: '👑', name: 'RLC Vault Master', desc: 'Score 90%+ in Collector Showdown.' },
+    { id: 'first-car', icon: '01', name: 'Garage Opener', desc: 'Add your first casting to My Garage.' },
+    { id: 'collector-5', icon: '05', name: 'Peg Hunter', desc: 'Own 5 or more castings in your garage.' },
+    { id: 'rare-finder', icon: 'TH', name: 'Flame Seeker', desc: 'Add a TH, STH, Chase, or RLC casting.' },
+    { id: 'collector-15', icon: '15', name: 'Display Case', desc: 'Own 15 or more castings in your garage.' },
+    { id: 'first-launch', icon: 'TR', name: 'First Launch', desc: 'Finish a Track Rush run.' },
+    { id: 'coin-hunter', icon: '10', name: 'Token Sweeper', desc: 'Grab 10+ Flame Coins in a single run.' },
+    { id: 'track-legend', icon: '3K', name: 'Track Legend', desc: 'Score 3,000+ points or reach 1,500m.' },
+    { id: 'quiz-ace', icon: '70', name: 'Showdown Regular', desc: 'Score 70%+ in Collector Showdown.' },
+    { id: 'rlc-master', icon: '90', name: 'Archive Master', desc: 'Score 90%+ in Collector Showdown.' },
   ];
 
   const LINE_COLORS = {
-    'mainline': '#0052CC',
+    'mainline': '#1D4ED8',
     'treasure-hunt': '#047857',
-    'super-treasure-hunt': '#D91E36',
-    'car-culture': '#1F2937',
+    'super-treasure-hunt': '#B91C1C',
+    'car-culture': '#374151',
     'boulevard': '#0F766E',
     'team-transport': '#B45309',
     'rlc': '#4338CA',
-    'monster-trucks': '#DC2626',
-    'fast-and-furious': '#EA580C',
-    'pop-culture': '#0284C7',
-    'track-stars': '#FF5500',
+    'monster-trucks': '#991B1B',
+    'fast-and-furious': '#B83B14',
+    'pop-culture': '#0369A1',
+    'track-stars': '#C2410C',
     'collector-sets': '#475569',
   };
 
   const RARITY_CHART_COLORS = {
-    'Common': '#0052CC',
+    'Common': '#4B6584',
     'Uncommon': '#64748B',
-    'Rare': '#D91E36',
+    'Rare': '#B91C1C',
     'Treasure Hunt': '#047857',
-    'Super Treasure Hunt': '#FF5500',
+    'Super Treasure Hunt': '#B83B14',
     'Chase': 'var(--chart-chase)',
-    'RLC Exclusive': '#FBBF24',
+    'RLC Exclusive': '#B45309',
   };
 
   const GAME_QUIPS = {
@@ -350,6 +350,7 @@
     'nissan-skyline-gtr-r34-ff': './assets/cars/nissan-skyline-gtr-r34-ff.webp',
     'nissan-skyline-gtr-r34-aero-lift': './assets/cars/nissan-skyline-gtr-r34-aero-lift.webp',
     'nissan-skyline-gtr-r32-cc': './assets/cars/nissan-skyline-gtr-r32-cc.webp',
+    'nissan-gt-r-r35-diorama': './assets/cars/nissan-gt-r-r35-diorama.webp',
     'twin-mill-1969': './assets/cars/twin-mill-1969.webp',
     'porsche-911-gt3-rs-cc': './assets/cars/porsche-911-gt3-rs-cc.webp',
     'porsche-356-speedster-tt': './assets/cars/porsche-356-speedster-tt.webp',
@@ -372,24 +373,37 @@
     '83-chevy-silverado-sth': './assets/cars/83-chevy-silverado-sth.webp',
     '83-chevy-silverado-rlc': './assets/cars/83-chevy-silverado-rlc.webp',
     'toyota-supra-mk4-blv': './assets/cars/toyota-supra-mk4-blv.webp',
+    'toyota-supra-mk4-ff': './assets/cars/toyota-supra-mk4-ff.webp',
+    'dodge-charger-1970-ff': './assets/cars/dodge-charger-1970-ff.webp',
     'subaru-impreza-22b-blv': './assets/cars/subaru-impreza-22b-blv.webp',
     'mercedes-190e-evo2-blv': './assets/cars/mercedes-190e-evo2-blv.webp',
     'volkswagen-drag-bus-rlc': './assets/cars/volkswagen-drag-bus-rlc.webp',
+    'batmobile-1989-pop': './assets/cars/batmobile-1989-pop.webp',
+    'kitt-knight-rider-pop': './assets/cars/kitt-knight-rider-pop.webp',
+    'delorean-time-machine-pop': './assets/cars/delorean-time-machine-pop.webp',
+    'grave-digger-mt': './assets/cars/grave-digger-mt.webp',
+    'bigfoot-mt': './assets/cars/bigfoot-mt.webp',
+    'tiger-shark-mt': './assets/cars/tiger-shark-mt.webp',
+    'rip-rod-track': './assets/cars/rip-rod-track.webp',
+    '24-ours-track': './assets/cars/24-ours-track.webp',
   };
 
   const HERO_SHOWCASE_IDS = [
     '55-chevy-bel-air-gasser-sth',
     'nissan-skyline-gtr-r34-rlc',
-    'mazda-787b-sth',
-    'volkswagen-drag-bus-rlc',
-    'twin-mill-1969',
-    'porsche-911-gt3-rs-cc',
-    'ford-gt40-cc',
+    'batmobile-1989-pop',
+    'delorean-time-machine-pop',
     'ferrari-f40-1989',
-    'bone-shaker-2024-th',
+    'porsche-911-gt3-rs-cc',
+    'mazda-787b-sth',
+    'dodge-charger-1970-ff',
+    'twin-mill-1969',
+    'ford-gt40-cc',
+    'kitt-knight-rider-pop',
+    'grave-digger-mt',
+    'nissan-gt-r-r35-diorama',
     'datsun-510-wagon-sth',
-    'porsche-356-speedster-tt',
-    'koenigsegg-jesko-2020',
+    'volkswagen-drag-bus-rlc',
   ];
 
   function hasStudioPhoto(carId) {
@@ -880,7 +894,7 @@
       persistGarage();
       if (notify) {
         for (const b of newlyUnlocked) {
-          showToast(`Badge Unlocked: ${b.icon} ${b.name}`);
+          showToast(`Badge Unlocked: ${b.name}`);
         }
       }
     }
@@ -897,7 +911,7 @@
       state.garage.owned.push(carId);
       const wIdx = state.garage.wishlist.indexOf(carId);
       if (wIdx >= 0) state.garage.wishlist.splice(wIdx, 1);
-      showToast(`Added ${car?.name || 'car'} to My Garage ✓`);
+      showToast(`Added ${car?.name || 'car'} to My Garage`);
     }
     persistGarage();
     evaluateBadges(true);
@@ -916,7 +930,7 @@
       showToast(`Removed ${car?.name || 'car'} from Wishlist`);
     } else {
       state.garage.wishlist.push(carId);
-      showToast(`Saved ${car?.name || 'car'} to Wishlist ★`);
+      showToast(`Saved ${car?.name || 'car'} to Wishlist`);
     }
     persistGarage();
     renderCatalog();
@@ -964,15 +978,27 @@
     const idx = ((heroShowcaseIdx % list.length) + list.length) % list.length;
     heroShowcaseIdx = idx;
     const featured = list[idx];
+    const val = getValueRange(featured);
+    const lotNum = String(idx + 1).padStart(2, '0');
+    const totalNum = String(list.length).padStart(2, '0');
+
     container.innerHTML = `
-      <div class="hero-showcase-stack">
-        ${buildBlisterCardHTML(featured, { hero: true, eager: true })}
-        <div class="hero-showcase-controls" aria-label="Cycle featured 3D studio renders">
-          <button type="button" class="hero-nav-btn" data-hero-nav="-1" aria-label="Previous featured casting">&lsaquo;</button>
-          <span class="hero-nav-counter">${idx + 1} / ${list.length} &middot; 3D STUDIO</span>
-          <button type="button" class="hero-nav-btn" data-hero-nav="1" aria-label="Next featured casting">&rsaquo;</button>
-        </div>
-      </div>`;
+      <figure class="hero-plate">
+        <button type="button" class="hero-plate-frame" data-inspect-car="${esc(featured.id)}" aria-label="Inspect ${esc(featured.name)}">
+          ${renderCarSVG(featured, { eager: true })}
+        </button>
+        <figcaption class="hero-plate-meta">
+          <div class="hero-plate-info">
+            <span class="hero-plate-lot">Plate ${lotNum} / ${totalNum} &middot; <span class="rarity-inline">${esc(getRarityShort(featured.rarity))}</span></span>
+            <button type="button" class="hero-plate-title" data-inspect-car="${esc(featured.id)}">${esc(featured.name)}</button>
+            <span class="hero-plate-sub">${featured.year} &middot; ${esc(featured.color)} &middot; <span class="price-inline">${formatMoney(val.min)}–${formatMoney(val.max)}</span></span>
+          </div>
+          <div class="hero-plate-nav" aria-label="Cycle featured castings">
+            <button type="button" class="hero-nav-btn" data-hero-nav="-1" aria-label="Previous plate">&larr;</button>
+            <button type="button" class="hero-nav-btn" data-hero-nav="1" aria-label="Next plate">&rarr;</button>
+          </div>
+        </figcaption>
+      </figure>`;
   }
 
   function renderLinesGuide() {
@@ -981,19 +1007,21 @@
     grid.innerHTML = state.data.categories.map((cat) => {
       const band = state.currency === 'INR' ? cat.priceBandINR : cat.priceBandUSD;
       const count = state.data.cars.filter((c) => c.categoryId === cat.id).length;
-      const stars = '★'.repeat(cat.rarityLevel) + '☆'.repeat(Math.max(0, 5 - cat.rarityLevel));
-      const accent = LINE_COLORS[cat.id] || '#0052CC';
+      const accent = LINE_COLORS[cat.id] || '#1D4ED8';
+      const pips = Array.from({ length: 5 }, (_, i) =>
+        `<span class="rarity-pip${i < cat.rarityLevel ? ' is-filled' : ''}" aria-hidden="true"></span>`
+      ).join('');
       return `
         <article class="line-card" style="--line-accent: ${accent}">
           <div class="line-card-top">
             <span class="line-badge">${esc(cat.badge)}</span>
-            <span class="line-stars" aria-label="Rarity level ${cat.rarityLevel} of 5">${stars}</span>
+            <span class="line-pips" aria-label="Rarity tier ${cat.rarityLevel} of 5">${pips}</span>
           </div>
           <h3 class="line-name">${esc(cat.name)}</h3>
           <p class="line-desc">${esc(cat.description)}</p>
           <div class="line-specs">
             <div class="line-spec-row">
-              <span class="line-spec-label">Retail Band</span>
+              <span class="line-spec-label">Retail</span>
               <span class="line-spec-val line-price-mono">${formatMoneyDecimal(band.min)}–${formatMoneyDecimal(band.max)}</span>
             </div>
             <div class="line-spec-row">
@@ -1005,8 +1033,8 @@
               <span class="line-spec-val">${esc(cat.bodyMaterial.split(',')[0].split('(')[0].trim())}</span>
             </div>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm line-filter-btn" data-filter-line="${esc(cat.id)}">
-            Browse ${count} ${count === 1 ? 'Casting' : 'Castings'} &rarr;
+          <button type="button" class="line-filter-link" data-filter-line="${esc(cat.id)}">
+            View ${count} ${count === 1 ? 'casting' : 'castings'} <span aria-hidden="true">&rarr;</span>
           </button>
         </article>`;
     }).join('');
@@ -1024,10 +1052,10 @@
       state.data.eras.map((e) => `<option value="${esc(e.id)}">${esc(e.name)} (${esc(e.period)})</option>`).join('');
 
     const pills = $('#category-pills');
-    pills.innerHTML = `<button type="button" class="cat-pill is-active" data-cat-pill="all">All Lines (${state.data.cars.length})</button>` +
+    pills.innerHTML = `<button type="button" class="cat-pill is-active" data-cat-pill="all">All (${state.data.cars.length})</button>` +
       state.data.categories.map((cat) => {
         const cnt = state.data.cars.filter((c) => c.categoryId === cat.id).length;
-        return `<button type="button" class="cat-pill" data-cat-pill="${esc(cat.id)}">${esc(cat.name)} (${cnt})</button>`;
+        return `<button type="button" class="cat-pill" data-cat-pill="${esc(cat.id)}">${esc(cat.name)} <span>${cnt}</span></button>`;
       }).join('');
   }
 
@@ -1080,44 +1108,40 @@
     const isOwned = state.garage.owned.includes(car.id);
     const isWish = state.garage.wishlist.includes(car.id);
     const val = getValueRange(car);
-    const cat = getCategoryById(car.categoryId);
-    const studio = hasStudioPhoto(car.id);
+    const wheelShort = getWheelShortBadge(car.wheelType);
 
     return `
-      <article class="blister-card ${isFoil ? 'is-foil' : ''} ${studio ? 'has-studio-photo' : ''}" data-rarity="${esc(car.rarity)}" data-car-id="${esc(car.id)}">
-        <div class="card-jhook-bar" aria-hidden="true">
-          <span class="card-jhook-slot"></span>
-        </div>
-        <div class="blister-body">
-          <div class="card-meta-row">
-            <span class="card-series-tag">${opts.hero ? 'FEATURED &middot; ' : ''}${esc(cat?.badge || car.series)} &middot; ${car.year}</span>
-            <span class="rarity-badge ${getRarityClass(car.rarity)}">${esc(getRarityShort(car.rarity))}</span>
-          </div>
+      <article class="catalog-card${isFoil ? ' is-notable' : ''}" data-rarity="${esc(car.rarity)}" data-car-id="${esc(car.id)}">
+        <button type="button" class="catalog-photo-btn" data-inspect-car="${esc(car.id)}" aria-label="Inspect ${esc(car.name)}">
+          ${renderCarSVG(car, { eager: opts.eager })}
+        </button>
 
-          <button type="button" class="blister-window ${studio ? 'is-studio-photo' : 'is-blueprint'}" data-inspect-car="${esc(car.id)}" aria-label="Inspect ${esc(car.name)}">
-            ${renderCarSVG(car, { eager: opts.eager })}
-            <span class="blister-window-badge">${esc(car.scale)} &middot; ${esc(getWheelShortBadge(car.wheelType))}</span>
-            <span class="blister-media-tag ${studio ? 'is-3d' : 'is-cad'}">${studio ? '3D STUDIO' : 'CAD SPEC'}</span>
-          </button>
-
-          <div>
+        <div class="catalog-card-body">
+          <div class="catalog-card-head">
             <button type="button" class="card-title-btn" data-inspect-car="${esc(car.id)}">${esc(car.name)}</button>
-            <p class="card-sub-meta">${esc(car.color)} &middot; ${esc(car.designer)}</p>
-          </div>
-
-          <div class="card-telemetry">
             <span class="card-val">${formatMoney(val.min)}–${formatMoney(val.max)}</span>
-            <span class="card-spd">SPD ${car.stats.speed}</span>
           </div>
 
-          <div class="card-actions">
-            <button type="button" class="card-act-btn" data-inspect-car="${esc(car.id)}">Inspect</button>
-            <button type="button" class="card-act-btn card-act-owned" data-toggle-owned="${esc(car.id)}" aria-pressed="${isOwned}" title="${isOwned ? 'Remove from Garage' : 'Add to Garage'}">
-              ${isOwned ? '✓ Owned' : '+ Garage'}
-            </button>
-            <button type="button" class="card-act-btn card-act-wish" data-toggle-wish="${esc(car.id)}" aria-pressed="${isWish}" aria-label="${isWish ? 'Remove from Wishlist' : 'Add to Wishlist'}" title="Wishlist">
-              ${isWish ? '★' : '☆'}
-            </button>
+          <div class="catalog-card-meta">
+            <span>${car.year}</span>
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="rarity-badge ${getRarityClass(car.rarity)}">${esc(getRarityShort(car.rarity))}</span>
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="meta-wheel">${esc(wheelShort)}</span>
+          </div>
+
+          <div class="catalog-card-actions">
+            <button type="button" class="card-text-act" data-inspect-car="${esc(car.id)}">Details</button>
+            <div class="card-icon-acts">
+              <button type="button" class="card-act-btn card-act-owned" data-toggle-owned="${esc(car.id)}" aria-pressed="${isOwned}" title="${isOwned ? 'Remove from Garage' : 'Add to Garage'}">
+                ${isOwned ? 'In Garage' : '+ Garage'}
+              </button>
+              <button type="button" class="card-act-btn card-act-wish" data-toggle-wish="${esc(car.id)}" aria-pressed="${isWish}" aria-label="${isWish ? 'Remove from Wishlist' : 'Save to Wishlist'}" title="${isWish ? 'Wishlisted' : 'Save to Wishlist'}">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="${isWish ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
       </article>`;
@@ -1393,7 +1417,7 @@
               <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="var(--brand-orange)" stroke="var(--bg-surface)" stroke-width="1.5">
                 <title>${esc(t.label)}: ${t.estCollectorSharePct}% est. collector share</title>
               </circle>
-              <text x="${x.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" font-family="var(--font-mono)" font-size="8.5" font-weight="700" fill="var(--accent-orange-fg)">${t.estCollectorSharePct}%</text>
+              <text x="${x.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" font-family="var(--font-mono)" font-size="8.5" font-weight="700" fill="var(--accent-orange-fg)" style="paint-order:stroke; stroke:var(--bg-surface); stroke-width:3px; stroke-linejoin:round;">${t.estCollectorSharePct}%</text>
             </g>`;
         }).join('')}
       </svg>
@@ -1405,7 +1429,7 @@
     // 4. Collector Demographics
     const demoBox = $('#chart-demographics');
     const demos = ms.collectorDemographics || [];
-    const demoColors = ['#0052CC', '#047857', '#FF5500', '#D91E36'];
+    const demoColors = ['#3B5978', '#047857', '#B83B14', '#92400E'];
     demoBox.innerHTML = `<div class="demo-list">
       ${demos.map((d, i) => `
         <div>
@@ -1445,10 +1469,10 @@
      ------------------------------------------------------------------------- */
   function buildStatBarsHTML(stats) {
     const rows = [
-      ['Speed', stats.speed, '#FF5500'],
-      ['Accel', stats.acceleration, '#0052CC'],
+      ['Speed', stats.speed, '#B83B14'],
+      ['Accel', stats.acceleration, '#1D4ED8'],
       ['Handling', stats.handling, '#047857'],
-      ['Boost', stats.boost, '#D91E36'],
+      ['Boost', stats.boost, '#B91C1C'],
       ['Weight', stats.weight, '#64748B'],
     ];
     return `<div class="stat-bars-list">
@@ -1502,18 +1526,15 @@
     $('#inspector-content').innerHTML = `
       <div class="flip-scene">
         <div class="flip-card ${state.inspectorFlipped ? 'is-flipped' : ''}" id="inspector-flip-card">
-          <!-- FRONT: Showcase & Telemetry -->
-          <div class="flip-face flip-front blister-card ${isFoil ? 'is-foil' : ''}" data-rarity="${esc(car.rarity)}">
-            <div class="card-jhook-bar" aria-hidden="true">
-              <span class="card-jhook-slot"></span>
-            </div>
+          <!-- FRONT: Specifications & Telemetry -->
+          <div class="flip-face flip-front museum-sheet${isFoil ? ' is-notable' : ''}" data-rarity="${esc(car.rarity)}">
             <div class="inspector-body">
               <div class="inspector-top-meta">
                 <span class="card-series-tag">${esc(cat?.name || car.series)} &middot; ${esc(car.series)}</span>
-                <span class="rarity-badge ${getRarityClass(car.rarity)}">${esc(car.rarity)} (${car.rarityScore}/100)</span>
+                <span class="rarity-badge ${getRarityClass(car.rarity)}">${esc(car.rarity)} &middot; ${car.rarityScore}/100</span>
               </div>
               <h2 class="inspector-title" id="inspector-title">${esc(car.name)}</h2>
-              <p class="inspector-subtitle">${car.year} Release (Tooling Debut ${car.debutYear}) &middot; Designed by ${esc(car.designer)} &middot; ${esc(car.country)}</p>
+              <p class="inspector-subtitle">${car.year} Release (Tooling ${car.debutYear}) &middot; ${esc(car.designer)} &middot; ${esc(car.country)}</p>
 
               <div class="inspector-grid">
                 <div class="inspector-blister-stage">
@@ -1525,63 +1546,60 @@
               </div>
 
               <div class="inspector-specs-grid">
-                <div class="spec-box"><span class="spec-box-label">Finish / Color</span><span class="spec-box-val">${esc(car.color)}</span></div>
+                <div class="spec-box"><span class="spec-box-label">Finish</span><span class="spec-box-val">${esc(car.color)}</span></div>
                 <div class="spec-box"><span class="spec-box-label">Wheels</span><span class="spec-box-val">${esc(car.wheelType)}</span></div>
-                <div class="spec-box"><span class="spec-box-label">Body / Base</span><span class="spec-box-val">${esc(car.bodyType)}</span></div>
+                <div class="spec-box"><span class="spec-box-label">Construction</span><span class="spec-box-val">${esc(car.bodyType)}</span></div>
                 <div class="spec-box"><span class="spec-box-label">Est. Value (${state.currency})</span><span class="spec-box-val line-price-mono">${formatMoney(getValueRange(car).min)}–${formatMoney(getValueRange(car).max)}</span></div>
               </div>
 
               <div class="inspector-actions">
-                <button type="button" class="btn btn-primary" data-race-car="${esc(car.id)}">Race This Car &rarr;</button>
-                <button type="button" class="btn btn-cobalt" data-flip-inspector="true">↻ Flip Card</button>
-                <button type="button" class="btn btn-secondary" data-compare-car="${esc(car.id)}">&#8644; Compare</button>
-                <button type="button" class="btn btn-secondary" data-toggle-owned="${esc(car.id)}">${isOwned ? '✓ In Garage' : '+ Add to Garage'}</button>
-                <button type="button" class="btn btn-secondary" data-toggle-wish="${esc(car.id)}">${isWish ? '★ Wishlisted' : '☆ Wishlist'}</button>
+                <button type="button" class="btn btn-primary" data-race-car="${esc(car.id)}">Race Casting &rarr;</button>
+                <button type="button" class="btn btn-secondary" data-flip-inspector="true">Notes &amp; Provenance</button>
+                <button type="button" class="btn btn-secondary" data-compare-car="${esc(car.id)}">Compare</button>
+                <button type="button" class="btn btn-secondary" data-toggle-owned="${esc(car.id)}">${isOwned ? 'In Garage' : '+ Garage'}</button>
+                <button type="button" class="btn btn-secondary" data-toggle-wish="${esc(car.id)}">${isWish ? 'Wishlisted' : 'Save'}</button>
               </div>
             </div>
           </div>
 
-          <!-- BACK: Collector Story & Valuation -->
-          <div class="flip-face flip-back blister-card" data-rarity="${esc(car.rarity)}">
-            <div class="card-jhook-bar" aria-hidden="true">
-              <span class="card-jhook-slot"></span>
-            </div>
+          <!-- BACK: Provenance, Story & Market Notes -->
+          <div class="flip-face flip-back museum-sheet" data-rarity="${esc(car.rarity)}">
             <div class="inspector-body">
               <div class="inspector-top-meta">
-                <span class="card-series-tag">COLLECTOR CARDBACK &middot; ${esc(car.scale)}</span>
+                <span class="card-series-tag">PROVENANCE &middot; ${esc(car.scale)}</span>
                 <span class="rarity-badge ${getRarityClass(car.rarity)}">Popularity ${car.popularityScore}/100</span>
               </div>
               <h2 class="inspector-title">${esc(car.name)}</h2>
-              <p class="inspector-subtitle">Special Feature: ${esc(car.specialFeature)}</p>
+              <p class="inspector-subtitle">Notable Detail: ${esc(car.specialFeature)}</p>
 
               <div class="inspector-value-pair">
                 <div class="val-tile">
-                  <span>Est. Secondary Band (USD)</span>
+                  <span>Estimated Band (USD)</span>
                   <strong>${formatMoney(car.estValueUSD.min, 'USD')} – ${formatMoney(car.estValueUSD.max, 'USD')}</strong>
                 </div>
                 <div class="val-tile">
-                  <span>Est. Secondary Band (INR)</span>
+                  <span>Estimated Band (INR)</span>
                   <strong>${formatMoney(car.estValueINR.min, 'INR')} – ${formatMoney(car.estValueINR.max, 'INR')}</strong>
                 </div>
               </div>
 
               <div class="inspector-story-block">
-                <strong>Casting Lore &amp; Fun Fact</strong>
+                <strong>Casting History</strong>
                 ${esc(car.funFact)}
               </div>
 
               <div class="inspector-story-block story-tip">
-                <strong>Collector Pro Tip</strong>
+                <strong>Collector Note</strong>
                 ${esc(car.collectorTip)}
               </div>
 
-              <p class="card-sub-meta" style="margin-bottom:14px;">Tags: ${(car.tags || []).map((t) => `#${esc(t)}`).join(' · ')}</p>
+              <p class="card-sub-meta" style="margin-bottom:16px;">${(car.tags || []).map((t) => esc(t)).join(' · ')}</p>
 
               <div class="inspector-actions">
-                <button type="button" class="btn btn-cobalt" data-flip-inspector="true">↻ Back to Front</button>
-                <button type="button" class="btn btn-primary" data-race-car="${esc(car.id)}">Race This Car &rarr;</button>
-                <button type="button" class="btn btn-secondary" data-compare-car="${esc(car.id)}">&#8644; Compare</button>
-                <button type="button" class="btn btn-secondary" data-toggle-owned="${esc(car.id)}">${isOwned ? '✓ In Garage' : '+ Add to Garage'}</button>
+                <button type="button" class="btn btn-secondary" data-flip-inspector="true">&larr; Specifications</button>
+                <button type="button" class="btn btn-primary" data-race-car="${esc(car.id)}">Race Casting &rarr;</button>
+                <button type="button" class="btn btn-secondary" data-compare-car="${esc(car.id)}">Compare</button>
+                <button type="button" class="btn btn-secondary" data-toggle-owned="${esc(car.id)}">${isOwned ? 'In Garage' : '+ Garage'}</button>
               </div>
             </div>
           </div>
@@ -1795,7 +1813,7 @@
           <div class="badge-card ${unlocked ? 'is-unlocked' : 'is-locked'}">
             <span class="badge-icon" aria-hidden="true">${b.icon}</span>
             <div>
-              <p class="badge-title">${esc(b.name)} ${unlocked ? '✓' : ''}</p>
+              <p class="badge-title">${esc(b.name)}${unlocked ? ' <span class="badge-state">Unlocked</span>' : ''}</p>
               <p class="badge-desc">${esc(b.desc)}</p>
             </div>
           </div>`;
@@ -1806,10 +1824,10 @@
     const ids = state.garageTab === 'owned' ? state.garage.owned : state.garage.wishlist;
     if (ids.length === 0) {
       body.innerHTML = `<div class="empty-state" style="padding:28px 14px;">
-        <h3>${state.garageTab === 'owned' ? 'Your garage is empty' : 'No wishlist cars yet'}</h3>
+        <h3>${state.garageTab === 'owned' ? 'Your garage is empty' : 'No saved castings yet'}</h3>
         <p>${state.garageTab === 'owned'
-          ? 'Tap "+ Garage" on any casting in the Showroom to track completion and estimated value.'
-          : 'Tap the star icon on any casting you are hunting next.'}</p>
+          ? 'Select "+ Garage" on any casting in the catalog to track completion and estimated value.'
+          : 'Use the bookmark icon on any casting you want to track.'}</p>
       </div>`;
       return;
     }
