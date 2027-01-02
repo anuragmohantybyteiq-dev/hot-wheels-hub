@@ -49,29 +49,14 @@
     { id: 'rlc-master', icon: '90', name: 'Archive Master', desc: 'Score 90%+ in Collector Showdown.' },
   ];
 
-  const LINE_COLORS = {
-    'mainline': '#1D4ED8',
-    'treasure-hunt': '#047857',
-    'super-treasure-hunt': '#B91C1C',
-    'car-culture': '#374151',
-    'boulevard': '#0F766E',
-    'team-transport': '#B45309',
-    'rlc': '#4338CA',
-    'monster-trucks': '#991B1B',
-    'fast-and-furious': '#B83B14',
-    'pop-culture': '#0369A1',
-    'track-stars': '#C2410C',
-    'collector-sets': '#475569',
-  };
-
   const RARITY_CHART_COLORS = {
-    'Common': '#4B6584',
-    'Uncommon': '#64748B',
-    'Rare': '#B91C1C',
-    'Treasure Hunt': '#047857',
-    'Super Treasure Hunt': '#B83B14',
+    'Common': 'var(--chart-common)',
+    'Uncommon': 'var(--chart-uncommon)',
+    'Rare': 'var(--chart-rare)',
+    'Treasure Hunt': 'var(--chart-th)',
+    'Super Treasure Hunt': 'var(--chart-sth)',
     'Chase': 'var(--chart-chase)',
-    'RLC Exclusive': '#B45309',
+    'RLC Exclusive': 'var(--chart-rlc)',
   };
 
   const GAME_QUIPS = {
@@ -988,11 +973,13 @@
           ${renderCarSVG(featured, { eager: true })}
         </button>
         <figcaption class="hero-plate-meta">
+          <span class="hero-plate-lot">PLATE ${lotNum} / ${totalNum}</span>
           <div class="hero-plate-info">
-            <span class="hero-plate-lot">Plate ${lotNum} / ${totalNum} &middot; <span class="rarity-inline">${esc(getRarityShort(featured.rarity))}</span></span>
             <button type="button" class="hero-plate-title" data-inspect-car="${esc(featured.id)}">${esc(featured.name)}</button>
-            <span class="hero-plate-sub">${featured.year} &middot; ${esc(featured.color)} &middot; <span class="price-inline">${formatMoney(val.min)}–${formatMoney(val.max)}</span></span>
+            <span class="hero-plate-sub">${featured.year} &middot; ${esc(featured.color)}</span>
           </div>
+          <span class="price-inline hero-plate-price">${formatMoney(val.min)}–${formatMoney(val.max)}</span>
+          <span class="rarity-inline hero-plate-rarity">${esc(getRarityShort(featured.rarity))}</span>
           <div class="hero-plate-nav" aria-label="Cycle featured castings">
             <button type="button" class="hero-nav-btn" data-hero-nav="-1" aria-label="Previous plate">&larr;</button>
             <button type="button" class="hero-nav-btn" data-hero-nav="1" aria-label="Next plate">&rarr;</button>
@@ -1004,40 +991,52 @@
   function renderLinesGuide() {
     const grid = $('#lines-grid');
     if (!grid) return;
-    grid.innerHTML = state.data.categories.map((cat) => {
+    const headerRow = `<div class="ledger-header-row" aria-hidden="true">
+      <span>Code</span>
+      <span>Product Line</span>
+      <span>Tier</span>
+      <span>Retail</span>
+      <span>Wheels / Build</span>
+      <span></span>
+    </div>`;
+    const rows = state.data.categories.map((cat) => {
       const band = state.currency === 'INR' ? cat.priceBandINR : cat.priceBandUSD;
       const count = state.data.cars.filter((c) => c.categoryId === cat.id).length;
-      const accent = LINE_COLORS[cat.id] || '#1D4ED8';
       const pips = Array.from({ length: 5 }, (_, i) =>
         `<span class="rarity-pip${i < cat.rarityLevel ? ' is-filled' : ''}" aria-hidden="true"></span>`
       ).join('');
+      const wheelsShort = cat.wheels.split('(')[0].trim();
+      const buildShort = cat.bodyMaterial.split(',')[0].split('(')[0].trim();
       return `
-        <article class="line-card" style="--line-accent: ${accent}">
-          <div class="line-card-top">
+        <article class="line-row">
+          <div class="line-row-code">
             <span class="line-badge">${esc(cat.badge)}</span>
+          </div>
+          <div class="line-row-main">
+            <h3 class="line-name">${esc(cat.name)}</h3>
+            <p class="line-desc">${esc(cat.description)}</p>
+          </div>
+          <div class="line-row-tier">
+            <span class="line-spec-label">Tier</span>
             <span class="line-pips" aria-label="Rarity tier ${cat.rarityLevel} of 5">${pips}</span>
           </div>
-          <h3 class="line-name">${esc(cat.name)}</h3>
-          <p class="line-desc">${esc(cat.description)}</p>
-          <div class="line-specs">
-            <div class="line-spec-row">
-              <span class="line-spec-label">Retail</span>
-              <span class="line-spec-val line-price-mono">${formatMoneyDecimal(band.min)}–${formatMoneyDecimal(band.max)}</span>
-            </div>
-            <div class="line-spec-row">
-              <span class="line-spec-label">Wheels</span>
-              <span class="line-spec-val">${esc(cat.wheels.split('(')[0].trim())}</span>
-            </div>
-            <div class="line-spec-row">
-              <span class="line-spec-label">Build</span>
-              <span class="line-spec-val">${esc(cat.bodyMaterial.split(',')[0].split('(')[0].trim())}</span>
-            </div>
+          <div class="line-row-retail">
+            <span class="line-spec-label">Retail</span>
+            <span class="line-spec-val line-price-mono">${formatMoneyDecimal(band.min)}–${formatMoneyDecimal(band.max)}</span>
           </div>
-          <button type="button" class="line-filter-link" data-filter-line="${esc(cat.id)}">
-            View ${count} ${count === 1 ? 'casting' : 'castings'} <span aria-hidden="true">&rarr;</span>
-          </button>
+          <div class="line-row-spec">
+            <span class="line-spec-label">Build</span>
+            <span class="line-spec-val">${esc(wheelsShort)}</span>
+            <span class="line-spec-sub">${esc(buildShort)}</span>
+          </div>
+          <div class="line-row-action">
+            <button type="button" class="line-filter-link" data-filter-line="${esc(cat.id)}">
+              View ${count} ${count === 1 ? 'casting' : 'castings'} <span aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
         </article>`;
     }).join('');
+    grid.innerHTML = headerRow + rows;
   }
 
   function populateFilterControls() {
@@ -1109,6 +1108,7 @@
     const isWish = state.garage.wishlist.includes(car.id);
     const val = getValueRange(car);
     const wheelShort = getWheelShortBadge(car.wheelType);
+    const lotLabel = typeof opts.index === 'number' ? `LOT ${String(opts.index + 1).padStart(2, '0')}` : '';
 
     return `
       <article class="catalog-card${isFoil ? ' is-notable' : ''}" data-rarity="${esc(car.rarity)}" data-car-id="${esc(car.id)}">
@@ -1123,6 +1123,7 @@
           </div>
 
           <div class="catalog-card-meta">
+            ${lotLabel ? `<span class="lot-index">${lotLabel}</span><span class="meta-sep" aria-hidden="true">&middot;</span>` : ''}
             <span>${car.year}</span>
             <span class="meta-sep" aria-hidden="true">&middot;</span>
             <span class="rarity-badge ${getRarityClass(car.rarity)}">${esc(getRarityShort(car.rarity))}</span>
@@ -1137,8 +1138,8 @@
                 ${isOwned ? 'In Garage' : '+ Garage'}
               </button>
               <button type="button" class="card-act-btn card-act-wish" data-toggle-wish="${esc(car.id)}" aria-pressed="${isWish}" aria-label="${isWish ? 'Remove from Wishlist' : 'Save to Wishlist'}" title="${isWish ? 'Wishlisted' : 'Save to Wishlist'}">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="${isWish ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="${isWish ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <path d="M19 21l-7-5-7 5V5h14z"></path>
                 </svg>
               </button>
             </div>
@@ -1196,7 +1197,7 @@
       return;
     }
     empty.hidden = true;
-    grid.innerHTML = filtered.map((c) => buildBlisterCardHTML(c)).join('');
+    grid.innerHTML = filtered.map((c, i) => buildBlisterCardHTML(c, { index: i })).join('');
   }
 
   function resetFilters() {
@@ -1283,8 +1284,8 @@
     const segments = dist.map((d) => {
       const frac = d.count / total;
       const dash = frac * circ;
-      const color = RARITY_CHART_COLORS[d.tier] || '#64748B';
-      const svgSeg = `<circle cx="80" cy="80" r="${radius}" fill="none" stroke="${color}" stroke-width="24"
+      const color = RARITY_CHART_COLORS[d.tier] || 'var(--chart-uncommon)';
+      const svgSeg = `<circle cx="80" cy="80" r="${radius}" fill="none" stroke="${color}" stroke-width="22"
         stroke-dasharray="${dash.toFixed(2)} ${(circ - dash).toFixed(2)}"
         stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 80 80)">
         <title>${esc(d.tier)}: ${d.count} cars (${d.sharePct}%)</title>
@@ -1297,13 +1298,13 @@
       <div class="donut-wrap">
         <svg viewBox="0 0 160 160" width="164" height="164" role="img" aria-label="Catalog rarity distribution donut chart">
           ${segments}
-          <text x="80" y="76" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="22" font-weight="700">${total}</text>
-          <text x="80" y="94" text-anchor="middle" fill="var(--text-tertiary)" font-family="var(--font-body)" font-size="10" font-weight="700">CASTINGS</text>
+          <text x="80" y="76" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-price)" font-size="21" font-weight="700">${total}</text>
+          <text x="80" y="93" text-anchor="middle" fill="var(--text-tertiary)" font-family="var(--font-rarity)" font-size="9.5" font-weight="700" letter-spacing="1">CASTINGS</text>
         </svg>
         <div class="donut-legend">
           ${dist.map((d) => `
             <div class="legend-row">
-              <span class="legend-swatch" style="background:${RARITY_CHART_COLORS[d.tier] || '#64748B'}"></span>
+              <span class="legend-swatch" style="background:${RARITY_CHART_COLORS[d.tier] || 'var(--chart-uncommon)'}"></span>
               <span>${esc(d.tier)}</span>
               <span class="legend-val">${d.count} (${d.sharePct}%)</span>
             </div>`).join('')}
@@ -1362,32 +1363,34 @@
       </div>
     </div>`;
 
-    // 3. Era Output Trend SVG Bar + Collector Share Line (with clear % labels)
+    // 3. Era Output Trend SVG Bar + Collector Share Line (archival ink + single accent)
     const eraBox = $('#chart-eras');
     const trend = ms.eraOutputTrend || [];
     const maxCast = Math.max(...trend.map((t) => t.approxAnnualCastings), 260);
     const w = 460;
     const h = 224;
-    const padL = 32;
-    const padR = 36;
-    const padT = 24;
+    const padL = 28;
+    const padR = 38;
+    const padT = 26;
     const padB = 34;
     const innerW = w - padL - padR;
     const innerH = h - padT - padB;
     const step = innerW / Math.max(trend.length, 1);
 
     const bars = trend.map((t, i) => {
-      const bw = Math.max(step * 0.56, 18);
+      const bw = Math.max(step * 0.56, 20);
       const bh = (t.approxAnnualCastings / maxCast) * innerH;
       const x = padL + i * step + (step - bw) / 2;
       const y = padT + innerH - bh;
+      const countInside = bh >= 22;
+      const countY = countInside ? padT + innerH - 7 : y - 5;
       return `
         <g>
-          <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="var(--brand-cobalt)" opacity="0.86">
+          <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="0" fill="var(--text-primary)" opacity="0.18">
             <title>${esc(t.name)} (${esc(t.label)}): ~${t.approxAnnualCastings} castings/yr, ${t.estCollectorSharePct}% collector share</title>
           </rect>
-          <text x="${(x + bw / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" font-family="var(--font-mono)" font-size="9" font-weight="700" fill="var(--text-primary)">${t.approxAnnualCastings}</text>
-          <text x="${(x + bw / 2).toFixed(1)}" y="${h - 14}" text-anchor="middle" font-family="var(--font-mono)" font-size="9" fill="var(--text-secondary)">${esc(t.label)}</text>
+          <text x="${(x + bw / 2).toFixed(1)}" y="${countY.toFixed(1)}" text-anchor="middle" font-family="var(--font-price)" font-size="8.5" font-weight="700" fill="var(--text-primary)" opacity="0.82">${t.approxAnnualCastings}</text>
+          <text x="${(x + bw / 2).toFixed(1)}" y="${h - 14}" text-anchor="middle" font-family="var(--font-price)" font-size="8.5" fill="var(--text-secondary)">${esc(t.label)}</text>
         </g>`;
     }).join('');
 
@@ -1403,33 +1406,33 @@
         ${[0, 30, 60].map((pct) => {
           const gy = padT + innerH - (pct / 65) * innerH;
           return `
-            <line x1="${padL}" y1="${gy.toFixed(1)}" x2="${w - padR}" y2="${gy.toFixed(1)}" stroke="var(--border-subtle)" stroke-dasharray="3 3" stroke-width="0.9"/>
-            <text x="${w - padR + 5}" y="${(gy + 3).toFixed(1)}" font-family="var(--font-mono)" font-size="8.5" fill="var(--accent-orange-fg)">${pct}%</text>`;
+            <line x1="${padL}" y1="${gy.toFixed(1)}" x2="${w - padR}" y2="${gy.toFixed(1)}" stroke="var(--border-subtle)" stroke-dasharray="2 3" stroke-width="0.9"/>
+            <text x="${w - padR + 6}" y="${(gy + 3).toFixed(1)}" font-family="var(--font-price)" font-size="8.5" fill="var(--accent-fg)">${pct}%</text>`;
         }).join('')}
         ${bars}
-        <polyline points="${linePts}" fill="none" stroke="var(--brand-orange)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+        <polyline points="${linePts}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt"/>
         ${trend.map((t, i) => {
           const x = padL + i * step + step / 2;
           const y = padT + innerH - (t.estCollectorSharePct / 65) * innerH;
           const labelY = Math.max(12, y - 9);
           return `
             <g>
-              <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="var(--brand-orange)" stroke="var(--bg-surface)" stroke-width="1.5">
+              <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="var(--accent)" stroke="var(--bg-surface-alt)" stroke-width="1.5">
                 <title>${esc(t.label)}: ${t.estCollectorSharePct}% est. collector share</title>
               </circle>
-              <text x="${x.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" font-family="var(--font-mono)" font-size="8.5" font-weight="700" fill="var(--accent-orange-fg)" style="paint-order:stroke; stroke:var(--bg-surface); stroke-width:3px; stroke-linejoin:round;">${t.estCollectorSharePct}%</text>
+              <text x="${x.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" font-family="var(--font-price)" font-size="8.5" font-weight="700" fill="var(--accent-fg)" style="paint-order:stroke; stroke:var(--bg-surface-alt); stroke-width:3.5px; stroke-linejoin:round;">${t.estCollectorSharePct}%</text>
             </g>`;
         }).join('')}
       </svg>
-      <div style="display:flex; flex-wrap:wrap; gap:14px; font-size:0.74rem; color:var(--text-secondary); margin-top:6px;">
-        <span><strong style="color:var(--accent-cobalt-fg);">&#9632;</strong> Approx. castings/year (left bars)</span>
-        <span><strong style="color:var(--accent-orange-fg);">&#9679;</strong> Est. collector share % (right axis)</span>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:16px; font-size:0.74rem; color:var(--text-secondary); margin-top:8px;">
+        <span style="display:inline-flex; align-items:center; gap:6px;"><span style="display:inline-block; width:8px; height:8px; background:var(--text-primary); opacity:0.28;" aria-hidden="true"></span> Approx. castings/year (bars)</span>
+        <span style="display:inline-flex; align-items:center; gap:6px;"><span style="display:inline-block; width:7px; height:7px; border-radius:999px; background:var(--accent);" aria-hidden="true"></span> Est. collector share % (right axis)</span>
       </div>`;
 
-    // 4. Collector Demographics
+    // 4. Collector Demographics (monochrome ink + single signal accent progression)
     const demoBox = $('#chart-demographics');
     const demos = ms.collectorDemographics || [];
-    const demoColors = ['#3B5978', '#047857', '#B83B14', '#92400E'];
+    const demoColors = ['var(--text-primary)', 'var(--text-secondary)', 'var(--accent)', 'var(--text-tertiary)'];
     demoBox.innerHTML = `<div class="demo-list">
       ${demos.map((d, i) => `
         <div>
@@ -1465,22 +1468,22 @@
   }
 
   /* -------------------------------------------------------------------------
-     Stat Bars Helper
+     Stat Bars Helper (Unified Monochrome Ink + Signal Accent Peak)
      ------------------------------------------------------------------------- */
   function buildStatBarsHTML(stats) {
     const rows = [
-      ['Speed', stats.speed, '#B83B14'],
-      ['Accel', stats.acceleration, '#1D4ED8'],
-      ['Handling', stats.handling, '#047857'],
-      ['Boost', stats.boost, '#B91C1C'],
-      ['Weight', stats.weight, '#64748B'],
+      ['Speed', stats.speed],
+      ['Accel', stats.acceleration],
+      ['Handling', stats.handling],
+      ['Boost', stats.boost],
+      ['Weight', stats.weight],
     ];
     return `<div class="stat-bars-list">
-      ${rows.map(([label, val, color]) => `
+      ${rows.map(([label, val]) => `
         <div class="stat-row">
           <span class="stat-name">${label}</span>
           <div class="stat-track">
-            <div class="stat-fill" style="width:${val}%; --stat-color:${color}"></div>
+            <div class="stat-fill${val >= 90 ? ' is-peak' : ''}" style="width:${val}%; --stat-color:${val >= 90 ? 'var(--accent)' : 'var(--text-primary)'}"></div>
           </div>
           <span class="stat-num">${val}</span>
         </div>`).join('')}
@@ -1743,7 +1746,7 @@
       </div>
 
       <div class="compare-footer-actions">
-        <button type="button" class="btn btn-cobalt btn-sm" data-race-car="${esc(a.id)}">Race ${esc(a.name.split(' ').slice(0, 2).join(' '))} &rarr;</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-race-car="${esc(a.id)}">Race ${esc(a.name.split(' ').slice(0, 2).join(' '))} &rarr;</button>
         <button type="button" class="btn btn-primary btn-sm" data-race-car="${esc(b.id)}">Race ${esc(b.name.split(' ').slice(0, 2).join(' '))} &rarr;</button>
       </div>`;
   }
