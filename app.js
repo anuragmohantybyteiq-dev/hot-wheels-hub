@@ -373,23 +373,92 @@
     '24-ours-track': './assets/cars/24-ours-track.webp',
   };
 
+  const HERO_DARK_PLATES = {
+    '55-chevy-bel-air-gasser-sth': './assets/hero/55-chevy-bel-air-gasser-sth.webp',
+    'ferrari-f40-1989': './assets/hero/ferrari-f40-1989.webp',
+    'rip-rod-track': './assets/hero/rip-rod-track.webp',
+    'nissan-skyline-gtr-r34-rlc': './assets/hero/nissan-skyline-gtr-r34-rlc.webp',
+    'twin-mill-1969': './assets/hero/twin-mill-1969.webp',
+    'porsche-911-gt3-rs-cc': './assets/hero/porsche-911-gt3-rs-cc.webp',
+    'delorean-time-machine-pop': './assets/hero/delorean-time-machine-pop.webp',
+    'batmobile-1989-pop': './assets/hero/batmobile-1989-pop.webp',
+  };
+
   const HERO_SHOWCASE_IDS = [
     '55-chevy-bel-air-gasser-sth',
-    'nissan-skyline-gtr-r34-rlc',
-    'batmobile-1989-pop',
-    'delorean-time-machine-pop',
     'ferrari-f40-1989',
-    'porsche-911-gt3-rs-cc',
-    'mazda-787b-sth',
-    'dodge-charger-1970-ff',
+    'rip-rod-track',
+    'nissan-skyline-gtr-r34-rlc',
     'twin-mill-1969',
-    'ford-gt40-cc',
-    'kitt-knight-rider-pop',
-    'grave-digger-mt',
-    'nissan-gt-r-r35-diorama',
-    'datsun-510-wagon-sth',
-    'volkswagen-drag-bus-rlc',
+    'porsche-911-gt3-rs-cc',
+    'delorean-time-machine-pop',
+    'batmobile-1989-pop',
   ];
+
+  const HERO_AURA_OVERRIDES = {
+    '55-chevy-bel-air-gasser-sth': { color: '#4B8CE8', rgb: '75, 140, 232', fg: '#060A12' },
+    'ferrari-f40-1989': { color: '#D93848', rgb: '217, 56, 72', fg: '#FFFFFF' },
+    'rip-rod-track': { color: '#84CC16', rgb: '132, 204, 22', fg: '#0A1204' },
+    'nissan-skyline-gtr-r34-rlc': { color: '#3B82F6', rgb: '59, 130, 246', fg: '#060B14' },
+    'twin-mill-1969': { color: '#E0A443', rgb: '224, 164, 67', fg: '#120C03' },
+    'porsche-911-gt3-rs-cc': { color: '#D14343', rgb: '209, 67, 67', fg: '#FFFFFF' },
+    'delorean-time-machine-pop': { color: '#7DD3FC', rgb: '125, 211, 252', fg: '#06121A' },
+    'batmobile-1989-pop': { color: '#94A3B8', rgb: '148, 163, 184', fg: '#090C10' },
+  };
+
+  function getHeroAura(car) {
+    if (HERO_AURA_OVERRIDES[car.id]) return HERO_AURA_OVERRIDES[car.id];
+    const raw = (car.hexColor || '#D93838').replace('#', '');
+    const hex = raw.length === 6 ? raw : 'D93838';
+    const r = parseInt(hex.slice(0, 2), 16);
+    const g = parseInt(hex.slice(2, 4), 16);
+    const b = parseInt(hex.slice(4, 6), 16);
+    const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    if (lum < 0.25) return { color: '#94A3B8', rgb: '148, 163, 184', fg: '#090C10' };
+    return {
+      color: `#${hex}`,
+      rgb: `${r}, ${g}, ${b}`,
+      fg: lum > 0.58 ? '#08090B' : '#FFFFFF',
+    };
+  }
+
+  function getHeroDisplayTitle(car) {
+    const map = {
+      '55-chevy-bel-air-gasser-sth': { line1: 'BEL AIR', line2: 'GASSER' },
+      'ferrari-f40-1989': { line1: 'FERRARI', line2: 'F40' },
+      'rip-rod-track': { line1: 'RIP ROD', line2: 'BAJA TRACK' },
+      'nissan-skyline-gtr-r34-rlc': { line1: 'SKYLINE', line2: 'GT-R R34' },
+      'twin-mill-1969': { line1: 'TWIN MILL', line2: '1969 ICON' },
+      'porsche-911-gt3-rs-cc': { line1: '911 GT3 RS', line2: 'CAR CULTURE' },
+      'delorean-time-machine-pop': { line1: 'TIME MACHINE', line2: 'DMC-12' },
+      'batmobile-1989-pop': { line1: 'BATMOBILE', line2: '1989 FILM' },
+    };
+    if (map[car.id]) return map[car.id];
+    const clean = car.name.replace(/\s*\(.*?\)\s*/g, '').trim();
+    const parts = clean.split(' ');
+    return parts.length > 2
+      ? { line1: parts.slice(0, 2).join(' '), line2: parts.slice(2).join(' ') }
+      : { line1: clean, line2: car.series || '' };
+  }
+
+  function buildRadialRingSVG(label, value, unit = '%', size = 84) {
+    const v = Math.max(0, Math.min(100, Math.round(Number(value) || 0)));
+    const r = 34;
+    const circ = 2 * Math.PI * r;
+    const dashOffset = circ * (1 - v / 100);
+    return `
+      <div class="radial-gauge" title="${esc(label)}: ${v}${esc(unit)}">
+        <svg class="radial-ring-svg" viewBox="0 0 80 80" width="${size}" height="${size}" aria-hidden="true">
+          <circle class="radial-track" cx="40" cy="40" r="${r}" fill="none" stroke-width="3.5"></circle>
+          <circle class="radial-fill" cx="40" cy="40" r="${r}" fill="none" stroke-width="3.5"
+            stroke-dasharray="${circ.toFixed(2)}"
+            stroke-dashoffset="${dashOffset.toFixed(2)}"
+            transform="rotate(-90 40 40)"></circle>
+          <text class="radial-num" x="40" y="44" text-anchor="middle">${v}${esc(unit)}</text>
+        </svg>
+        <span class="radial-label">${esc(label)}</span>
+      </div>`;
+  }
 
   function hasStudioPhoto(carId) {
     return Boolean(CAR_STUDIO_PHOTOS[carId]);
@@ -733,7 +802,7 @@
 
   function hydrateState() {
     const prefs = safeStorageGet(STORAGE_KEYS.prefs, {});
-    state.theme = prefs.theme === 'dark' ? 'dark' : 'light';
+    state.theme = prefs.theme === 'light' ? 'light' : 'dark';
     state.currency = prefs.currency === 'INR' ? 'INR' : 'USD';
     state.muted = Boolean(prefs.muted);
 
@@ -951,6 +1020,7 @@
   }
 
   let heroShowcaseIdx = 0;
+  let heroChapter = 'overview'; // 'overview' | 'performance' | 'provenance' | 'gallery'
 
   function renderHeroFeaturedCard() {
     const container = $('#hero-featured-card');
@@ -962,30 +1032,192 @@
     if (!list.length) return;
     const idx = ((heroShowcaseIdx % list.length) + list.length) % list.length;
     heroShowcaseIdx = idx;
-    const featured = list[idx];
-    const val = getValueRange(featured);
+    const car = list[idx];
+    const cat = getCategoryById(car.categoryId);
+    const val = getValueRange(car);
+    const aura = getHeroAura(car);
+    const titleParts = getHeroDisplayTitle(car);
+    const heroPhoto = HERO_DARK_PLATES[car.id] || CAR_STUDIO_PHOTOS[car.id] || '';
+    const isDarkPlate = Boolean(HERO_DARK_PLATES[car.id]);
     const lotNum = String(idx + 1).padStart(2, '0');
     const totalNum = String(list.length).padStart(2, '0');
 
+    // Sync dynamic car-paint atmosphere on hero root & header breadcrumb
+    const heroSection = $('#top');
+    if (heroSection) {
+      heroSection.style.setProperty('--hero-aura', aura.color);
+      heroSection.style.setProperty('--hero-aura-rgb', aura.rgb);
+      heroSection.style.setProperty('--hero-aura-fg', aura.fg);
+    }
+    const crumb = $('#header-car-crumb');
+    if (crumb) {
+      crumb.textContent = `/ ${car.name}`;
+    }
+
+    const starCount = Math.max(1, Math.min(5, Math.round((car.rarityScore || 70) / 20)));
+    const starsHTML = Array.from({ length: 5 }, (_, i) =>
+      `<span class="hero-rating-pip${i < starCount ? ' is-on' : ''}" aria-hidden="true"></span>`
+    ).join('');
+
+    const chapters = [
+      { id: 'overview', label: 'Overview' },
+      { id: 'performance', label: 'Performance' },
+      { id: 'provenance', label: 'Provenance' },
+      { id: 'gallery', label: 'Gallery' },
+    ];
+
+    const stepperHTML = chapters.map((ch) => `
+      <button type="button" class="hero-step-btn${heroChapter === ch.id ? ' is-active' : ''}"
+        data-hero-chapter="${ch.id}" aria-pressed="${heroChapter === ch.id}">
+        <span class="hero-step-dash" aria-hidden="true"></span>
+        <span>${ch.label}</span>
+      </button>`).join('');
+
+    // Dynamic left narrative & right visual telemetry per active chapter
+    let leftHeading = `${esc(cat?.badge || car.series)} Overview`;
+    let leftBody = esc(car.funFact || `${car.year} release designed by ${car.designer}.`);
+    let rightPanelHTML = '';
+
+    if (heroChapter === 'overview') {
+      rightPanelHTML = `
+        <div class="hero-deck-right-head">
+          <span class="hero-deck-kicker">Telemetry Profile</span>
+          <span class="hero-deck-sub">${esc(car.wheelType)} &middot; ${esc(car.bodyType)}</span>
+        </div>
+        <div class="hero-rings-row">
+          ${buildRadialRingSVG('Speed', car.stats.speed, '%', 88)}
+          ${buildRadialRingSVG('Boost', car.stats.boost, '%', 88)}
+          ${buildRadialRingSVG('Rarity', car.rarityScore, '', 88)}
+        </div>`;
+    } else if (heroChapter === 'performance') {
+      leftHeading = 'Chassis & Track Spec';
+      leftBody = `${esc(car.specialFeature)}. Tuned for Track Rush with ${esc(car.wheelType)} rolling gear and ${esc(car.bodyType)} construction.`;
+      const barItems = [
+        ['SPD', car.stats.speed],
+        ['ACC', car.stats.acceleration],
+        ['HND', car.stats.handling],
+        ['BST', car.stats.boost],
+        ['WGT', car.stats.weight],
+      ];
+      rightPanelHTML = `
+        <div class="hero-deck-right-head">
+          <span class="hero-deck-kicker">Dyno Output</span>
+          <span class="hero-deck-sub">Track Rush Physics Index</span>
+        </div>
+        <div class="hero-bar-chart" role="img" aria-label="Performance bar chart for ${esc(car.name)}">
+          ${barItems.map(([lbl, v]) => `
+            <div class="hero-bar-col">
+              <span class="hero-bar-val">${v}</span>
+              <div class="hero-bar-track"><div class="hero-bar-fill" style="height:${v}%"></div></div>
+              <span class="hero-bar-lbl">${lbl}</span>
+            </div>`).join('')}
+        </div>`;
+    } else if (heroChapter === 'provenance') {
+      leftHeading = 'Collector Provenance';
+      leftBody = esc(car.collectorTip || `Tooling debuted in ${car.debutYear}; designed by ${car.designer} (${car.country}).`);
+      rightPanelHTML = `
+        <div class="hero-deck-right-head">
+          <span class="hero-deck-kicker">Estimated Band</span>
+          <span class="hero-deck-sub">Plate ${lotNum} / ${totalNum} &middot; ${car.year}</span>
+        </div>
+        <div class="hero-val-strip">
+          <div class="hero-val-cell">
+            <span class="hero-val-curr">USD EST.</span>
+            <strong class="hero-val-num">${formatMoney(car.estValueUSD.min, 'USD')}–${formatMoney(car.estValueUSD.max, 'USD')}</strong>
+          </div>
+          <div class="hero-val-cell">
+            <span class="hero-val-curr">INR EST.</span>
+            <strong class="hero-val-num">${formatMoney(car.estValueINR.min, 'INR')}–${formatMoney(car.estValueINR.max, 'INR')}</strong>
+          </div>
+        </div>
+        <p class="hero-prov-meta">Designer: ${esc(car.designer)} &middot; Origin: ${esc(car.country)} &middot; Debut: ${car.debutYear}</p>`;
+    } else {
+      leftHeading = 'Showroom Collection';
+      leftBody = `Select any of the ${list.length} flagship dark-stage castings to shift the showroom atmosphere, telemetry rings, and valuation.`;
+      rightPanelHTML = `
+        <div class="hero-deck-right-head">
+          <span class="hero-deck-kicker">Flagship Plates</span>
+          <span class="hero-deck-sub">${lotNum} / ${totalNum} Active</span>
+        </div>
+        <div class="hero-gallery-strip" role="list" aria-label="Choose featured showroom casting">
+          ${list.map((item, i) => `
+            <button type="button" class="hero-thumb-btn${i === idx ? ' is-active' : ''}"
+              data-hero-jump="${i}" role="listitem"
+              aria-label="Show ${esc(item.name)}" title="${esc(item.name)}">
+              <img src="${HERO_DARK_PLATES[item.id] || CAR_STUDIO_PHOTOS[item.id]}" alt="" loading="lazy" width="128" height="72">
+              <span>${String(i + 1).padStart(2, '0')}</span>
+            </button>`).join('')}
+        </div>`;
+    }
+
     container.innerHTML = `
-      <figure class="hero-plate">
-        <button type="button" class="hero-plate-frame" data-inspect-car="${esc(featured.id)}" aria-label="Inspect ${esc(featured.name)}">
-          ${renderCarSVG(featured, { eager: true })}
+      <div class="showroom-stage">
+        <div class="showroom-ambient" aria-hidden="true"></div>
+        <div class="showroom-horizon-fade" aria-hidden="true"></div>
+
+        <!-- Edge carousel arrows -->
+        <button type="button" class="showroom-edge-nav is-prev" data-hero-nav="-1" aria-label="Previous featured casting">&lsaquo;</button>
+        <button type="button" class="showroom-edge-nav is-next" data-hero-nav="1" aria-label="Next featured casting">&rsaquo;</button>
+
+        <!-- Giant layered typography behind the car -->
+        <div class="showroom-backdrop-type container" aria-hidden="false">
+          <p class="showroom-kicker">${esc(cat?.name || car.series)} &middot; ${esc(getRarityShort(car.rarity))}</p>
+          <h1 id="hero-title" class="showroom-mega-title">
+            <span class="mega-line-1">${esc(titleParts.line1)}</span>
+            <span class="mega-line-2">${esc(titleParts.line2)}</span>
+          </h1>
+          <span class="showroom-ghost-year" aria-hidden="true">${car.year}</span>
+        </div>
+
+        <!-- Hero vehicle render -->
+        <div class="showroom-car-layer${isDarkPlate ? ' is-dark-plate' : ' is-fallback-plate'}">
+          <img class="showroom-car-img" src="${heroPhoto}" alt="${esc(car.name)} (${car.year}) in ${esc(car.color)}" width="1280" height="720" fetchpriority="high" decoding="async">
+        </div>
+
+        <!-- Mini studio preview card tucked lower-left (echoing 918 Spyder reference) -->
+        <button type="button" class="showroom-mini-preview" data-inspect-car="${esc(car.id)}" aria-label="Open full spec sheet for ${esc(car.name)}">
+          <img src="${CAR_STUDIO_PHOTOS[car.id]}" alt="" width="144" height="81" loading="eager">
+          <span class="mini-preview-cap">
+            <strong>PLATE ${lotNum}/${totalNum}</strong>
+            <span>${formatMoney(val.min)}–${formatMoney(val.max)}</span>
+          </span>
         </button>
-        <figcaption class="hero-plate-meta">
-          <span class="hero-plate-lot">PLATE ${lotNum} / ${totalNum}</span>
-          <div class="hero-plate-info">
-            <button type="button" class="hero-plate-title" data-inspect-car="${esc(featured.id)}">${esc(featured.name)}</button>
-            <span class="hero-plate-sub">${featured.year} &middot; ${esc(featured.color)}</span>
+
+        <!-- Lower split telemetry deck -->
+        <div class="showroom-deck">
+          <div class="container showroom-deck-inner">
+            <div class="hero-stepper-col">
+              <div class="hero-stepper" role="group" aria-label="Showroom view chapters">
+                ${stepperHTML}
+              </div>
+              <a href="#explore" class="hero-scroll-btn" aria-label="Scroll to full catalog">&darr;</a>
+            </div>
+
+            <div class="hero-deck-copy">
+              <div class="hero-deck-head-row">
+                <h2 class="hero-deck-title">${leftHeading}</h2>
+                <span class="hero-rating-row" aria-label="Rarity score ${car.rarityScore} out of 100">
+                  ${starsHTML}
+                  <span class="hero-rating-score">${car.rarityScore}/100</span>
+                </span>
+              </div>
+              <p class="hero-deck-body">${leftBody} <button type="button" class="hero-read-more" data-inspect-car="${esc(car.id)}">Read more</button></p>
+              <div class="hero-deck-ctas">
+                <button type="button" class="btn-showroom-primary" data-inspect-car="${esc(car.id)}">
+                  Inspect Spec <span aria-hidden="true">&rsaquo;</span>
+                </button>
+                <button type="button" class="btn-showroom-secondary" data-race-car="${esc(car.id)}">
+                  Race Casting <span aria-hidden="true">&rsaquo;</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-deck-telemetry">
+              ${rightPanelHTML}
+            </div>
           </div>
-          <span class="price-inline hero-plate-price">${formatMoney(val.min)}–${formatMoney(val.max)}</span>
-          <span class="rarity-inline hero-plate-rarity">${esc(getRarityShort(featured.rarity))}</span>
-          <div class="hero-plate-nav" aria-label="Cycle featured castings">
-            <button type="button" class="hero-nav-btn" data-hero-nav="-1" aria-label="Previous plate">&larr;</button>
-            <button type="button" class="hero-nav-btn" data-hero-nav="1" aria-label="Next plate">&rarr;</button>
-          </div>
-        </figcaption>
-      </figure>`;
+        </div>
+      </div>`;
   }
 
   function renderLinesGuide() {
@@ -1543,7 +1775,12 @@
                 <div class="inspector-blister-stage">
                   ${renderCarSVG(car)}
                 </div>
-                <div>
+                <div class="inspector-telemetry-col">
+                  <div class="inspector-rings-row">
+                    ${buildRadialRingSVG('Speed', car.stats.speed, '%', 72)}
+                    ${buildRadialRingSVG('Boost', car.stats.boost, '%', 72)}
+                    ${buildRadialRingSVG('Rarity', car.rarityScore, '', 72)}
+                  </div>
                   ${buildStatBarsHTML(car.stats)}
                 </div>
               </div>
@@ -3296,6 +3533,19 @@
       const heroNavBtn = e.target.closest('[data-hero-nav]');
       if (heroNavBtn) {
         heroShowcaseIdx += Number(heroNavBtn.dataset.heroNav) || 1;
+        renderHeroFeaturedCard();
+        return;
+      }
+      const heroChapterBtn = e.target.closest('[data-hero-chapter]');
+      if (heroChapterBtn) {
+        heroChapter = heroChapterBtn.dataset.heroChapter || 'overview';
+        renderHeroFeaturedCard();
+        return;
+      }
+      const heroJumpBtn = e.target.closest('[data-hero-jump]');
+      if (heroJumpBtn) {
+        heroShowcaseIdx = Number(heroJumpBtn.dataset.heroJump) || 0;
+        heroChapter = 'overview';
         renderHeroFeaturedCard();
         return;
       }

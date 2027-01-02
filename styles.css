@@ -15,34 +15,34 @@
 
 :root,
 [data-theme="light"] {
-  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-display: 'Barlow Condensed', 'Chakra Petch', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-rarity: 'Chakra Petch', 'IBM Plex Sans', sans-serif;
   --font-price: 'Space Mono', 'JetBrains Mono', monospace;
   --font-mono: 'JetBrains Mono', 'SFMono-Regular', Menlo, monospace;
 
-  /* Light Mode — Museum Rag / Gallery White */
-  --bg-canvas: #F9F8F5;
-  --bg-surface: #F9F8F5;
-  --bg-surface-alt: #F1EFE9;
+  /* Light Mode — Crisp Museum Gallery */
+  --bg-canvas: #F5F5F2;
+  --bg-surface: #F5F5F2;
+  --bg-surface-alt: #ECECE6;
   --bg-elevated: #FFFFFF;
-  --bg-nav: rgba(249, 248, 245, 0.96);
+  --bg-nav: rgba(245, 245, 242, 0.94);
   --bg-plate: #DCDDDF;
 
-  --border-subtle: #D8D5CD;
+  --border-subtle: rgba(13, 13, 14, 0.12);
   --border-strong: #0D0D0E;
   --rule-chapter: 2px solid var(--text-primary);
   --rule-hairline: 1px solid var(--border-subtle);
 
   --text-primary: #0D0D0E;
-  --text-secondary: #47484D;
-  --text-tertiary: #686A70;
+  --text-secondary: #43454C;
+  --text-tertiary: #61646C;
 
-  /* Default Accent: Signal Carmine / Redline (vermilion key) */
+  /* Default Accent: Signal Carmine / Redline */
   --accent: #A61C1C;
   --accent-hover: #821313;
   --accent-fg: #991818;
-  --accent-soft: rgba(166, 28, 28, 0.06);
+  --accent-soft: rgba(166, 28, 28, 0.07);
   --accent-border: rgba(166, 28, 28, 0.35);
   --on-accent: #FFFFFF;
 
@@ -51,6 +51,11 @@
   --danger-fg: #991818;
   --success-fg: #144D36;
   --gold-fg: #7A4C06;
+
+  /* Dynamic Hero Aura Default */
+  --hero-aura: #4B8CE8;
+  --hero-aura-rgb: 75, 140, 232;
+  --hero-aura-fg: #060A12;
 
   /* Archival Monochrome + Signal Chart Palette */
   --chart-common: #C7C4BC;
@@ -63,7 +68,6 @@
   --ink-chart-1: var(--text-primary);
   --ink-chart-2: var(--accent);
 
-  /* Compatibility aliases for inline SVG chart helpers */
   --brand-orange: var(--accent);
   --brand-cobalt: var(--text-primary);
   --accent-orange-fg: var(--accent-fg);
@@ -74,36 +78,36 @@
   --shadow-drawer: -16px 0 40px rgba(13, 13, 14, 0.16);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --container-max: 1280px;
-  --header-height: 56px;
+  --container-max: 1320px;
+  --header-height: 60px;
   --radius-xs: 0px;
   --radius-sm: 0px;
   --radius-md: 0px;
 }
 
 [data-theme="dark"] {
-  /* Dark Mode — Vault Archive / Carbon Folio */
-  --bg-canvas: #0A0A0B;
-  --bg-surface: #0A0A0B;
-  --bg-surface-alt: #101114;
-  --bg-elevated: #141519;
-  --bg-nav: rgba(10, 10, 11, 0.95);
-  --bg-plate: #1B1C20;
+  /* Dark Mode — Cinematic Obsidian Showroom */
+  --bg-canvas: #08090B;
+  --bg-surface: #0C0E12;
+  --bg-surface-alt: #0E1116;
+  --bg-elevated: #141820;
+  --bg-nav: rgba(8, 9, 11, 0.88);
+  --bg-plate: #14171D;
 
-  --border-subtle: #242529;
-  --border-strong: #F2F0EB;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.3);
 
-  --text-primary: #F2F0EB;
-  --text-secondary: #A6A8AE;
-  --text-tertiary: #7D8087;
+  --text-primary: #F4F5F7;
+  --text-secondary: #A6ABB5;
+  --text-tertiary: #7C828F;
 
-  /* Default Accent: Redline Carmine (Dark) */
+  /* Default Accent: Redline Carmine */
   --accent: #D93838;
   --accent-hover: #EC4D4D;
   --accent-fg: #EF5A5A;
   --accent-soft: rgba(217, 56, 56, 0.14);
   --accent-border: rgba(239, 90, 90, 0.42);
-  --on-accent: #0A0A0B;
+  --on-accent: #08090B;
 
   --cobalt: #5B9BF0;
   --cobalt-fg: #7BB0F5;
@@ -111,16 +115,16 @@
   --success-fg: #4AB586;
   --gold-fg: #E0A443;
 
-  --chart-common: #3B3D44;
-  --chart-uncommon: #61646C;
-  --chart-rare: #94979F;
-  --chart-th: #D4D2CC;
+  --chart-common: #31353E;
+  --chart-uncommon: #575C68;
+  --chart-rare: #8C92A0;
+  --chart-th: #D4D6DC;
   --chart-sth: var(--accent);
-  --chart-chase: #F2F0EB;
+  --chart-chase: #F4F5F7;
   --chart-rlc: #C9A66B;
 
-  --shadow-modal: 0 28px 68px -12px rgba(0, 0, 0, 0.78);
-  --shadow-drawer: -16px 0 44px rgba(0, 0, 0, 0.72);
+  --shadow-modal: 0 28px 68px -12px rgba(0, 0, 0, 0.82);
+  --shadow-drawer: -16px 0 44px rgba(0, 0, 0, 0.78);
 }
 
 /* Heritage Motorsport Accent Overrides */
@@ -446,17 +450,23 @@ kbd {
    Unboxed Masthead Header (56px, hairline bottom rule, zero pill boxes)
    ============================================================================ */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 100;
-  background: var(--bg-nav);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border-subtle);
-  transition: border-color 180ms ease, background-color 180ms ease;
+  background: linear-gradient(180deg, rgba(8, 9, 11, 0.72) 0%, rgba(8, 9, 11, 0) 100%);
+  border-bottom: 1px solid transparent;
+  transition: border-color 220ms ease, background-color 220ms ease, backdrop-filter 220ms ease;
+}
+[data-theme="light"] .site-header {
+  background: linear-gradient(180deg, rgba(245, 245, 242, 0.88) 0%, rgba(245, 245, 242, 0) 100%);
 }
 .site-header.is-scrolled {
-  border-bottom-color: var(--text-primary);
+  background: var(--bg-nav);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: var(--border-subtle);
 }
 
 .header-inner {
@@ -465,6 +475,13 @@ kbd {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+}
+
+.brand-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
 }
 
 .brand-mark {
@@ -481,19 +498,34 @@ kbd {
   flex-shrink: 0;
 }
 .brand-title {
-  font-family: var(--font-body);
-  font-size: 0.94rem;
+  font-family: var(--font-rarity);
+  font-size: 0.96rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-primary);
 }
 .brand-dot { color: var(--accent-fg); }
 
+.brand-crumb {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 240px;
+}
+@media (min-width: 1120px) {
+  .brand-crumb { display: inline-block; }
+}
+
 .primary-nav {
   display: none;
   align-items: center;
-  gap: 26px;
+  gap: 24px;
 }
 @media (min-width: 960px) {
   .primary-nav { display: flex; }
@@ -502,9 +534,11 @@ kbd {
 .nav-link {
   position: relative;
   padding: 6px 0;
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  font-family: var(--font-rarity);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--text-secondary);
   transition: color 140ms ease;
 }
@@ -3504,4 +3538,758 @@ body.game-is-maximized main { position: relative; z-index: 950 !important; }
   .quiz-timer-fill,
   .touch-btn { transition: none !important; }
   .garage-count-badge.pop { animation: none !important; }
+}
+
+/* ============================================================================
+   Cinematic Automotive Showroom Layer (Cal Notman Huracán / 918 Spyder Mood)
+   - Dynamic car-paint ambient glow (--hero-aura)
+   - Monumental layered condensed display title + ghosted year behind car
+   - Interactive vertical chapter stepper (Overview / Performance / Provenance / Gallery)
+   - Animated SVG radial progress rings + 5-bar vertical dyno histogram
+   - Mini studio preview thumb + stage-edge carousel arrows
+   - Full Light/Dark parity & 360px mobile zero-overflow
+   ============================================================================ */
+
+/* Motorsport Display Headline Upgrade (Barlow Condensed) */
+.section-title,
+.inspector-title,
+.timeline-detail-title,
+.overlay-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.015em;
+  line-height: 0.96;
+}
+.section-title {
+  font-size: clamp(2.15rem, 4.2vw, 3.35rem);
+}
+.inspector-title {
+  font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+}
+.hero-section {
+  padding: 0 !important;
+  margin: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
+}
+
+/* Full-Viewport Dark Showroom Stage */
+.showroom-hero {
+  position: relative;
+  width: 100%;
+  background: #08090B;
+}
+.showroom-stage {
+  position: relative;
+  width: 100%;
+  min-height: clamp(640px, 92vh, 860px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  background: #08090B;
+  color: #F4F5F7;
+  isolation: isolate;
+}
+.showroom-fallback-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 8vw, 6.4rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #F4F5F7;
+  padding: 160px 0 80px;
+}
+
+/* Dynamic Car-Paint Ambient Atmosphere */
+.showroom-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 58% at 54% 34%, rgba(var(--hero-aura-rgb, 75, 140, 232), 0.34) 0%, rgba(var(--hero-aura-rgb, 75, 140, 232), 0.1) 42%, transparent 72%),
+    radial-gradient(ellipse 46% 36% at 84% 24%, rgba(var(--hero-aura-rgb, 75, 140, 232), 0.18) 0%, transparent 65%),
+    linear-gradient(180deg, #060709 0%, #0A0D12 46%, #08090B 100%);
+  transition: background 600ms ease;
+}
+.showroom-horizon-fade {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 52%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(8, 9, 11, 0) 0%, rgba(8, 9, 11, 0.72) 54%, #08090B 100%);
+}
+
+/* Monumental Background Typography Behind the Car */
+.showroom-backdrop-type {
+  position: absolute;
+  top: clamp(78px, 12vh, 118px);
+  left: 0;
+  right: 0;
+  z-index: 2;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.showroom-kicker {
+  font-family: var(--font-rarity);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--hero-aura, #4B8CE8);
+  margin: 0 0 8px;
+}
+.showroom-mega-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.015em;
+  line-height: 0.84;
+  display: flex;
+  flex-direction: column;
+}
+.mega-line-1 {
+  font-size: clamp(3.4rem, 10.6vw, 9.4rem);
+  background: linear-gradient(180deg, rgba(244, 245, 247, 0.94) 0%, rgba(244, 245, 247, 0.26) 86%, rgba(244, 245, 247, 0.04) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.mega-line-2 {
+  font-size: clamp(2.1rem, 5.2vw, 4.4rem);
+  letter-spacing: 0.14em;
+  color: rgba(244, 245, 247, 0.24);
+  margin-top: 2px;
+}
+.showroom-ghost-year {
+  position: absolute;
+  right: clamp(16px, 4vw, 48px);
+  top: clamp(22px, 12vh, 148px);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(4.2rem, 10vw, 8.8rem);
+  line-height: 0.85;
+  letter-spacing: 0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(var(--hero-aura-rgb, 75, 140, 232), 0.34);
+  user-select: none;
+}
+
+/* Centerpiece Dark-Stage Car Layer */
+.showroom-car-layer {
+  position: absolute;
+  inset: 0 0 185px 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  overflow: hidden;
+}
+.showroom-car-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 74%;
+  opacity: 0.98;
+  transition: opacity 420ms ease;
+}
+.showroom-car-layer.is-fallback-plate .showroom-car-img {
+  width: min(860px, 86vw);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  margin-bottom: 18px;
+  -webkit-mask-image: radial-gradient(ellipse 84% 78% at 50% 50%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 84% 78% at 50% 50%, #000 58%, transparent 100%);
+}
+
+/* Stage-Edge Bare Carousel Chevrons */
+.showroom-edge-nav {
+  position: absolute;
+  top: 38%;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: 46px;
+  height: 68px;
+  border: none;
+  background: transparent;
+  color: rgba(244, 245, 247, 0.58);
+  font-size: 2.6rem;
+  line-height: 1;
+  font-weight: 300;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 160ms ease, transform 160ms ease;
+}
+.showroom-edge-nav:hover {
+  color: #FFFFFF;
+}
+.showroom-edge-nav.is-prev { left: clamp(4px, 1.5vw, 22px); }
+.showroom-edge-nav.is-next { right: clamp(4px, 1.5vw, 22px); }
+
+/* Mini Studio Preview Thumbnail (918 Spyder touch) */
+.showroom-mini-preview {
+  position: absolute;
+  left: clamp(24px, 4.2vw, 60px);
+  bottom: 248px;
+  z-index: 5;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(10, 12, 16, 0.8);
+  backdrop-filter: blur(8px);
+  color: #F4F5F7;
+  text-align: left;
+  transition: border-color 160ms ease;
+}
+.showroom-mini-preview:hover {
+  border-color: var(--hero-aura, #4B8CE8);
+}
+.showroom-mini-preview img {
+  width: 96px;
+  height: 54px;
+  object-fit: cover;
+  display: block;
+}
+.mini-preview-cap {
+  padding-right: 12px;
+  display: grid;
+  gap: 2px;
+}
+.mini-preview-cap strong {
+  font-family: var(--font-rarity);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--hero-aura, #4B8CE8);
+}
+.mini-preview-cap span {
+  font-family: var(--font-price);
+  font-size: 0.72rem;
+  color: #F4F5F7;
+}
+@media (min-width: 1040px) {
+  .showroom-mini-preview { display: inline-flex; }
+}
+
+/* Lower Split Telemetry Deck */
+.showroom-deck {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  padding: 26px 0 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(180deg, rgba(8, 9, 11, 0.56) 0%, rgba(8, 9, 11, 0.94) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.showroom-deck-inner {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+}
+@media (min-width: 980px) {
+  .showroom-deck-inner {
+    grid-template-columns: 150px minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 36px;
+    align-items: stretch;
+  }
+}
+
+/* Left Vertical Chapter Stepper */
+.hero-stepper-col {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 12px;
+}
+@media (min-width: 980px) {
+  .hero-stepper-col {
+    flex-direction: column;
+    align-items: flex-start;
+    border-bottom: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 0;
+    padding-right: 18px;
+  }
+}
+.hero-stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+@media (min-width: 980px) {
+  .hero-stepper {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+.hero-step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+  border: none;
+  background: none;
+  font-family: var(--font-rarity);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(244, 245, 247, 0.45);
+  transition: color 150ms ease;
+}
+.hero-step-btn:hover { color: rgba(244, 245, 247, 0.85); }
+.hero-step-dash {
+  width: 0;
+  height: 1.5px;
+  background: var(--hero-aura, #4B8CE8);
+  transition: width 200ms var(--ease);
+}
+.hero-step-btn.is-active {
+  color: #FFFFFF;
+}
+.hero-step-btn.is-active .hero-step-dash {
+  width: 14px;
+}
+.hero-scroll-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(244, 245, 247, 0.78);
+  font-size: 0.88rem;
+  flex-shrink: 0;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+.hero-scroll-btn:hover {
+  border-color: var(--hero-aura, #4B8CE8);
+  color: var(--hero-aura, #4B8CE8);
+}
+
+/* Center Narrative + 2 Motorsport CTAs */
+.hero-deck-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.hero-deck-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.hero-deck-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+.hero-rating-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.hero-rating-pip {
+  width: 6px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.18);
+}
+.hero-rating-pip.is-on {
+  background: var(--hero-aura, #4B8CE8);
+}
+.hero-rating-score {
+  margin-left: 4px;
+  font-family: var(--font-price);
+  font-size: 0.68rem;
+  color: rgba(244, 245, 247, 0.68);
+}
+.hero-deck-body {
+  font-size: 0.86rem;
+  line-height: 1.56;
+  color: rgba(244, 245, 247, 0.72);
+  max-width: 54ch;
+}
+.hero-read-more {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--hero-aura, #4B8CE8);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.hero-deck-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+.btn-showroom-primary,
+.btn-showroom-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 20px;
+  font-family: var(--font-rarity);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: filter 150ms ease, border-color 150ms ease, background-color 150ms ease;
+}
+.btn-showroom-primary {
+  border: 1px solid var(--hero-aura, #4B8CE8);
+  background: var(--hero-aura, #4B8CE8);
+  color: var(--hero-aura-fg, #08090B);
+}
+.btn-showroom-primary:hover { filter: brightness(1.08); }
+.btn-showroom-secondary {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: transparent;
+  color: #F4F5F7;
+}
+.btn-showroom-secondary:hover {
+  border-color: var(--hero-aura, #4B8CE8);
+  background: rgba(var(--hero-aura-rgb, 75, 140, 232), 0.12);
+}
+
+/* Right Telemetry Panel: Rings, Bars, Valuation, Gallery */
+.hero-deck-telemetry {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.hero-deck-right-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+.hero-deck-kicker {
+  font-family: var(--font-rarity);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+.hero-deck-sub {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: rgba(244, 245, 247, 0.56);
+}
+
+/* SVG Radial Progress Rings (Huracán Performante signature) */
+.hero-rings-row,
+.inspector-rings-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.inspector-rings-row {
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  justify-content: flex-start;
+  gap: 22px;
+}
+.radial-gauge {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+.radial-track {
+  stroke: rgba(255, 255, 255, 0.14);
+}
+[data-theme="light"] .inspector-rings-row .radial-track {
+  stroke: rgba(13, 13, 14, 0.14);
+}
+.radial-fill {
+  stroke: var(--hero-aura, #4B8CE8);
+  transition: stroke-dashoffset 600ms var(--ease);
+}
+.inspector-rings-row .radial-fill {
+  stroke: var(--accent);
+}
+.radial-num {
+  font-family: var(--font-price);
+  font-size: 16px;
+  font-weight: 700;
+  fill: #F4F5F7;
+}
+[data-theme="light"] .inspector-rings-row .radial-num {
+  fill: var(--text-primary);
+}
+.radial-label {
+  font-family: var(--font-rarity);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(244, 245, 247, 0.66);
+}
+[data-theme="light"] .inspector-rings-row .radial-label {
+  color: var(--text-secondary);
+}
+
+/* Compact Vertical Dyno Histogram (918 Spyder signature) */
+.hero-bar-chart {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+  height: 112px;
+  padding-top: 8px;
+}
+.hero-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+}
+.hero-bar-val {
+  font-family: var(--font-price);
+  font-size: 0.68rem;
+  color: rgba(244, 245, 247, 0.78);
+}
+.hero-bar-track {
+  width: 100%;
+  max-width: 34px;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+.hero-bar-fill {
+  width: 100%;
+  background: linear-gradient(180deg, var(--hero-aura, #4B8CE8) 0%, rgba(var(--hero-aura-rgb, 75, 140, 232), 0.35) 100%);
+  transition: height 480ms var(--ease);
+}
+.hero-bar-lbl {
+  font-family: var(--font-rarity);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(244, 245, 247, 0.56);
+}
+
+/* Provenance Dual-Currency Strip inside Hero */
+.hero-val-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.hero-val-cell {
+  padding: 10px 12px;
+  border-left: 2px solid var(--hero-aura, #4B8CE8);
+  background: rgba(255, 255, 255, 0.04);
+}
+.hero-val-curr {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: rgba(244, 245, 247, 0.54);
+  margin-bottom: 3px;
+}
+.hero-val-num {
+  font-family: var(--font-price);
+  font-size: 0.92rem;
+  color: #FFFFFF;
+}
+.hero-prov-meta {
+  font-size: 0.76rem;
+  color: rgba(244, 245, 247, 0.6);
+}
+
+/* Flagship Gallery Contact Strip */
+.hero-gallery-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.hero-thumb-btn {
+  position: relative;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0C0E12;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  opacity: 0.62;
+  transition: opacity 150ms ease, border-color 150ms ease;
+}
+.hero-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.hero-thumb-btn span {
+  position: absolute;
+  right: 3px;
+  bottom: 2px;
+  font-family: var(--font-price);
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+.hero-thumb-btn:hover,
+.hero-thumb-btn.is-active {
+  opacity: 1;
+  border-color: var(--hero-aura, #4B8CE8);
+}
+
+/* Hero Lower Band (Search Strip + 5-Metric Ledger) */
+.hero-lower-band {
+  background: var(--bg-canvas);
+  padding-bottom: 28px;
+}
+.hero-lower-band .hero-utility-strip {
+  margin-top: 0;
+  border-top: none;
+}
+
+/* Light-Mode Hero Parity: crisp white ink over dark showroom hero until scrolled */
+[data-theme="light"] .site-header:not(.is-scrolled) {
+  background: linear-gradient(180deg, rgba(8, 9, 11, 0.78) 0%, rgba(8, 9, 11, 0) 100%);
+  border-bottom-color: transparent;
+}
+[data-theme="light"] .site-header:not(.is-scrolled) .brand-title,
+[data-theme="light"] .site-header:not(.is-scrolled) .nav-link,
+[data-theme="light"] .site-header:not(.is-scrolled) .currency-btn,
+[data-theme="light"] .site-header:not(.is-scrolled) .icon-btn,
+[data-theme="light"] .site-header:not(.is-scrolled) .garage-trigger {
+  color: rgba(244, 245, 247, 0.88);
+}
+[data-theme="light"] .site-header:not(.is-scrolled) .brand-crumb {
+  color: rgba(244, 245, 247, 0.54);
+}
+[data-theme="light"] .site-header:not(.is-scrolled) .currency-btn[aria-pressed="true"] {
+  color: #FFFFFF;
+  border-bottom-color: #FFFFFF;
+}
+[data-theme="light"] .site-header:not(.is-scrolled) .header-actions > *:not(:first-child),
+[data-theme="light"] .site-header:not(.is-scrolled) .mobile-menu-btn {
+  border-left-color: rgba(255, 255, 255, 0.16);
+}
+
+/* Mobile 360px Polish for Showroom Hero — Clean Stacked Car Above Deck */
+@media (max-width: 767px) {
+  .showroom-stage {
+    min-height: 0;
+    padding-top: 64px;
+    justify-content: flex-start;
+  }
+  .showroom-horizon-fade {
+    display: none;
+  }
+  .showroom-backdrop-type {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    padding-top: 10px;
+    padding-bottom: 0;
+    z-index: 3;
+  }
+  .mega-line-1 {
+    font-size: clamp(2.5rem, 12vw, 3.6rem);
+    -webkit-text-fill-color: #F4F5F7;
+    background: none;
+  }
+  .mega-line-2 {
+    font-size: 1.3rem;
+    letter-spacing: 0.12em;
+    color: rgba(244, 245, 247, 0.45);
+  }
+  .showroom-ghost-year {
+    display: none;
+  }
+  .showroom-car-layer {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin-top: -12px;
+    z-index: 2;
+  }
+  .showroom-car-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 62%;
+  }
+  .showroom-edge-nav {
+    top: 185px;
+    width: 34px;
+    height: 44px;
+    font-size: 2rem;
+    color: rgba(244, 245, 247, 0.85);
+  }
+  .showroom-deck {
+    padding: 18px 0 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    background: #0A0C10;
+  }
+  .showroom-deck-inner {
+    gap: 16px;
+  }
+  .hero-rings-row {
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .radial-ring-svg {
+    width: 74px;
+    height: 74px;
+  }
+  .hero-deck-ctas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .btn-showroom-primary,
+  .btn-showroom-secondary {
+    padding: 0 10px;
+    font-size: 0.68rem;
+  }
+  .hero-val-strip {
+    grid-template-columns: 1fr;
+  }
+  .inspector-rings-row {
+    justify-content: space-between;
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showroom-ambient,
+  .radial-fill,
+  .hero-bar-fill,
+  .showroom-car-img,
+  .hero-step-dash {
+    transition: none !important;
+  }
 }

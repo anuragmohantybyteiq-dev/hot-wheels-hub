@@ -1,19 +1,19 @@
 /* ============================================================================
-   Editorial Theme & Navigation Controller
-   Restrained, zero-gimmick interactions for Hot Wheels Archive:
-   - 4-Accent Archival Theme Switcher (Vermilion, Cobalt, Emerald, Amber)
-   - Quiet Sticky Header Hairline State & Active Section Spy
-   - Subtle Fade-In Section Reveals (respects prefers-reduced-motion)
+   Showroom Theme, Header & Subtle Scroll Controller
+   - Heritage Motorsport 4-Accent Switcher (Carmine, Racing Blue, Racing Green, Ochre)
+   - Transparent-to-Frosted Floating Header & Active Section Spy
+   - Subtle GPU-only Parallax Fade on Hero Backdrop Title + Section Reveals
+   - Fully respects prefers-reduced-motion
    ============================================================================ */
 (function () {
   'use strict';
 
   const ACCENT_KEY = 'hw-accent-theme';
   const ACCENTS = [
-    { id: 'vermilion', label: 'Vermilion', swatch: '#B83B14' },
-    { id: 'cobalt', label: 'Cobalt', swatch: '#1D4ED8' },
-    { id: 'emerald', label: 'Emerald', swatch: '#047857' },
-    { id: 'amber', label: 'Amber', swatch: '#B45309' },
+    { id: 'vermilion', label: 'Signal Carmine', swatch: '#D93838' },
+    { id: 'cobalt', label: 'Racing Blue', swatch: '#5B9BF0' },
+    { id: 'emerald', label: 'Racing Green', swatch: '#4AB586' },
+    { id: 'amber', label: 'Carrera Ochre', swatch: '#E0A443' },
   ];
 
   const isReducedMotion = () =>
@@ -32,7 +32,7 @@
       toggle.setAttribute('aria-label', `Change accent color (current: ${match.label})`);
 
       const metaTheme = document.querySelector('meta[name="theme-color"]');
-      if (metaTheme) metaTheme.setAttribute('content', match.swatch);
+      if (metaTheme) metaTheme.setAttribute('content', '#08090B');
 
       popover.querySelectorAll('[data-accent-option]').forEach((btn) => {
         const selected = btn.dataset.accentOption === match.id;
@@ -99,7 +99,17 @@
       .filter(Boolean);
 
     function onScroll() {
-      if (header) header.classList.toggle('is-scrolled', window.scrollY > 12);
+      const y = window.scrollY;
+      if (header) header.classList.toggle('is-scrolled', y > 24);
+      if (!isReducedMotion()) {
+        const backdrop = document.querySelector('.showroom-backdrop-type');
+        if (backdrop && y < window.innerHeight * 1.1) {
+          const shift = Math.min(54, y * 0.14);
+          const fade = Math.max(0.25, 1 - y / 760);
+          backdrop.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
+          backdrop.style.opacity = fade.toFixed(3);
+        }
+      }
     }
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });

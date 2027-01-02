@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-accent="vermilion">
+<html lang="en" data-theme="dark" data-accent="vermilion">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hot Wheels Archive &mdash; The 1:64 Die-Cast Monograph &amp; Valuation Index</title>
-  <meta name="description" content="Editorial monograph covering 12 Hot Wheels product lines and 42 iconic 1:64 die-cast castings from 1968 to 2027. Compare USD &amp; INR valuations, maintain a local garage ledger, and play Track Rush.">
-  <meta name="theme-color" content="#A61C1C">
-  <meta property="og:title" content="Hot Wheels Archive &mdash; 1:64 Die-Cast Monograph">
+  <title>Hot Wheels Archive &mdash; 1:64 Automotive Showroom &amp; Valuation Index</title>
+  <meta name="description" content="Cinematic 1:64 die-cast showroom covering 12 Hot Wheels product lines and 42 iconic castings from 1968 to 2027. Compare USD &amp; INR valuations, maintain a local garage ledger, and race in Track Rush.">
+  <meta name="theme-color" content="#08090B">
+  <meta property="og:title" content="Hot Wheels Archive &mdash; 1:64 Die-Cast Showroom">
   <meta property="og:description" content="1:64 die-cast catalog, rarity &amp; market data, personal garage ledger, side-by-side comparator, and Track Rush arcade.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://anuragmohantybyteiq-dev.github.io/hot-wheels-hub/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Hot Wheels Archive">
-  <meta name="twitter:description" content="Browse 42 studio-photographed 1:64 Hot Wheels castings across 12 product lines, inspect specs and prices, and play Track Rush.">
+  <meta name="twitter:description" content="Explore 42 studio-photographed 1:64 Hot Wheels castings across 12 product lines, inspect specs and prices, and play Track Rush.">
   <link rel="canonical" href="https://anuragmohantybyteiq-dev.github.io/hot-wheels-hub/">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='0' fill='%230D0D0E'/%3E%3Crect x='10' y='10' width='44' height='4' fill='%23A61C1C'/%3E%3Ctext x='32' y='44' font-family='Helvetica,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='%23F9F8F5'%3E64%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='0' fill='%2308090B'/%3E%3Crect x='10' y='10' width='44' height='4' fill='%23D93838'/%3E%3Ctext x='32' y='44' font-family='Helvetica,Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='%23F4F5F7'%3E64%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=12">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700&family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=14">
   <script>
     (function () {
       try {
@@ -26,10 +26,8 @@
         if (accent === 'vermilion' || accent === 'cobalt' || accent === 'emerald' || accent === 'amber') {
           document.documentElement.setAttribute('data-accent', accent);
         }
-        var prefs = JSON.parse(localStorage.getItem('hw-hub-prefs') || '{}');
-        if (prefs.theme === 'dark' || prefs.theme === 'light') {
-          document.documentElement.setAttribute('data-theme', prefs.theme);
-        }
+        var prefs = JSON.parse(localStorage.getItem('hwh_prefs_v1') || '{}');
+        document.documentElement.setAttribute('data-theme', prefs.theme === 'light' ? 'light' : 'dark');
       } catch (e) {}
     })();
   </script>
@@ -38,18 +36,21 @@
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- Masthead Header -->
+  <!-- Floating Showroom Header -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a class="brand-mark" href="#top" aria-label="Hot Wheels Archive Home">
-        <span class="brand-square" aria-hidden="true"></span>
-        <span class="brand-title">HUB<span class="brand-dot">.</span>64</span>
-      </a>
+      <div class="brand-group">
+        <a class="brand-mark" href="#top" aria-label="Hot Wheels Archive Home">
+          <span class="brand-square" aria-hidden="true"></span>
+          <span class="brand-title">HUB<span class="brand-dot">.</span>64</span>
+        </a>
+        <span class="brand-crumb" id="header-car-crumb" aria-hidden="true">/ '55 Bel Air Gasser</span>
+      </div>
 
       <nav class="primary-nav" id="primary-nav" aria-label="Primary sections">
         <a href="#explore" class="nav-link nl">Catalog</a>
         <a href="#lines" class="nav-link nl">Lines</a>
-        <a href="#timeline" class="nav-link nl">Chronology</a>
+        <a href="#timeline" class="nav-link nl">History</a>
         <a href="#market" class="nav-link nl">Market</a>
         <a href="#glossary" class="nav-link nl">Glossary</a>
         <a href="#arcade" class="nav-link nl">Arcade</a>
@@ -63,30 +64,30 @@
 
         <div class="accent-switcher-wrap">
           <button type="button" class="icon-btn accent-toggle-btn" id="accent-toggle" aria-label="Change accent color (current: Signal Carmine)" aria-expanded="false" aria-haspopup="menu" title="Accent ink">
-            <span class="accent-swatch-dot" id="accent-swatch-dot" style="background:#A61C1C" aria-hidden="true"></span>
+            <span class="accent-swatch-dot" id="accent-swatch-dot" style="background:#D93838" aria-hidden="true"></span>
           </button>
           <div class="accent-popover" id="accent-popover" role="menu" aria-label="Accent color themes" hidden>
             <p class="accent-popover-title">Signal Ink</p>
             <button type="button" class="accent-option is-selected" role="menuitemradio" aria-checked="true" data-accent-option="vermilion">
-              <span class="accent-opt-label"><span class="accent-opt-dot" style="background:#A61C1C"></span>Signal Carmine</span>
+              <span class="accent-opt-label"><span class="accent-opt-dot" style="background:#D93838"></span>Signal Carmine</span>
               <span class="accent-on-tag">Active</span>
             </button>
             <button type="button" class="accent-option" role="menuitemradio" aria-checked="false" data-accent-option="cobalt">
-              <span class="accent-opt-label"><span class="accent-opt-dot" style="background:#153E75"></span>Racing Blue</span>
+              <span class="accent-opt-label"><span class="accent-opt-dot" style="background:#5B9BF0"></span>Racing Blue</span>
               <span class="accent-on-tag" hidden>Active</span>
             </button>
             <button type="button" class="accent-option" role="menuitemradio" aria-checked="false" data-accent-option="emerald">
-              <span class="accent-opt-label"><span class="accent-opt-dot" style="background:#144D36"></span>Racing Green</span>
+              <span class="accent-opt-label"><span class="accent-opt-dot" style="background:#4AB586"></span>Racing Green</span>
               <span class="accent-on-tag" hidden>Active</span>
             </button>
             <button type="button" class="accent-option" role="menuitemradio" aria-checked="false" data-accent-option="amber">
-              <span class="accent-opt-label"><span class="accent-opt-dot" style="background:#8C5808"></span>Carrera Ochre</span>
+              <span class="accent-opt-label"><span class="accent-opt-dot" style="background:#E0A443"></span>Carrera Ochre</span>
               <span class="accent-on-tag" hidden>Active</span>
             </button>
           </div>
         </div>
 
-        <button type="button" class="icon-btn" id="btn-theme-toggle" aria-label="Switch to Dark theme" title="Toggle Light / Dark" aria-pressed="false">
+        <button type="button" class="icon-btn" id="btn-theme-toggle" aria-label="Switch to Light theme" title="Toggle Dark / Light" aria-pressed="true">
           <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41-1.41"></path>
@@ -120,77 +121,71 @@
   </header>
 
   <main id="main-content">
-    <!-- Monograph Cover Hero -->
+    <!-- Full-Viewport Cinematic Showroom Hero -->
     <section class="hero-section" id="top" aria-labelledby="hero-title">
-      <div class="container">
-        <div class="hero-folio-bar">
-          <span>NO. 01 &mdash; 1968&ndash;2027</span>
-          <span>1:64 DIE-CAST MONOGRAPH &amp; VALUATION INDEX</span>
+      <div class="showroom-hero" id="hero-featured-card" aria-label="Featured 1:64 automotive showroom">
+        <!-- Populated dynamically by renderHeroFeaturedCard() -->
+        <div class="showroom-stage">
+          <div class="container">
+            <h1 id="hero-title" class="showroom-fallback-title">The Hot Wheels Archive</h1>
+          </div>
         </div>
+      </div>
 
-        <div class="hero-masthead">
-          <h1 id="hero-title" class="hero-title">The Hot Wheels <em>Archive</em></h1>
-          <div class="hero-masthead-aside">
-            <p class="hero-subtitle">
-              Studio-photographed reference of 42 castings across 12 product lines &mdash; from dollar mainlines to numbered Red Line Club editions &mdash; with estimated USD and INR valuations, a local garage ledger, and a playable track arcade.
-            </p>
-            <div class="hero-cta-row">
-              <a href="#explore" class="btn btn-primary" id="btn-hero-explore">Browse Catalog</a>
-              <a href="#arcade" class="btn-editorial-link" id="btn-hero-play">Play Track Rush</a>
-              <button type="button" class="btn-editorial-link" id="btn-hero-garage">My Garage &rarr;</button>
+      <div class="hero-lower-band">
+        <div class="container">
+          <div class="hero-utility-strip">
+            <form class="hero-search-form" id="hero-search-form" role="search" aria-label="Quick search catalog">
+              <label for="hero-search-input" class="sr-only">Search Hot Wheels castings</label>
+              <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+              </svg>
+              <input type="search" id="hero-search-input" class="hero-search-input" placeholder="Search Twin Mill, R34 Skyline, F40, STH, 1968…" autocomplete="off">
+              <button type="submit" class="hero-search-btn" id="btn-hero-search">Search &rarr;</button>
+            </form>
+
+            <div class="hero-quick-chips" aria-label="Quick catalog filters">
+              <span class="quick-label">Index:</span>
+              <button type="button" class="quick-chip" data-quick-filter="search:jdm">JDM</button>
+              <span class="quick-sep" aria-hidden="true">&middot;</span>
+              <button type="button" class="quick-chip" data-quick-filter="rarity:Super Treasure Hunt">STH</button>
+              <span class="quick-sep" aria-hidden="true">&middot;</span>
+              <button type="button" class="quick-chip" data-quick-filter="era:redline-1968">Redline</button>
+              <span class="quick-sep" aria-hidden="true">&middot;</span>
+              <button type="button" class="quick-chip" data-quick-filter="category:rlc">RLC</button>
+              <span class="quick-sep" aria-hidden="true">&middot;</span>
+              <button type="button" class="quick-chip" data-quick-filter="search:muscle">Muscle</button>
+              <span class="quick-sep" aria-hidden="true">&middot;</span>
+              <a href="#explore" class="quick-chip" id="btn-hero-explore">Full Catalog</a>
+              <span class="quick-sep" aria-hidden="true">&middot;</span>
+              <a href="#arcade" class="quick-chip" id="btn-hero-play">Arcade</a>
+              <span class="quick-sep" aria-hidden="true">&middot;</span>
+              <button type="button" class="quick-chip" id="btn-hero-garage">Garage</button>
             </div>
           </div>
-        </div>
 
-        <div class="hero-showcase" id="hero-featured-card" aria-label="Featured studio plate">
-          <!-- Populated dynamically with monumental studio plate -->
-        </div>
-
-        <div class="hero-utility-strip">
-          <form class="hero-search-form" id="hero-search-form" role="search" aria-label="Quick search catalog">
-            <label for="hero-search-input" class="sr-only">Search Hot Wheels castings</label>
-            <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-              <circle cx="11" cy="11" r="7"></circle>
-              <path d="m21 21-4.35-4.35"></path>
-            </svg>
-            <input type="search" id="hero-search-input" class="hero-search-input" placeholder="Search Twin Mill, R34 Skyline, STH, 1968…" autocomplete="off">
-            <button type="submit" class="hero-search-btn" id="btn-hero-search">Search &rarr;</button>
-          </form>
-
-          <div class="hero-quick-chips" aria-label="Quick catalog filters">
-            <span class="quick-label">Index:</span>
-            <button type="button" class="quick-chip" data-quick-filter="search:jdm">JDM</button>
-            <span class="quick-sep" aria-hidden="true">&middot;</span>
-            <button type="button" class="quick-chip" data-quick-filter="rarity:Super Treasure Hunt">STH</button>
-            <span class="quick-sep" aria-hidden="true">&middot;</span>
-            <button type="button" class="quick-chip" data-quick-filter="era:redline-1968">Redline</button>
-            <span class="quick-sep" aria-hidden="true">&middot;</span>
-            <button type="button" class="quick-chip" data-quick-filter="category:rlc">RLC</button>
-            <span class="quick-sep" aria-hidden="true">&middot;</span>
-            <button type="button" class="quick-chip" data-quick-filter="search:muscle">Muscle</button>
-          </div>
-        </div>
-
-        <div class="pit-board-strip" id="hero-metrics-strip" aria-label="Archive summary">
-          <div class="pit-metric">
-            <span class="pit-metric-value" id="metric-castings">42</span>
-            <span class="pit-metric-label">Studio Castings</span>
-          </div>
-          <div class="pit-metric">
-            <span class="pit-metric-value" id="metric-lines">12</span>
-            <span class="pit-metric-label">Product Lines</span>
-          </div>
-          <div class="pit-metric">
-            <span class="pit-metric-value" id="metric-eras">1968&ndash;2027</span>
-            <span class="pit-metric-label">Archive Span</span>
-          </div>
-          <div class="pit-metric">
-            <span class="pit-metric-value" id="metric-rare">12</span>
-            <span class="pit-metric-label">TH / STH / Chase / RLC</span>
-          </div>
-          <div class="pit-metric">
-            <span class="pit-metric-value" id="metric-portfolio">$0</span>
-            <span class="pit-metric-label">Garage Estimate</span>
+          <div class="pit-board-strip" id="hero-metrics-strip" aria-label="Archive summary">
+            <div class="pit-metric">
+              <span class="pit-metric-value" id="metric-castings">42</span>
+              <span class="pit-metric-label">Studio Castings</span>
+            </div>
+            <div class="pit-metric">
+              <span class="pit-metric-value" id="metric-lines">12</span>
+              <span class="pit-metric-label">Product Lines</span>
+            </div>
+            <div class="pit-metric">
+              <span class="pit-metric-value" id="metric-eras">1968&ndash;2027</span>
+              <span class="pit-metric-label">Archive Span</span>
+            </div>
+            <div class="pit-metric">
+              <span class="pit-metric-value" id="metric-rare">12</span>
+              <span class="pit-metric-label">TH / STH / Chase / RLC</span>
+            </div>
+            <div class="pit-metric">
+              <span class="pit-metric-value" id="metric-portfolio">$0</span>
+              <span class="pit-metric-label">Garage Estimate</span>
+            </div>
           </div>
         </div>
       </div>
@@ -732,8 +727,8 @@
 
   <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="false"></div>
 
-  <script src="./data-bundle.js?v=12"></script>
-  <script src="./app.js?v=12"></script>
-  <script src="./portfolio-motion.js?v=12"></script>
+  <script src="./data-bundle.js?v=13"></script>
+  <script src="./app.js?v=13"></script>
+  <script src="./portfolio-motion.js?v=13"></script>
 </body>
 </html>
